@@ -413,6 +413,16 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             continue
         hits.append((t, float(r), prev))
     hits.sort(key=lambda h: h[1])
+    # one alert per company: drop the second share class (GOOG/GOOGL, FOX/FOXA, NWS/NWSA)
+    seen_co, uniq = set(), []
+    for h in sorted(hits, key=lambda h: -abs(h[1])):
+        co = name[h[0]].split(" (")[0].split(" Class")[0].strip().lower()
+        if co in seen_co:
+            alerted[h[0]] = round(h[1] * 100, 2)
+            continue
+        seen_co.add(co)
+        uniq.append(h)
+    hits = sorted(uniq, key=lambda h: h[1])
 
     if len(hits) > DIGEST_OVER:
         lines = [f"SNAPBACK SUMMARY{label} - {len(hits)} large US stocks fell {DROP_PCT:.0f}%+ or rose {UP_PCT:.0f}%+ {when}",
