@@ -7,7 +7,8 @@
   "PANW": 8.25,
   "CRWD": 7.01,
   "ZS": 7.62,
-  "COHR": 7.87
+  "COHR": 7.87,
+  "TER": 7.47
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -76,7 +77,8 @@
  "groups_alerted": {
   "regular:2026-11-30": [
    "Technology|UP",
-   "Software|UP"
+   "Software|UP",
+   "Semis|UP"
   ],
   "pre:2026-11-30": [
    "Technology|UP"
