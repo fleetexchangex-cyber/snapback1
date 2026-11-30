@@ -519,7 +519,9 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
                                    "when": when}
         else:
-            lines.append("Read: NO FRESH NEWS - only commentary or older stories found; check whether anything new is out")
+            lines.append("Read: NO FRESH NEWS - only commentary or older stories found; the bot will message you if real news appears")
+            state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
+                                   "when": when}
         if r < 0:
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
@@ -558,7 +560,7 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
             del state["no_news"][t]
             continue
         fl = [f for f in by_ticker.get(t, []) if f["date"] >= at.date().isoformat()]
-        news = headlines(name.get(t, t), t, n=3)
+        news = [h for h in fresh_company_news(headlines(name.get(t, t), t, n=6)) if h[3] >= pd.Timestamp(at).tz_convert("UTC") - pd.Timedelta(hours=1)][:3]
         if not fl and not news:
             continue
         lines = ["SNAPBACK UPDATE - NEWS NOW OUT",
@@ -684,7 +686,7 @@ def main(force=False):
         ]
         if today_ret is not None and t in today_ret and not pd.isna(today_ret[t]):
             lines.append(f"Stock today {pct(float(today_ret[t]))}; S&P 500 (SPY) {pct(spy_ret)}")
-        news = headlines(name.get(t, t), t, n=3)
+        news = [h for h in fresh_company_news(headlines(name.get(t, t), t, n=6)) if h[3] >= pd.Timestamp(at).tz_convert("UTC") - pd.Timedelta(hours=1)][:3]
         if news:
             lines.append("Headlines:")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
