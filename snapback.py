@@ -29,6 +29,7 @@ Command line:
   python snapback.py --force    run the price scan even if the market is closed (uses last session)
 """
 import json
+import re
 import math
 import os
 import sys
@@ -101,13 +102,14 @@ def log(msg):
 
 def load_state():
     today = datetime.now(NY).date().isoformat()
-    state = {"date": today, "price_alerted": {}, "filings_seen": [], "ext_alerted": {}, "no_news": {}}
+    state = {"date": today, "price_alerted": {}, "filings_seen": [], "ext_alerted": {}, "no_news": {}, "groups_alerted": {}}
     if STATE_FILE.exists():
         try:
             old = json.loads(STATE_FILE.read_text())
             state["filings_seen"] = old.get("filings_seen", [])[-2000:]
             state["ext_alerted"] = old.get("ext_alerted", {})
             state["no_news"] = old.get("no_news", {})
+            state["groups_alerted"] = old.get("groups_alerted", {})
             if old.get("date") == today:
                 state["price_alerted"] = old.get("price_alerted", {})
         except Exception as e:  # corrupt file: start clean rather than crash
@@ -182,7 +184,7 @@ def _rss(url, max_age_h=48):
             continue
         out.append((ts, title, link))
     out.sort(reverse=True)
-    return [(t, l, ts.tz_convert(STHLM).strftime("%d %b %H:%M")) for ts, t, l in out]
+    return [(t, l, ts.tz_convert(STHLM).strftime("%d %b %H:%M"), ts) for ts, t, l in out]
 
 
 def headlines(name, ticker, n=4):
@@ -199,7 +201,7 @@ def headlines(name, ticker, n=4):
         short = short.replace(suffix, "")
     short = short.strip().split(" ")[0] if len(short.strip().split(" ")[0]) >= 4 else short.strip()
     seen, out = set(), []
-    for title, link, pub in items:
+    for title, link, pub, ts in items:
         base = title.rsplit(" - ", 1)[0] if " - " in title else title
         low = f" {base.lower()} "
         if short not in low and f"({ticker.lower()})" not in low and f" {ticker.lower()} " not in low:
@@ -207,7 +209,7 @@ def headlines(name, ticker, n=4):
         key = base.lower()[:60]
         if key not in seen:
             seen.add(key)
-            out.append((title, link, pub))
+            out.append((title, link, pub, ts))
         if len(out) >= n:
             break
     return out
@@ -308,6 +310,34 @@ def classify(t, ret, spy_ret, peers_down, need, earn_8k):
     return "Company-specific? (no earnings filing, peers mostly calm; check the cause)"
 
 
+EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", "takeover", "bid for", "agrees",
+               "guidance", "outlook", "forecast", "raises", "lowers", "cuts", "beats", "misses", "results",
+               "earnings", "quarter", "revenue", "lawsuit", "sues", "sued", "probe", "investigation", "subpoena",
+               "sec", "doj", "ftc", "fda", "approval", "approves", "rejects", "recall", "downgrade", "upgrade",
+               "resign", "steps down", "names new", "contract", "wins", "awarded", "partnership",
+               "offering", "stake", "buyback", "layoff", "job cuts", "bankruptcy", "delay", "halt", "breach",
+               "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
+               "restate", "spin", "split", "dividend", "deal")
+COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "explain", "stocks that",
+              "stock price", "what is driving", "here's why", "here’s why", "how hard", "gains ", "rises ",
+              "jumps ", "falls ", "drops ", "surges ", "slides ", "rebound", " says ", "bet behind", "what it means",
+              "could ", "may ")
+
+
+def fresh_company_news(news, hours=24):
+    """Headlines from the last `hours` that look like an actual event (deal, results, lawsuit, guidance...),
+    not commentary about the price move."""
+    cutoff = pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=hours)
+    out = []
+    for title, link, pub, ts in news:
+        low = " " + title.rsplit(" - ", 1)[0].lower() + " "
+        if ts < cutoff or any(c in low for c in COMMENTARY):
+            continue
+        if any(re.search(r"\b" + re.escape(w.strip()) + r"\b", low) for w in EVENT_WORDS):
+            out.append((title, link, pub, ts))
+    return out
+
+
 SESSION_LABEL = {"regular": "", "pre": " PRE-MARKET", "post": " AFTER-HOURS"}
 
 
@@ -395,6 +425,13 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             alerted[t] = round(r * 100, 2)
         return 1
 
+    day = store_key or f"regular:{datetime.now(NY).date()}"
+    groups_done = state["groups_alerted"].setdefault(day, [])
+    for k in sorted(state["groups_alerted"], key=lambda k: k.split(":")[1])[:-6]:
+        del state["groups_alerted"][k]
+    yesterday = (datetime.now(NY).date() - timedelta(days=1)).isoformat()
+    sector_batches = {}
+
     for t, r, prev in hits:
         peers = [p for p in uni.ticker if group[p] == group[t] and p != t]
         pr = ret_now.reindex(peers).dropna()
@@ -402,9 +439,27 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         peers_up = pr[pr >= PEER_PCT / 100].sort_values(ascending=False)
         same_way = peers_down if r < 0 else peers_up
         need = max(2, math.ceil(0.05 * len(pr)))
+        direction = "DOWN" if r < 0 else "UP"
+        fl = by_ticker.get(t, [])
+        new_filings = [f for f in fl if f["date"] >= yesterday]
+        news = headlines(name[t], t)
+        real_news = fresh_company_news(news)
+        has_news = bool(new_filings or real_news)
+
+        # Sector move with nothing company-specific: bundle into one message per sector and direction,
+        # and stay quiet for the rest of the day once that sector has been reported.
+        if len(same_way) >= need and not has_news:
+            gkey = f"{group[t]}|{direction}"
+            alerted[t] = round(r * 100, 2)
+            if gkey in groups_done:
+                log(f"{t} {pct(r)}: part of the {group[t]} {direction} move already reported - no message")
+                continue
+            sector_batches.setdefault(gkey, {"hits": [], "peers": same_way, "dir": direction, "group": group[t]})
+            sector_batches[gkey]["hits"].append((t, r))
+            continue
+
         c = close[t].dropna()
         month_base = c.iloc[-22] if len(c) > 22 else float("nan")
-        direction = "DOWN" if r < 0 else "UP"
         again = ""
         if prev is not None:
             again = " (moving further)" if t in alerted else f" (flagged earlier at {prev:+.1f}%)"
@@ -430,33 +485,56 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         ]
         if r < 0:
             lines.append("First-pass drop type: " + classify(t, r, spy_ret, peers_down, need, filed_earnings(t)))
-        fl = by_ticker.get(t, [])
         if fl:
             lines.append("SEC 8-K filings, last 3 days:")
             for f in sorted(fl, key=lambda f: f["date"], reverse=True)[:3]:
                 items = "; ".join(f"{i} {ITEM_NAMES.get(i, '')}".strip() for i in f["items"])
                 lines.append(f"- {f['date']} {f['form']}: {items or 'items not listed'} {f['url']}")
-        news = headlines(name[t], t)
         if news:
             lines.append("Headlines:")
-            lines += [f"- {title} ({pub}) {link}" for title, link, pub in news]
+            lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         else:
             lines.append("Headlines: none found in the last 2 days")
-        if len(same_way) >= need:
-            lines.append(f"Read: SECTOR MOVE - {len(same_way)} peers moved the same way")
-        elif not fl and not news:
+        if has_news:
+            what = []
+            if new_filings:
+                what.append("an SEC filing since yesterday")
+            if real_news:
+                what.append(f"a news headline in the last 24h ({real_news[0][0][:80]})")
+            lines.append("Read: COMPANY NEWS - " + " and ".join(what)
+                         + (f"; {len(same_way)} peers also moved" if len(same_way) >= need else ""))
+        elif not news:
             lines.append("Read: NO NEWS FOUND - the stock is moving on its own with no filing or headline yet. "
                          "Could be news not yet public or not yet picked up; the bot will message you if news appears")
             state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
                                    "when": when}
         else:
-            lines.append("Read: COMPANY NEWS - see filings/headlines above")
+            lines.append("Read: NO FRESH NEWS - only commentary or older stories found; check whether anything new is out")
         if r < 0:
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         send("\n".join(lines))
         sent += 1
         alerted[t] = round(r * 100, 2)
+
+    for gkey, b in sector_batches.items():
+        movers = sorted(b["hits"], key=lambda h: -abs(h[1]))
+        names = {t for t, _ in movers}
+        others = [(p, x) for p, x in b["peers"].items() if p not in names]
+        lines = [f"SNAPBACK SECTOR MOVE{label} - {b['group']} {b['dir']}",
+                 f"{len(movers)} stock(s) moved {DROP_PCT if b['dir'] == 'DOWN' else UP_PCT:.0f}%+ {when}: "
+                 + ", ".join(f"{t} {pct(r)}" for t, r in movers),
+                 f"Also {PEER_PCT:.0f}%+ the same way: " + (", ".join(f"{p} {pct(x)}" for p, x in others[:8]) or "none"),
+                 f"S&P 500 (SPY) {when} {pct(spy_ret)}",
+                 f"Time: {datetime.now(STHLM):%d %b %Y %H:%M} Stockholm",
+                 "No SEC filing since yesterday and no fresh company headline for these - looks like a sector-wide move.",
+                 f"Other {b['group']} stocks joining this move today will not get their own alert unless they have their own news."]
+        if b["dir"] == "DOWN":
+            lines.append(BACKTEST)
+        lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
+        send("\n".join(lines))
+        sent += 1
+        groups_done.append(gkey)
     return sent
 
 
@@ -486,7 +564,7 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
                 lines.append(f"- {f['date']} {f['form']}: {items or 'items not listed'} {f['url']}")
         if news:
             lines.append("Headlines (check the times - the move came before or after these):")
-            lines += [f"- {title} ({pub}) {link}" for title, link, pub in news]
+            lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         send("\n".join(lines))
         sent += 1
@@ -599,7 +677,7 @@ def main(force=False):
         news = headlines(name.get(t, t), t, n=3)
         if news:
             lines.append("Headlines:")
-            lines += [f"- {title} ({pub}) {link}" for title, link, pub in news]
+            lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         send("\n".join(lines))
         sent += 1
