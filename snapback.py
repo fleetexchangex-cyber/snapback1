@@ -326,8 +326,10 @@ def session_now():
     return None
 
 
-def extended_moves(tickers, now=None):
+def extended_moves(tickers, daily_close, now=None):
     """Latest pre-market or after-hours price versus the last regular-session close.
+    The reference is the official daily close (not the last intraday bar: Yahoo sometimes prints stray
+    bars after a half-day close, which once made a flat stock look -16%).
     Returns (returns, latest price, reference close, number of 15-minute bars with trades) as Series by ticker.
     A stock needs trades in at least 2 bars this session and one in the last 45 minutes,
     so a single stray print does not trigger an alert. (Yahoo does not report extended-hours volume.)"""
@@ -344,8 +346,10 @@ def extended_moves(tickers, now=None):
         sess = (idx.date == today) & (mins >= 4 * 60) & (mins < 9 * 60 + 30)
     else:               # after-hours: bars from 16:00 today
         sess = (idx.date == today) & (mins >= 16 * 60)
-    reg_cl = cl[regular & (idx < pd.Timestamp(now))]
-    ref = reg_cl.ffill().iloc[-1] if len(reg_cl) else None
+    dc = daily_close.dropna(how="all")
+    dates = pd.Index([d.date() for d in dc.index])
+    pick = dc[dates < today] if now.hour < 12 else dc[dates == today]   # pre: last session; post: today's close
+    ref = pick.iloc[-1].reindex(cl.columns) if len(pick) else None
     s_cl, s_vo = cl[sess], vo[sess]
     if ref is None or s_cl.dropna(how="all").empty:
         log("no extended-hours trading data yet")
@@ -537,7 +541,7 @@ def main(force=False):
                                    today_ret, spy_ret, "regular", prior=pre_today)
         elif session in ("pre", "post") and close is not None and len(close) > 25:
             try:
-                ext = extended_moves(uni.ticker.tolist())
+                ext = extended_moves(uni.ticker.tolist(), close)
             except Exception as e:
                 log(f"extended-hours download failed: {e}")
                 ext = None
