@@ -104,11 +104,6 @@
    "move": 7.1,
    "at": "2026-12-01T04:46-05:00",
    "when": "pre-market"
-  },
-  "NCLH": {
-   "move": 7.16,
-   "at": "2026-12-01T10:31-05:00",
-   "when": "today"
   }
  },
  "groups_alerted": {
