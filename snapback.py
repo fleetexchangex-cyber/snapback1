@@ -321,6 +321,15 @@ EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", 
                "breach", "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
                "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw",
                "reported", "report", "bloomberg", "reuters", "wsj")
+PRICE_VERBS = ("gain", "gains", "jumps", "jump", "rises", "rise", "rallies", "rally", "soars", "surges", "climbs",
+               "pops", "rockets", "falls", "fall", "drops", "drop", "slides", "slumps", "plunges", "sinks", "tumbles",
+               "shares up", "shares down", "stock up", "stock down")
+STRONG_EVENTS = ("acquire", "acquisition", "to buy", "buyout", "merger", "takeover", "bid for", "deal", "agreement",
+                 "order", "orders", "contract", "taps", "selects", "awarded", "lawsuit", "sues", "sued", "probe",
+                 "investigation", "subpoena", "sec", "doj", "ftc", "fda", "approval", "recall", "downgrade",
+                 "downgrades", "upgrade", "upgrades", "resigns", "steps down", "guidance", "cuts", "raises",
+                 "bankruptcy", "breach", "hack", "outage", "tariff", "ban", "short seller", "gigawatt", "gw",
+                 "layoffs", "halt", "delay", "misses", "beats")
 COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
               "here’s why", "how hard", "what is driving", "explain")
 
@@ -334,7 +343,12 @@ def fresh_company_news(news, hours=24):
         low = " " + title.rsplit(" - ", 1)[0].lower() + " "
         if ts < cutoff or any(c in low for c in COMMENTARY):
             continue
-        if any(re.search(r"\b" + re.escape(w.strip()) + r"\b", low) for w in EVENT_WORDS):
+        has = lambda words: any(re.search(r"\b" + re.escape(w.strip()) + r"\b", low) for w in words)
+        # a title that is mainly about the price move ("X jumps after strong quarter") only counts
+        # if it names a concrete event (deal, order, lawsuit...), not just results or outlook in general
+        if has(PRICE_VERBS) and not has(STRONG_EVENTS):
+            continue
+        if has(EVENT_WORDS):
             out.append((title, link, pub, ts))
     return out
 
