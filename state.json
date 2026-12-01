@@ -4,7 +4,8 @@
   "BE": 18.7,
   "NCLH": 7.16,
   "COHR": 7.33,
-  "SMCI": 7.51
+  "SMCI": 7.51,
+  "AMD": 7.02
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -118,7 +119,8 @@
   "post:2026-11-30": [],
   "pre:2026-12-01": [],
   "regular:2026-12-01": [
-   "Technology|UP"
+   "Technology|UP",
+   "Semis|UP"
   ]
  }
 }
