@@ -5,7 +5,8 @@
   "NCLH": 7.16,
   "COHR": 7.33,
   "SMCI": 7.51,
-  "AMD": 7.02
+  "AMD": 7.02,
+  "VRT": 7.02
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -120,7 +121,8 @@
   "pre:2026-12-01": [],
   "regular:2026-12-01": [
    "Technology|UP",
-   "Semis|UP"
+   "Semis|UP",
+   "Industrials|UP"
   ]
  }
 }
