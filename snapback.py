@@ -216,7 +216,8 @@ def headlines(name, ticker, n=4):
 
 
 DEPART = ("resign", "retire", "step down", "stepping down", "will depart", "departure of", "no longer serve", "terminated as", "has been terminated")
-SENIOR = ("chief executive officer", "chief financial officer", "chief operating officer", "president and")
+SENIOR = ("chief executive officer", "chief financial officer", "chief operating officer",
+          "principal executive officer", "principal financial officer")
 
 
 def is_senior_departure(url):
