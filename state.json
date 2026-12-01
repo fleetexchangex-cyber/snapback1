@@ -9,7 +9,8 @@
   "VRT": 7.02,
   "FLEX": 7.22,
   "GLW": 7.32,
-  "MPWR": 7.45
+  "MPWR": 7.45,
+  "DDOG": 7.71
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -120,7 +121,8 @@
   "regular:2026-12-01": [
    "Technology|UP",
    "Semis|UP",
-   "Industrials|UP"
+   "Industrials|UP",
+   "Software|UP"
   ]
  }
 }
