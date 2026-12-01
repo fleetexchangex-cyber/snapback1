@@ -312,17 +312,17 @@ def classify(t, ret, spy_ret, peers_down, need, earn_8k):
 
 
 EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", "takeover", "bid for", "agrees",
-               "guidance", "outlook", "forecast", "raises", "lowers", "cuts", "beats", "misses", "results",
-               "earnings", "quarter", "revenue", "lawsuit", "sues", "sued", "probe", "investigation", "subpoena",
-               "sec", "doj", "ftc", "fda", "approval", "approves", "rejects", "recall", "downgrade", "upgrade",
-               "resign", "steps down", "names new", "contract", "wins", "awarded", "partnership",
-               "offering", "stake", "buyback", "layoff", "job cuts", "bankruptcy", "delay", "halt", "breach",
-               "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
-               "restate", "spin", "split", "dividend", "deal")
-COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "explain", "stocks that",
-              "stock price", "what is driving", "here's why", "here’s why", "how hard", "gains ", "rises ",
-              "jumps ", "falls ", "drops ", "surges ", "slides ", "rebound", " says ", "bet behind", "what it means",
-              "could ", "may ")
+               "agreement", "guidance", "outlook", "forecast", "raises", "lowers", "cuts", "beats", "misses",
+               "results", "earnings", "quarter", "lawsuit", "sues", "sued", "probe", "investigation", "subpoena",
+               "sec", "doj", "ftc", "fda", "approval", "approves", "rejects", "recall", "downgrade", "downgrades",
+               "upgrade", "upgrades", "resign", "resigns", "steps down", "names new", "contract", "wins", "awarded",
+               "order", "orders", "deal", "taps", "selects", "picks", "signs", "partnership", "partners", "offering",
+               "stake", "buyback", "layoff", "layoffs", "job cuts", "bankruptcy", "delay", "delays", "halt",
+               "breach", "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
+               "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw", "building",
+               "launch", "launches", "reported", "report", "bloomberg", "reuters", "wsj")
+COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
+              "here’s why", "how hard", "what is driving", "explain")
 
 
 def fresh_company_news(news, hours=24):
