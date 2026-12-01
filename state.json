@@ -1,7 +1,8 @@
 {
  "date": "2026-12-01",
  "price_alerted": {
-  "BE": 18.7
+  "BE": 18.7,
+  "NCLH": 7.16
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -96,6 +97,11 @@
    "move": 7.1,
    "at": "2026-12-01T04:46-05:00",
    "when": "pre-market"
+  },
+  "NCLH": {
+   "move": 7.16,
+   "at": "2026-12-01T10:31-05:00",
+   "when": "today"
   }
  },
  "groups_alerted": {
