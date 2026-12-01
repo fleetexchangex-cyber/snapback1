@@ -588,6 +588,13 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
 
 def main(force=False):
     state = load_state()
+    try:
+        run(state, force)
+    finally:
+        save_state(state)   # always keep what was already alerted, so a crash never causes repeat messages
+
+
+def run(state, force=False):
     uni = load_universe()
     name = dict(zip(uni.ticker, uni.name))
     group = dict(zip(uni.ticker, uni.group))
@@ -686,7 +693,7 @@ def main(force=False):
         ]
         if today_ret is not None and t in today_ret and not pd.isna(today_ret[t]):
             lines.append(f"Stock today {pct(float(today_ret[t]))}; S&P 500 (SPY) {pct(spy_ret)}")
-        news = [h for h in fresh_company_news(headlines(name.get(t, t), t, n=6)) if h[3] >= pd.Timestamp(at).tz_convert("UTC") - pd.Timedelta(hours=1)][:3]
+        news = headlines(name.get(t, t), t, n=3)
         if news:
             lines.append("Headlines:")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
@@ -694,7 +701,6 @@ def main(force=False):
         send("\n".join(lines))
         sent += 1
 
-    save_state(state)
     log(f"done: {sent} message(s) sent")
 
 
