@@ -319,8 +319,8 @@ EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", 
                "order", "orders", "deal", "taps", "selects", "picks", "signs", "partnership", "partners", "offering",
                "stake", "buyback", "layoff", "layoffs", "job cuts", "bankruptcy", "delay", "delays", "halt",
                "breach", "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
-               "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw", "building",
-               "launch", "launches", "reported", "report", "bloomberg", "reuters", "wsj")
+               "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw",
+               "reported", "report", "bloomberg", "reuters", "wsj")
 COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
               "here’s why", "how hard", "what is driving", "explain")
 
