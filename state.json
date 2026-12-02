@@ -1,6 +1,8 @@
 {
  "date": "2026-12-02",
- "price_alerted": {},
+ "price_alerted": {
+  "MRNA": 8.48
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -109,6 +111,11 @@
    "move": 7.1,
    "at": "2026-12-01T04:46-05:00",
    "when": "pre-market"
+  },
+  "MRNA": {
+   "move": 8.48,
+   "at": "2026-12-02T10:01-05:00",
+   "when": "today"
   }
  },
  "groups_alerted": {
