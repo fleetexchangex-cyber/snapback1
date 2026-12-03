@@ -122,7 +122,8 @@
    "ZS": 7.11,
    "OKTA": 7.45,
    "HRL": -7.84,
-   "FTNT": 7.01
+   "FTNT": 7.01,
+   "FFIV": 7.32
   }
  },
  "no_news": {
@@ -149,7 +150,8 @@
   "regular:2026-12-02": [],
   "post:2026-12-02": [],
   "pre:2026-12-03": [
-   "Software|UP"
+   "Software|UP",
+   "Technology|UP"
   ]
  }
 }
