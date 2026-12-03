@@ -10,7 +10,10 @@
   "PANW": 14.6,
   "FFIV": 15.49,
   "AKAM": 8.22,
-  "SNDK": 9.02
+  "SNDK": 9.02,
+  "APP": -7.14,
+  "IBM": 7.69,
+  "FTNT": 12.74
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -144,15 +147,15 @@
   }
  },
  "no_news": {
-  "MRNA": {
-   "move": 8.48,
-   "at": "2026-12-02T10:01-05:00",
-   "when": "today"
-  },
   "MSTR": {
    "move": -15.45,
    "at": "2026-12-03T05:46-05:00",
    "when": "pre-market"
+  },
+  "APP": {
+   "move": -7.14,
+   "at": "2026-12-03T10:46-05:00",
+   "when": "today"
   }
  },
  "groups_alerted": {
@@ -165,7 +168,8 @@
    "Technology|UP"
   ],
   "regular:2026-12-03": [
-   "Technology|UP"
+   "Technology|UP",
+   "Software|UP"
   ]
  }
 }
