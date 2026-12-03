@@ -1,6 +1,15 @@
 {
  "date": "2026-12-03",
- "price_alerted": {},
+ "price_alerted": {
+  "HRL": -14.11,
+  "CRM": -11.2,
+  "BIIB": 12.52,
+  "CRWD": 12.74,
+  "ZS": 13.23,
+  "OKTA": 13.52,
+  "PANW": 14.6,
+  "FFIV": 15.49
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -145,18 +154,15 @@
   }
  },
  "groups_alerted": {
-  "regular:2026-12-01": [
-   "Technology|UP",
-   "Semis|UP",
-   "Industrials|UP",
-   "Software|UP"
-  ],
   "post:2026-12-01": [],
   "pre:2026-12-02": [],
   "regular:2026-12-02": [],
   "post:2026-12-02": [],
   "pre:2026-12-03": [
    "Software|UP",
+   "Technology|UP"
+  ],
+  "regular:2026-12-03": [
    "Technology|UP"
   ]
  }
