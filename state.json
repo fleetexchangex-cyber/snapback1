@@ -14,7 +14,10 @@
   "APP": -7.14,
   "IBM": 7.69,
   "FTNT": 12.74,
-  "LITE": 7.18
+  "LITE": 7.18,
+  "MU": 7.08,
+  "TER": 7.5,
+  "CSCO": 8.1
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -170,7 +173,8 @@
   ],
   "regular:2026-12-03": [
    "Technology|UP",
-   "Software|UP"
+   "Software|UP",
+   "Semis|UP"
   ]
  }
 }
