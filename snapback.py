@@ -228,6 +228,14 @@ def is_senior_departure(url):
         return True  # cannot check: alert rather than miss it
     # Look only at the 5.02 section, and require a departure word and a senior title close together,
     # so pay changes and director appointments do not trigger.
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = re.sub(r"&#?\w+;", " ", text)
+    text = re.sub(r"\s+", " ", text)
+    # drop boilerplate that names departures without any happening
+    for junk in ("departure of directors or certain officers", "departure of directors or principal officers",
+                 "earlier resignation", "earlier death, resignation", "resignation or removal",
+                 "death, resignation or removal"):
+        text = text.replace(junk, " ")
     start = text.find("5.02")
     section = text[start:start + 6000] if start >= 0 else text
     for d in DEPART:
