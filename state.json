@@ -1,6 +1,13 @@
 {
  "date": "2026-12-04",
- "price_alerted": {},
+ "price_alerted": {
+  "AMD": -8.68,
+  "VRT": -8.06,
+  "STX": -7.75,
+  "ORCL": -7.65,
+  "FLEX": -7.64,
+  "TER": -7.35
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -167,10 +174,14 @@
    "move": 16.71,
    "at": "2026-12-04T09:02-05:00",
    "when": "pre-market"
+  },
+  "VRT": {
+   "move": -8.06,
+   "at": "2026-12-04T09:46-05:00",
+   "when": "today"
   }
  },
  "groups_alerted": {
-  "regular:2026-12-02": [],
   "post:2026-12-02": [],
   "pre:2026-12-03": [
    "Software|UP",
@@ -185,6 +196,10 @@
   "pre:2026-12-04": [
    "Technology|DOWN",
    "Semis|DOWN"
+  ],
+  "regular:2026-12-04": [
+   "Semis|DOWN",
+   "Technology|DOWN"
   ]
  }
 }
