@@ -9,7 +9,16 @@
   "TER": -7.35,
   "MPWR": -7.9,
   "CIEN": -7.7,
-  "AVGO": -7.23
+  "AVGO": -7.23,
+  "SMCI": -8.1,
+  "MRVL": -8.08,
+  "INTC": -8.0,
+  "GLW": -7.65,
+  "P": -7.57,
+  "LRCX": -7.45,
+  "WDC": -7.18,
+  "FIX": -7.11,
+  "GEV": -7.1
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -202,7 +211,8 @@
   ],
   "regular:2026-12-04": [
    "Semis|DOWN",
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Industrials|DOWN"
   ]
  }
 }
