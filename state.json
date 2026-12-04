@@ -139,7 +139,8 @@
   },
   "pre:2026-12-04": {
    "BE": -7.65,
-   "COHR": -7.24
+   "COHR": -7.24,
+   "ARM": -7.18
   }
  },
  "no_news": {
@@ -168,7 +169,8 @@
   ],
   "post:2026-12-03": [],
   "pre:2026-12-04": [
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Semis|DOWN"
   ]
  }
 }
