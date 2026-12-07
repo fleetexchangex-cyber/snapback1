@@ -150,9 +150,17 @@
    "NVDA": -7.08
   },
   "post:2026-12-04": {},
-  "pre:2026-12-07": {}
+  "pre:2026-12-07": {
+   "CHD": -8.01
+  }
  },
- "no_news": {},
+ "no_news": {
+  "CHD": {
+   "move": -8.01,
+   "at": "2026-12-07T04:46-05:00",
+   "when": "pre-market"
+  }
+ },
  "groups_alerted": {
   "regular:2026-12-03": [
    "Technology|UP",
