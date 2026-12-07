@@ -9,7 +9,8 @@
   "OKTA": -7.07,
   "CRWD": -8.52,
   "ZS": -8.23,
-  "VRT": -8.14
+  "VRT": -8.14,
+  "SNDK": -12.37
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -194,7 +195,8 @@
   ],
   "regular:2026-12-07": [
    "Industrials|DOWN",
-   "Software|DOWN"
+   "Software|DOWN",
+   "Technology|DOWN"
   ]
  }
 }
