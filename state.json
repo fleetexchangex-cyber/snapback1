@@ -160,7 +160,9 @@
   "pre:2026-12-07": {
    "CHD": -8.01,
    "TSLA": -9.29,
-   "SNDK": -7.28
+   "SNDK": -7.28,
+   "COHR": -7.38,
+   "GEV": -7.18
   }
  },
  "no_news": {},
@@ -182,7 +184,8 @@
   ],
   "post:2026-12-04": [],
   "pre:2026-12-07": [
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Industrials|DOWN"
   ]
  }
 }
