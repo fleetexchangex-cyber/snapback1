@@ -1,6 +1,10 @@
 {
  "date": "2026-12-07",
- "price_alerted": {},
+ "price_alerted": {
+  "MU": -8.45,
+  "DELL": -7.33,
+  "BE": -7.14
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -167,11 +171,6 @@
  },
  "no_news": {},
  "groups_alerted": {
-  "regular:2026-12-03": [
-   "Technology|UP",
-   "Software|UP",
-   "Semis|UP"
-  ],
   "post:2026-12-03": [],
   "pre:2026-12-04": [
    "Technology|DOWN",
@@ -185,6 +184,9 @@
   "post:2026-12-04": [],
   "pre:2026-12-07": [
    "Technology|DOWN",
+   "Industrials|DOWN"
+  ],
+  "regular:2026-12-07": [
    "Industrials|DOWN"
   ]
  }
