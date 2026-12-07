@@ -5,7 +5,8 @@
   "DELL": -7.33,
   "BE": -7.14,
   "IP": -7.59,
-  "STX": -7.09
+  "STX": -7.09,
+  "OKTA": -7.07
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -189,7 +190,8 @@
    "Industrials|DOWN"
   ],
   "regular:2026-12-07": [
-   "Industrials|DOWN"
+   "Industrials|DOWN",
+   "Software|DOWN"
   ]
  }
 }
