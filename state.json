@@ -1,6 +1,10 @@
 {
  "date": "2026-12-08",
- "price_alerted": {},
+ "price_alerted": {
+  "CMCSA": 7.39,
+  "OKTA": 7.42,
+  "CHTR": 9.08
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -189,11 +193,6 @@
  },
  "no_news": {},
  "groups_alerted": {
-  "regular:2026-12-04": [
-   "Semis|DOWN",
-   "Technology|DOWN",
-   "Industrials|DOWN"
-  ],
   "post:2026-12-04": [],
   "pre:2026-12-07": [
    "Technology|DOWN",
@@ -205,6 +204,7 @@
    "Technology|DOWN"
   ],
   "post:2026-12-07": [],
-  "pre:2026-12-08": []
+  "pre:2026-12-08": [],
+  "regular:2026-12-08": []
  }
 }
