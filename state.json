@@ -7,7 +7,9 @@
   "FTNT": 7.03,
   "DDOG": 10.54,
   "JKHY": -7.94,
-  "SMCI": -7.86
+  "SMCI": -7.86,
+  "CSCO": 7.35,
+  "FFIV": 7.99
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -216,7 +218,8 @@
   "post:2026-12-07": [],
   "pre:2026-12-08": [],
   "regular:2026-12-08": [
-   "Software|UP"
+   "Software|UP",
+   "Technology|UP"
   ]
  }
 }
