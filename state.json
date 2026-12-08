@@ -13,7 +13,8 @@
   "ZS": 7.25,
   "CRWD": 7.38,
   "HPE": 7.2,
-  "APP": 7.16
+  "APP": 7.16,
+  "TTD": 7.33
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -223,7 +224,8 @@
   "pre:2026-12-08": [],
   "regular:2026-12-08": [
    "Software|UP",
-   "Technology|UP"
+   "Technology|UP",
+   "Communication Services|UP"
   ]
  }
 }
