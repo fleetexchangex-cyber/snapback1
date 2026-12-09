@@ -1,21 +1,6 @@
 {
- "date": "2026-12-08",
- "price_alerted": {
-  "CMCSA": 7.39,
-  "OKTA": 7.42,
-  "CHTR": 14.17,
-  "FTNT": 7.03,
-  "DDOG": 10.54,
-  "JKHY": -7.94,
-  "SMCI": -7.86,
-  "CSCO": 7.35,
-  "FFIV": 7.99,
-  "ZS": 7.25,
-  "CRWD": 7.38,
-  "HPE": 7.2,
-  "APP": 7.16,
-  "TTD": 7.33
- },
+ "date": "2026-12-09",
+ "price_alerted": {},
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -204,19 +189,13 @@
   "0001193125-26-491083"
  ],
  "ext_alerted": {
-  "pre:2026-12-07": {
-   "CHD": -8.01,
-   "TSLA": -9.29,
-   "SNDK": -7.28,
-   "COHR": -7.38,
-   "GEV": -7.18
-  },
   "post:2026-12-07": {},
   "pre:2026-12-08": {},
   "post:2026-12-08": {
    "SNPS": 7.19,
    "LULU": -7.1
-  }
+  },
+  "pre:2026-12-09": {}
  },
  "no_news": {
   "SMCI": {
@@ -226,10 +205,6 @@
   }
  },
  "groups_alerted": {
-  "pre:2026-12-07": [
-   "Technology|DOWN",
-   "Industrials|DOWN"
-  ],
   "regular:2026-12-07": [
    "Industrials|DOWN",
    "Software|DOWN",
@@ -242,6 +217,7 @@
    "Technology|UP",
    "Communication Services|UP"
   ],
-  "post:2026-12-08": []
+  "post:2026-12-08": [],
+  "pre:2026-12-09": []
  }
 }
