@@ -9,7 +9,9 @@
   "GLW": -7.0,
   "CIEN": -13.11,
   "VRT": -7.26,
-  "SNDK": -7.09
+  "SNDK": -7.09,
+  "AMAT": -7.68,
+  "CAT": -7.49
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -257,7 +259,8 @@
   "regular:2026-12-10": [
    "Industrials|DOWN",
    "Financial Services|DOWN",
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Semis|DOWN"
   ]
  }
 }
