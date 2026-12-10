@@ -1,6 +1,8 @@
 {
  "date": "2026-12-10",
- "price_alerted": {},
+ "price_alerted": {
+  "AVGO": 8.98
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -235,17 +237,13 @@
   }
  },
  "groups_alerted": {
-  "regular:2026-12-08": [
-   "Software|UP",
-   "Technology|UP",
-   "Communication Services|UP"
-  ],
   "post:2026-12-08": [],
   "pre:2026-12-09": [],
   "regular:2026-12-09": [
    "Technology|UP"
   ],
   "post:2026-12-09": [],
-  "pre:2026-12-10": []
+  "pre:2026-12-10": [],
+  "regular:2026-12-10": []
  }
 }
