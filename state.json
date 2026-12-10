@@ -5,7 +5,8 @@
   "SKYD": 7.6,
   "MSTR": -7.23,
   "URI": -7.13,
-  "COIN": -7.26
+  "COIN": -7.26,
+  "GLW": -7.0
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -252,7 +253,8 @@
   "pre:2026-12-10": [],
   "regular:2026-12-10": [
    "Industrials|DOWN",
-   "Financial Services|DOWN"
+   "Financial Services|DOWN",
+   "Technology|DOWN"
   ]
  }
 }
