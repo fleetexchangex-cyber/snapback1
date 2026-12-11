@@ -9,7 +9,8 @@
   "MU": 7.49,
   "COHR": 8.22,
   "FLEX": 7.25,
-  "HAL": -7.06
+  "HAL": -7.06,
+  "CF": -7.42
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -284,7 +285,8 @@
    "Energy|DOWN",
    "Industrials|UP",
    "Semis|UP",
-   "Technology|UP"
+   "Technology|UP",
+   "Basic Materials|DOWN"
   ]
  }
 }
