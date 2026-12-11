@@ -4,7 +4,10 @@
   "APA": -7.93,
   "LUV": 7.31,
   "UAL": 7.57,
-  "DAL": 7.51
+  "DAL": 7.51,
+  "AVGO": 7.31,
+  "MU": 7.49,
+  "COHR": 8.22
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -277,7 +280,9 @@
   "pre:2026-12-11": [],
   "regular:2026-12-11": [
    "Energy|DOWN",
-   "Industrials|UP"
+   "Industrials|UP",
+   "Semis|UP",
+   "Technology|UP"
   ]
  }
 }
