@@ -320,7 +320,7 @@ def classify(t, ret, spy_ret, peers_down, need, earn_8k):
 
 
 EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", "takeover", "bid for", "agrees",
-               "agreement", "guidance", "outlook", "forecast", "raises", "lowers", "cuts", "beats", "misses",
+               "agreement", "guidance", "outlook", "raises", "lowers", "cuts", "beats", "misses",
                "results", "earnings", "quarter", "lawsuit", "sues", "sued", "probe", "investigation", "subpoena",
                "sec", "doj", "ftc", "fda", "approval", "approves", "rejects", "recall", "downgrade", "downgrades",
                "upgrade", "upgrades", "resign", "resigns", "steps down", "names new", "contract", "wins", "awarded",
@@ -338,7 +338,7 @@ STRONG_EVENTS = ("acquire", "acquisition", "to buy", "buyout", "merger", "takeov
                  "downgrades", "upgrade", "upgrades", "resigns", "steps down", "guidance", "cuts", "raises",
                  "bankruptcy", "breach", "hack", "outage", "tariff", "ban", "short seller", "gigawatt", "gw",
                  "layoffs", "halt", "delay", "misses", "beats")
-COMMENTARY = ("?", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
+COMMENTARY = ("?", "market forecast", "market report", "profiling", "key players", "market size", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
               "here’s why", "how hard", "what is driving", "explain")
 
 
