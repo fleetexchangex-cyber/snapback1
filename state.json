@@ -270,13 +270,7 @@
    "BMY": -9.68
   }
  },
- "no_news": {
-  "BMY": {
-   "move": -9.68,
-   "at": "2026-12-14T07:02-05:00",
-   "when": "pre-market"
-  }
- },
+ "no_news": {},
  "groups_alerted": {
   "regular:2026-12-10": [
    "Industrials|DOWN",
