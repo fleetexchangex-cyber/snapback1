@@ -1,6 +1,10 @@
 {
  "date": "2026-12-14",
- "price_alerted": {},
+ "price_alerted": {
+  "SKYD": 7.09,
+  "DDOG": 8.61,
+  "SNDK": 8.75
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -272,14 +276,14 @@
    "BMY": -9.68
   }
  },
- "no_news": {},
+ "no_news": {
+  "SKYD": {
+   "move": 7.09,
+   "at": "2026-12-14T09:46-05:00",
+   "when": "today"
+  }
+ },
  "groups_alerted": {
-  "regular:2026-12-10": [
-   "Industrials|DOWN",
-   "Financial Services|DOWN",
-   "Technology|DOWN",
-   "Semis|DOWN"
-  ],
   "post:2026-12-10": [],
   "pre:2026-12-11": [],
   "regular:2026-12-11": [
@@ -290,6 +294,9 @@
    "Basic Materials|DOWN"
   ],
   "post:2026-12-11": [],
-  "pre:2026-12-14": []
+  "pre:2026-12-14": [],
+  "regular:2026-12-14": [
+   "Software|UP"
+  ]
  }
 }
