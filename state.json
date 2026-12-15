@@ -1,6 +1,8 @@
 {
  "date": "2026-12-15",
- "price_alerted": {},
+ "price_alerted": {
+  "ORCL": 8.78
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -302,13 +304,6 @@
   }
  },
  "groups_alerted": {
-  "regular:2026-12-11": [
-   "Energy|DOWN",
-   "Industrials|UP",
-   "Semis|UP",
-   "Technology|UP",
-   "Basic Materials|DOWN"
-  ],
   "post:2026-12-11": [],
   "pre:2026-12-14": [],
   "regular:2026-12-14": [
@@ -316,6 +311,7 @@
    "Technology|UP"
   ],
   "post:2026-12-14": [],
-  "pre:2026-12-15": []
+  "pre:2026-12-15": [],
+  "regular:2026-12-15": []
  }
 }
