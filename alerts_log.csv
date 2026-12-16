@@ -7,3 +7,5 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-16T19:02:17+00:00,2026-12-16 20:02,BE,Price move up,regular,7.56,191.625,FYI,FYI | SNAPBACK ALERT - PRICE MOVE
 2026-12-16T19:02:18+00:00,2026-12-16 20:02,VRT,Sector move up,regular,7.26,180.4401,FYI,FYI | SNAPBACK SECTOR MOVE - Industrials UP
 2026-12-16T19:31:43+00:00,2026-12-16 20:31,QCOM,Price move up,regular,7.01,156.21,FYI,FYI | SNAPBACK ALERT - PRICE MOVE
+2026-12-16T20:02:08+00:00,2026-12-16 21:02,CIEN,Price move up,regular,13.19,278.22,FYI,FYI | SNAPBACK ALERT - PRICE MOVE (moving further)
+2026-12-16T20:02:09+00:00,2026-12-16 21:02,RVTY,Sector move up,regular,7.25,157.6,FYI,FYI | SNAPBACK SECTOR MOVE - Healthcare UP
