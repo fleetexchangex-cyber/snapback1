@@ -90,7 +90,7 @@ ITEM_NAMES = {**IMPORTANT_ITEMS, "2.02": "Results of operations (earnings)",
 # Filing items that make a price move "company news" worth a PRIORITY alert.
 STRONG_ITEMS = {"1.01", "1.03", "1.05", "2.01", "2.02", "2.05", "2.06", "4.02", "5.01"}
 # A move this big with no news found at all is a PRIORITY alert (smaller no-news moves are FYI).
-LOUD_NO_NEWS_PCT = float(os.getenv("LOUD_NO_NEWS_PCT", "8"))
+LOUD_NO_NEWS_PCT = float(os.getenv("LOUD_NO_NEWS_PCT", "7"))
 # Stocks that mostly follow bitcoin: always FYI unless they report earnings.
 CRYPTO = set(os.getenv("CRYPTO_TICKERS", "MSTR,COIN,HOOD").split(","))
 # Pre-market / after-hours: the last this-many traded 15-minute bars must all show the move,
@@ -113,7 +113,7 @@ def alert_tier(t, r, real_news, new_filings, sector_like, earnings, any_headline
     if not new_filings:
         if any_headlines:
             return True                  # NO FRESH NEWS (only commentary / older stories): buzz
-        return abs(r) * 100 >= LOUD_NO_NEWS_PCT   # NO NEWS FOUND at all: buzz from 8%
+        return abs(r) * 100 >= LOUD_NO_NEWS_PCT   # NO NEWS FOUND at all: buzz from 7%
     return False                         # only a routine filing
 
 
