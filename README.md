@@ -17,14 +17,15 @@ PRIORITY:
 - A 7%+ move with fresh company news: an 8-K with earnings, a deal, a write-down, a
   restructuring, a restatement, bankruptcy or a change of control, or a fresh company
   headline when the rest of its sector is not moving the same way.
-- A 10%+ move with no news found at all.
+- A 7%+ move with no fresh news (only commentary or older stories found).
+- An 8%+ move with no news found at all.
 - "NEWS NOW OUT" follow-ups.
 - Market-wide summaries (more than 10 stocks at once).
 - Important SEC filings (see the list below).
 
 FYI:
 - Sector bundles, and stocks whose only headline is shared with a sector-wide move.
-- A 7-10% move with no fresh news, or with only a routine filing.
+- A 7-8% move with no news found at all, or a move with only a routine filing.
 - Crypto-linked stocks (MSTR, COIN, HOOD), which mostly follow bitcoin, unless they report earnings.
 
 Dropped completely: director appointments and lower-level executive changes, routine
@@ -98,7 +99,7 @@ After that it runs on its own schedule.
 Repository variables (Settings > Secrets and variables > Actions > Variables):
 - `DROP_PCT` - size of drop that triggers a price alert, in percent (default 7)
 - `UP_PCT` - size of rise that triggers a price alert, in percent (default 7)
-- `LOUD_NO_NEWS_PCT` - a no-news move this big is PRIORITY instead of FYI (default 10)
+- `LOUD_NO_NEWS_PCT` - a no-news move this big is PRIORITY instead of FYI (default 8)
 - `CRYPTO_TICKERS` - stocks treated as crypto-linked, comma-separated (default MSTR,COIN,HOOD)
 - `EXT_CONFIRM_BARS` - pre-market/after-hours periods that must confirm a move (default 3)
 

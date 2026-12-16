@@ -90,7 +90,7 @@ ITEM_NAMES = {**IMPORTANT_ITEMS, "2.02": "Results of operations (earnings)",
 # Filing items that make a price move "company news" worth a PRIORITY alert.
 STRONG_ITEMS = {"1.01", "1.03", "1.05", "2.01", "2.02", "2.05", "2.06", "4.02", "5.01"}
 # A move this big with no news found at all is a PRIORITY alert (smaller no-news moves are FYI).
-LOUD_NO_NEWS_PCT = float(os.getenv("LOUD_NO_NEWS_PCT", "10"))
+LOUD_NO_NEWS_PCT = float(os.getenv("LOUD_NO_NEWS_PCT", "8"))
 # Stocks that mostly follow bitcoin: always FYI unless they report earnings.
 CRYPTO = set(os.getenv("CRYPTO_TICKERS", "MSTR,COIN,HOOD").split(","))
 # Pre-market / after-hours: the last this-many traded 15-minute bars must all show the move,
@@ -101,7 +101,7 @@ EXT_CONFIRM_BARS = int(os.getenv("EXT_CONFIRM_BARS", "3"))
 DROP_ONLY_ITEMS = {"2.01", "3.01", "5.01", "5.02"}
 
 
-def alert_tier(t, r, real_news, new_filings, sector_like, earnings):
+def alert_tier(t, r, real_news, new_filings, sector_like, earnings, any_headlines=True):
     """True = PRIORITY (buzz), False = FYI (silent)."""
     strong_filing = any(set(f["items"]) & STRONG_ITEMS for f in new_filings)
     if t in CRYPTO:
@@ -111,7 +111,9 @@ def alert_tier(t, r, real_news, new_filings, sector_like, earnings):
     if real_news:
         return not sector_like           # own headline, unless the whole group moved with it
     if not new_filings:
-        return abs(r) * 100 >= LOUD_NO_NEWS_PCT   # nothing found at all: only big moves buzz
+        if any_headlines:
+            return True                  # NO FRESH NEWS (only commentary / older stories): buzz
+        return abs(r) * 100 >= LOUD_NO_NEWS_PCT   # NO NEWS FOUND at all: buzz from 8%
     return False                         # only a routine filing
 
 
@@ -593,7 +595,8 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         if r < 0:
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t))
+        loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t),
+                          any_headlines=bool(news))
         send("\n".join(lines), loud=loud)
         sent += 1
         alerted[t] = round(r * 100, 2)
