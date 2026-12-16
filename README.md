@@ -7,12 +7,37 @@ into Claude, which then writes the full analysis.
 
 It gives facts only, never a trade call.
 
+## PRIORITY and FYI alerts
+
+Every message starts with PRIORITY or FYI. PRIORITY messages notify you as usual;
+FYI messages arrive silently (no sound or buzz), so they are there when you scroll but
+do not interrupt you.
+
+PRIORITY:
+- A 7%+ move with fresh company news: an 8-K with earnings, a deal, a write-down, a
+  restructuring, a restatement, bankruptcy or a change of control, or a fresh company
+  headline when the rest of its sector is not moving the same way.
+- A 10%+ move with no news found at all.
+- "NEWS NOW OUT" follow-ups.
+- Market-wide summaries (more than 10 stocks at once).
+- Important SEC filings (see the list below).
+
+FYI:
+- Sector bundles, and stocks whose only headline is shared with a sector-wide move.
+- A 7-10% move with no fresh news, or with only a routine filing.
+- Crypto-linked stocks (MSTR, COIN, HOOD), which mostly follow bitcoin, unless they report earnings.
+
+Dropped completely: director appointments and lower-level executive changes, routine
+loan and bond paperwork, and deals closing that were announced earlier (with the delisting
+or board changes that follow).
+
 ## What triggers an alert
 
 **1. Big price moves** (pre-market from 4:00, regular session, after-hours until 20:00 New York)
 - A stock down 7% or more, or up 7% or more, versus the last regular-session close.
 - Pre-market and after-hours alerts are labelled as such; trading is thin then, so the move can
-  change at the open. A stock flagged after-hours or pre-market only alerts again if the move
+  change at the open. To filter out stray prints, the last 3 traded 15-minute periods must all
+  show the move before it alerts. A stock flagged after-hours or pre-market only alerts again if the move
   grows by another 5 points.
 - Alerted once per stock per session, and again only if the move grows by another 5 points.
 - If more than 10 stocks trigger at once (a market-wide day), you get one summary instead.
@@ -35,7 +60,7 @@ A new 8-K from one of these companies with one of these items:
 | 1.01 / 1.02 | Entered or ended a material agreement (routine loan deals are skipped) |
 | 1.03 | Bankruptcy or receivership |
 | 1.05 | Material cybersecurity incident |
-| 2.01 | Completed an acquisition or sale of assets |
+| 2.01 | Completed an acquisition or sale of assets (skipped when it is just an announced deal closing) |
 | 2.04 | Event that accelerates a debt obligation |
 | 2.05 | Restructuring or exit costs |
 | 2.06 | Material impairment |
@@ -43,7 +68,7 @@ A new 8-K from one of these companies with one of these items:
 | 4.01 | Change of auditor |
 | 4.02 | Past financial statements can no longer be relied on |
 | 5.01 | Change in control |
-| 5.02 | CEO, CFO, COO or President leaving (board and pay changes are skipped) |
+| 5.02 | CEO, CFO, COO or President leaving, named in the same sentence as the departure (board, pay, deputy and accounting roles are skipped) |
 
 Earnings releases (item 2.02) are not alerted on their own; the Claude morning briefing covers earnings.
 
@@ -73,6 +98,9 @@ After that it runs on its own schedule.
 Repository variables (Settings > Secrets and variables > Actions > Variables):
 - `DROP_PCT` - size of drop that triggers a price alert, in percent (default 7)
 - `UP_PCT` - size of rise that triggers a price alert, in percent (default 7)
+- `LOUD_NO_NEWS_PCT` - a no-news move this big is PRIORITY instead of FYI (default 10)
+- `CRYPTO_TICKERS` - stocks treated as crypto-linked, comma-separated (default MSTR,COIN,HOOD)
+- `EXT_CONFIRM_BARS` - pre-market/after-hours periods that must confirm a move (default 3)
 
 Other settings are listed at the top of `snapback.py`.
 

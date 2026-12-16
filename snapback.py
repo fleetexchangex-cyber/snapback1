@@ -86,6 +86,35 @@ IMPORTANT_ITEMS = {
 ITEM_NAMES = {**IMPORTANT_ITEMS, "2.02": "Results of operations (earnings)",
               "7.01": "Regulation FD disclosure", "8.01": "Other events", "9.01": "Exhibits"}
 
+# ---- alert tiers: PRIORITY alerts buzz, FYI alerts arrive silently
+# Filing items that make a price move "company news" worth a PRIORITY alert.
+STRONG_ITEMS = {"1.01", "1.03", "1.05", "2.01", "2.02", "2.05", "2.06", "4.02", "5.01"}
+# A move this big with no news found at all is a PRIORITY alert (smaller no-news moves are FYI).
+LOUD_NO_NEWS_PCT = float(os.getenv("LOUD_NO_NEWS_PCT", "10"))
+# Stocks that mostly follow bitcoin: always FYI unless they report earnings.
+CRYPTO = set(os.getenv("CRYPTO_TICKERS", "MSTR,COIN,HOOD").split(","))
+# Pre-market / after-hours: the last this-many traded 15-minute bars must all show the move,
+# so a stray print (Colgate -7.5%, CF -8.8% on 14 Dec) does not alert.
+EXT_CONFIRM_BARS = int(os.getenv("EXT_CONFIRM_BARS", "3"))
+# Filings with item 2.01 (deal closed) and nothing outside these items are dropped: a deal closing
+# that was announced long ago, plus the delisting, change of control and board changes that follow it.
+DROP_ONLY_ITEMS = {"2.01", "3.01", "5.01", "5.02"}
+
+
+def alert_tier(t, r, real_news, new_filings, sector_like, earnings):
+    """True = PRIORITY (buzz), False = FYI (silent)."""
+    strong_filing = any(set(f["items"]) & STRONG_ITEMS for f in new_filings)
+    if t in CRYPTO:
+        return earnings
+    if strong_filing:
+        return True                      # earnings, deal, write-down etc. filed with the move
+    if real_news:
+        return not sector_like           # own headline, unless the whole group moved with it
+    if not new_filings:
+        return abs(r) * 100 >= LOUD_NO_NEWS_PCT   # nothing found at all: only big moves buzz
+    return False                         # only a routine filing
+
+
 BACKTEST = (
     "Backtest base rates (S&P 500 + Nasdaq 100 stocks, 2014 to Nov 2025, 10 trading days "
     "after the drop vs the S&P 500): earnings drops -0.4%, 45% up; collateral drops 7%+ "
@@ -122,14 +151,18 @@ def save_state(state):
     STATE_FILE.write_text(json.dumps(state, indent=1))
 
 
-def send(text):
+def send(text, loud=True):
+    """loud=True: normal notification, first line starts PRIORITY.
+    loud=False: delivered silently (no sound or buzz), first line starts FYI."""
+    text = ("PRIORITY | " if loud else "FYI | ") + text
     if DRY_RUN:
         print(text + "\n" + "-" * 70, flush=True)
         return
     for attempt in range(3):
         r = requests.post(
             f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-            json={"chat_id": CHAT_ID, "text": text[:4000], "disable_web_page_preview": True},
+            json={"chat_id": CHAT_ID, "text": text[:4000], "disable_web_page_preview": True,
+                  "disable_notification": not loud},
             timeout=20,
         )
         if r.status_code == 429:  # Telegram rate limit
@@ -236,15 +269,16 @@ def is_senior_departure(url):
                  "earlier resignation", "earlier death, resignation", "resignation or removal",
                  "death, resignation or removal"):
         text = text.replace(junk, " ")
+    # deputy and accounting titles contain "chief financial officer" etc. but are not the top job
+    for junk in ("deputy chief", "chief accounting officer", "principal accounting officer"):
+        text = text.replace(junk, " ")
     start = text.find("5.02")
     section = text[start:start + 6000] if start >= 0 else text
-    for d in DEPART:
-        i = section.find(d)
-        while i >= 0:
-            window = section[max(0, i - 400): i + 400]
-            if any(s in window for s in SENIOR):
-                return True
-            i = section.find(d, i + 1)
+    # The departure and the senior title must be in the same sentence, so "X retires; his team now
+    # reports to the chief executive officer" does not count as a CEO leaving.
+    for sentence in re.split(r"\.\s+", section):
+        if any(d in sentence for d in DEPART) and any(s in sentence for s in SENIOR):
+            return True
     return False
 
 
@@ -399,6 +433,7 @@ def extended_moves(tickers, daily_close, now=None):
         sess = (idx.date == today) & (mins >= 4 * 60) & (mins < 9 * 60 + 30)
     else:               # after-hours: bars from 16:00 today
         sess = (idx.date == today) & (mins >= 16 * 60)
+    sess = sess & (idx <= pd.Timestamp(now))   # only bars that have started by now
     dc = daily_close.dropna(how="all")
     dates = pd.Index([d.date() for d in dc.index])
     pick = dc[dates < today] if now.hour < 12 else dc[dates == today]   # pre: last session; post: today's close
@@ -412,7 +447,17 @@ def extended_moves(tickers, daily_close, now=None):
     fresh = last_time.apply(lambda ts: ts is not None and (pd.Timestamp(now) - ts) <= pd.Timedelta(minutes=45))
     bars = s_cl.notna().sum()
     ret = last / ref - 1
-    ok = fresh & (bars >= 2)
+
+    def confirmed(col):
+        # the last EXT_CONFIRM_BARS traded bars must all be beyond 80% of the alert threshold, same direction
+        vals = s_cl[col].dropna().iloc[-EXT_CONFIRM_BARS:]
+        if len(vals) < EXT_CONFIRM_BARS or pd.isna(ref.get(col)):
+            return False
+        rr = vals / ref[col] - 1
+        return bool((rr <= -0.8 * DROP_PCT / 100).all() or (rr >= 0.8 * UP_PCT / 100).all())
+
+    conf = pd.Series({c: confirmed(c) for c in s_cl.columns})
+    ok = fresh & conf.reindex(fresh.index).fillna(False).astype(bool)
     ok["SPY"] = True
     return ret.where(ok), last, ref, bars
 
@@ -548,7 +593,8 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         if r < 0:
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines))
+        loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t))
+        send("\n".join(lines), loud=loud)
         sent += 1
         alerted[t] = round(r * 100, 2)
 
@@ -567,7 +613,7 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         if b["dir"] == "DOWN":
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines))
+        send("\n".join(lines), loud=False)
         sent += 1
         groups_done.append(gkey)
     return sent
@@ -702,8 +748,12 @@ def run(state, force=False):
         # Item 5.02 on its own is mostly board and pay changes: keep it only for a senior executive leaving.
         if important == ["5.02"] and (f["form"].endswith("/A") or not is_senior_departure(f["url"])):
             continue
-        # Item 1.01 together with 2.03 (new debt) is almost always a routine loan or bond deal.
-        if important == ["1.01"] and "2.03" in f["items"]:
+        # Item 1.01 together with 2.03 (new debt) or 3.03 (changes to securityholder rights, e.g. a bond
+        # indenture) is almost always a routine loan or bond deal.
+        if important == ["1.01"] and ("2.03" in f["items"] or "3.03" in f["items"]):
+            continue
+        # A deal closing (2.01) plus only the delisting / control / board changes that follow it: already known.
+        if "2.01" in important and set(important) <= DROP_ONLY_ITEMS:
             continue
         t = ticker_of_cik[f["cik"]]
         lines = [
