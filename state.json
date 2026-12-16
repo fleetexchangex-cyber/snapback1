@@ -13,7 +13,12 @@
   "CIEN": 8.11,
   "FFIV": 7.31,
   "MU": 7.2,
-  "SMCI": 7.35
+  "SMCI": 7.35,
+  "VRT": 7.26,
+  "ON": 7.31,
+  "BE": 7.56,
+  "MPWR": 7.58,
+  "DELL": 7.78
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -357,7 +362,8 @@
   ],
   "regular:2026-12-16": [
    "Semis|UP",
-   "Technology|UP"
+   "Technology|UP",
+   "Industrials|UP"
   ]
  }
 }
