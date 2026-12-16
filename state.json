@@ -307,13 +307,7 @@
   "post:2026-12-15": {},
   "pre:2026-12-16": {}
  },
- "no_news": {
-  "CL": {
-   "move": -7.54,
-   "at": "2026-12-14T17:16-05:00",
-   "when": "after-hours"
-  }
- },
+ "no_news": {},
  "groups_alerted": {
   "regular:2026-12-14": [
    "Software|UP",
