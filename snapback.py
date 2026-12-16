@@ -46,6 +46,7 @@ import yfinance as yf
 
 HERE = Path(__file__).parent
 STATE_FILE = HERE / "state.json"
+ALERT_LOG = HERE / "alerts_log.csv"   # one row per stock per alert sent, for tracking what happened next
 NY = ZoneInfo("America/New_York")
 STHLM = ZoneInfo("Europe/Stockholm")
 
@@ -153,9 +154,32 @@ def save_state(state):
     STATE_FILE.write_text(json.dumps(state, indent=1))
 
 
-def send(text, loud=True):
+LOG_COLUMNS = ["time_utc", "time_stockholm", "ticker", "alert", "session", "move_pct", "price", "tier", "headline"]
+
+
+def log_alert(track, loud, text):
+    """Append one row per stock in a sent alert to alerts_log.csv (committed to the repo by the workflow).
+    track: list of (ticker, alert type, move as a fraction or None, price or None)."""
+    import csv
+    now = datetime.now(NY)
+    session = session_now() or "closed"
+    new = not ALERT_LOG.exists()
+    with ALERT_LOG.open("a", newline="") as fh:
+        w = csv.writer(fh)
+        if new:
+            w.writerow(LOG_COLUMNS)
+        for t, kind, move, price in track:
+            w.writerow([now.astimezone(ZoneInfo("UTC")).isoformat(timespec="seconds"),
+                        now.astimezone(STHLM).strftime("%Y-%m-%d %H:%M"), t, kind, session,
+                        "" if move is None else round(move * 100, 2),
+                        "" if price is None or pd.isna(price) else round(float(price), 4),
+                        "PRIORITY" if loud else "FYI", text.splitlines()[0][:120]])
+
+
+def send(text, loud=True, track=None):
     """loud=True: normal notification, first line starts PRIORITY.
-    loud=False: delivered silently (no sound or buzz), first line starts FYI."""
+    loud=False: delivered silently (no sound or buzz), first line starts FYI.
+    track: stocks in this alert, logged to alerts_log.csv once the message is sent."""
     text = ("PRIORITY | " if loud else "FYI | ") + text
     if DRY_RUN:
         print(text + "\n" + "-" * 70, flush=True)
@@ -172,6 +196,11 @@ def send(text, loud=True):
             continue
         r.raise_for_status()
         time.sleep(0.5)
+        if track:
+            try:
+                log_alert(track, loud, text)
+            except Exception as e:   # logging must never stop alerts
+                log(f"could not write alert log: {e}")
         return
     log("gave up sending a message after Telegram rate limits")
 
@@ -469,6 +498,12 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
     """Send alerts for stocks moving DROP_PCT down / UP_PCT up. Returns the number of messages sent."""
     sent = 0
     alerted = state["ext_alerted"][store_key] if store_key else state["price_alerted"]
+
+    def px_now(t):
+        try:
+            return float(ext[0][t]) if ext else float(close[t].dropna().iloc[-1])
+        except Exception:
+            return None
     label = SESSION_LABEL[session]
     when = {"regular": "today", "pre": "pre-market", "post": "after-hours"}[session]
     hits = []
@@ -500,7 +535,7 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
                  "Biggest: " + ", ".join(f"{t} {pct(r)}" for t, r, _ in hits[:20]),
                  "By sector: " + ", ".join(f"{g} {n}" for g, n in
                                           pd.Series([group[t] for t, _, _ in hits]).value_counts().head(6).items())]
-        send("\n".join(lines))
+        send("\n".join(lines), track=[(t, f"Summary{label.lower()}", r, px_now(t)) for t, r, _ in hits])
         for t, r, _ in hits:
             alerted[t] = round(r * 100, 2)
         return 1
@@ -597,7 +632,8 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t),
                           any_headlines=bool(news))
-        send("\n".join(lines), loud=loud)
+        kind = {"regular": "Price move", "pre": "Pre-market", "post": "After-hours"}[session]
+        send("\n".join(lines), loud=loud, track=[(t, f"{kind} {'up' if r > 0 else 'down'}", r, px_now(t))])
         sent += 1
         alerted[t] = round(r * 100, 2)
 
@@ -616,7 +652,8 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         if b["dir"] == "DOWN":
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines), loud=False)
+        send("\n".join(lines), loud=False,
+             track=[(t, f"Sector move {b['dir'].lower()}", r, px_now(t)) for t, r in movers])
         sent += 1
         groups_done.append(gkey)
     return sent
@@ -650,7 +687,7 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
             lines.append("Headlines (check the times - the move came before or after these):")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines))
+        send("\n".join(lines), track=[(t, "News now out", None, None)])
         sent += 1
         del state["no_news"][t]
     return sent
@@ -774,7 +811,13 @@ def run(state, force=False):
             lines.append("Headlines:")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines))
+        price = None
+        if close is not None and t in close:
+            try:
+                price = float(close[t].dropna().iloc[-1])   # last close; replaced by the live price when analysed
+            except Exception:
+                pass
+        send("\n".join(lines), track=[(t, "SEC filing", None, price)])
         sent += 1
 
     log(f"done: {sent} message(s) sent")
