@@ -1,6 +1,10 @@
 {
  "date": "2026-12-16",
- "price_alerted": {},
+ "price_alerted": {
+  "LRCX": 7.11,
+  "SNDK": 7.53,
+  "WDC": 7.61
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -326,10 +330,6 @@
  },
  "no_news": {},
  "groups_alerted": {
-  "regular:2026-12-14": [
-   "Software|UP",
-   "Technology|UP"
-  ],
   "post:2026-12-14": [],
   "pre:2026-12-15": [],
   "regular:2026-12-15": [
@@ -337,6 +337,10 @@
   ],
   "post:2026-12-15": [],
   "pre:2026-12-16": [
+   "Technology|UP"
+  ],
+  "regular:2026-12-16": [
+   "Semis|UP",
    "Technology|UP"
   ]
  }
