@@ -782,7 +782,8 @@ def run(state, force=False):
 
 if __name__ == "__main__":
     if "--test" in sys.argv:
-        send("Snapback test message: the bot can reach this chat.")
+        send("Snapback test message: the bot can reach this chat. This one should make a sound.")
+        send("Snapback test message: this one should arrive silently (no sound or buzz).", loud=False)
     else:
         if not DRY_RUN and not (TOKEN and CHAT_ID):
             # Exit cleanly so GitHub does not email a failure every 15 minutes before setup is done.
