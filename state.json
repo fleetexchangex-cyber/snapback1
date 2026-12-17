@@ -25,7 +25,9 @@
   "COIN": 7.06,
   "ORCL": 7.27,
   "GFS": 7.24,
-  "DDOG": 7.08
+  "DDOG": 7.08,
+  "APO": 7.24,
+  "NXPI": 7.47
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -403,7 +405,8 @@
    "Technology|UP",
    "Semis|UP",
    "Industrials|UP",
-   "Software|UP"
+   "Software|UP",
+   "Financial Services|UP"
   ]
  }
 }
