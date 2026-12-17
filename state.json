@@ -5,7 +5,10 @@
   "DELL": 7.27,
   "NVDA": 8.76,
   "STX": 8.9,
-  "BE": 9.14
+  "BE": 9.14,
+  "VRT": 7.2,
+  "MPWR": 7.26,
+  "HOOD": 7.97
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -354,7 +357,13 @@
    "MRNA": 28.15
   }
  },
- "no_news": {},
+ "no_news": {
+  "HOOD": {
+   "move": 7.97,
+   "at": "2026-12-17T10:02-05:00",
+   "when": "today"
+  }
+ },
  "groups_alerted": {
   "post:2026-12-15": [],
   "pre:2026-12-16": [
@@ -370,7 +379,8 @@
   "pre:2026-12-17": [],
   "regular:2026-12-17": [
    "Technology|UP",
-   "Semis|UP"
+   "Semis|UP",
+   "Industrials|UP"
   ]
  }
 }
