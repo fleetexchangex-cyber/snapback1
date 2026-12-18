@@ -6,7 +6,9 @@
   "ZS": 7.14,
   "FTNT": 7.54,
   "PANW": 7.18,
-  "WDC": -7.11
+  "WDC": -7.11,
+  "FFIV": 7.36,
+  "CCL": 7.86
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -398,7 +400,8 @@
   "pre:2026-12-18": [],
   "regular:2026-12-18": [
    "Software|UP",
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Technology|UP"
   ]
  },
  "filings_cache": [
@@ -583,6 +586,18 @@
    "name": "Accenture plc  (ACN)  (CIK 0001467373)",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-500401",
+   "cik": 883241,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "8.01"
+   ],
+   "name": "SYNOPSYS INC  (SNPS)  (CIK 0000883241)",
+   "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/d14631d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/0001193125-26-500401-index.htm"
   },
   {
    "adsh": "0001193125-26-500266",
@@ -1066,19 +1081,6 @@
    "name": "Kraft Heinz Co  (KHC)  (CIK 0001637459)",
    "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/khc-20261214.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/0001637459-26-000095-index.htm"
-  },
-  {
-   "adsh": "0001564708-26-000282",
-   "cik": 1564708,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/nws-20261214.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/0001564708-26-000282-index.htm"
   },
   {
    "adsh": "0001193125-26-497579",
