@@ -44,3 +44,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-18T15:16:34+00:00,2026-12-18 16:16,ZS,Sector move up,regular,7.14,288.11,FYI,FYI | SNAPBACK SECTOR MOVE - Software UP
 2026-12-18T15:16:34+00:00,2026-12-18 16:16,CRWD,Sector move up,regular,7.03,258.055,FYI,FYI | SNAPBACK SECTOR MOVE - Software UP
 2026-12-18T15:31:48+00:00,2026-12-18 16:31,PANW,Price move up,regular,7.18,499.455,FYI,FYI | SNAPBACK ALERT - PRICE MOVE
+2026-12-18T15:32:47+00:00,2026-12-18 16:32,WDC,Sector move down,regular,-7.11,353.0,FYI,FYI | SNAPBACK SECTOR MOVE - Technology DOWN
