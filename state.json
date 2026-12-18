@@ -10,7 +10,8 @@
   "FFIV": 7.36,
   "CCL": 7.86,
   "CHTR": 7.45,
-  "APP": 7.1
+  "APP": 7.1,
+  "RDDT": 7.5
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -583,6 +584,810 @@
    "name": "Accenture plc  (ACN)  (CIK 0001467373)",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-500401",
+   "cik": 883241,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "8.01"
+   ],
+   "name": "SYNOPSYS INC  (SNPS)  (CIK 0000883241)",
+   "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/d14631d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/0001193125-26-500401-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-500266",
+   "cik": 1137774,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PRUDENTIAL FINANCIAL INC  (PFH, PRH, PRS, PRU)  (CIK 0001137774)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526500266/d197629d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526500266/0001193125-26-500266-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-138520",
+   "cik": 1415404,
+   "form": "8-K/A",
+   "date": "2026-12-17",
+   "items": [
+    "9.01"
+   ],
+   "name": "EchoStar CORP  (ECHO)  (CIK 0001415404)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/sats-20261001x8ka.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/0001104659-26-138520-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-138146",
+   "cik": 1022671,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "STEEL DYNAMICS INC  (STLD)  (CIK 0001022671)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/tm2632135d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/0001104659-26-138146-index.htm"
+  },
+  {
+   "adsh": "0000950142-26-003318",
+   "cik": 857005,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.07"
+   ],
+   "name": "PTC INC.  (PTC)  (CIK 0000857005)",
+   "url": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/eh260868911_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/0000950142-26-003318-index.htm"
+  },
+  {
+   "adsh": "0000899051-26-000168",
+   "cik": 899051,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/all-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/0000899051-26-000168-index.htm"
+  },
+  {
+   "adsh": "0000875320-26-000319",
+   "cik": 875320,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "VERTEX PHARMACEUTICALS INC / MA  (VRTX)  (CIK 0000875320)",
+   "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/vrtx-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/0000875320-26-000319-index.htm"
+  },
+  {
+   "adsh": "0000858877-26-000212",
+   "cik": 858877,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.07"
+   ],
+   "name": "CISCO SYSTEMS, INC.  (CSCO)  (CIK 0000858877)",
+   "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/0000858877-26-000212-index.htm"
+  },
+  {
+   "adsh": "0000723254-26-000052",
+   "cik": 723254,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "CINTAS CORP  (CTAS)  (CIK 0000723254)",
+   "url": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000052/ctas-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/723254/000072325426000052/0000723254-26-000052-index.htm"
+  },
+  {
+   "adsh": "0000723125-26-000042",
+   "cik": 723125,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "MICRON TECHNOLOGY INC  (MU)  (CIK 0000723125)",
+   "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/mu-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/0000723125-26-000042-index.htm"
+  },
+  {
+   "adsh": "0000320187-26-000222",
+   "cik": 320187,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "NIKE, Inc.  (NKE)  (CIK 0000320187)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/nke-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/320187/000032018726000222/0000320187-26-000222-index.htm"
+  },
+  {
+   "adsh": "0000277135-26-000100",
+   "cik": 277135,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.02"
+   ],
+   "name": "W.W. GRAINGER, INC.  (GWW)  (CIK 0000277135)",
+   "url": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000100/gww-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/277135/000027713526000100/0000277135-26-000100-index.htm"
+  },
+  {
+   "adsh": "0000106535-26-000017",
+   "cik": 106535,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "WEYERHAEUSER CO  (WY)  (CIK 0000106535)",
+   "url": "https://www.sec.gov/Archives/edgar/data/106535/000010653526000017/wy-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/106535/000010653526000017/0000106535-26-000017-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-079770",
+   "cik": 920760,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "LENNAR CORP /NEW/  (LEN, LEN-B)  (CIK 0000920760)",
+   "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/len-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/0001628280-26-079770-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-079728",
+   "cik": 1754301,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "Fox Corp  (FOX, FOXA)  (CIK 0001754301)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1754301/000162828026079728/fox-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1754301/000162828026079728/0001628280-26-079728-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-079456",
+   "cik": 898293,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "JABIL INC  (JBL)  (CIK 0000898293)",
+   "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/0001628280-26-079456-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-079447",
+   "cik": 1466258,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026079447/tt-20261212.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026079447/0001628280-26-079447-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000283",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000283/nws-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000283/0001564708-26-000283-index.htm"
+  },
+  {
+   "adsh": "0001213900-26-129927",
+   "cik": 29989,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02"
+   ],
+   "name": "OMNICOM GROUP INC.  (OMC)  (CIK 0000029989)",
+   "url": "https://www.sec.gov/Archives/edgar/data/29989/000121390026129927/ea0315463-8k_omnicom.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/29989/000121390026129927/0001213900-26-129927-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-499455",
+   "cik": 910606,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "REGENCY CENTERS CORP  (REG, REGCO, REGCP)  (CIK 0000910606)",
+   "url": "https://www.sec.gov/Archives/edgar/data/910606/000119312526499455/reg-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/910606/000119312526499455/0001193125-26-499455-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-499406",
+   "cik": 788784,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01"
+   ],
+   "name": "PUBLIC SERVICE ENTERPRISE GROUP INC  (PEG)  (CIK 0000788784)",
+   "url": "https://www.sec.gov/Archives/edgar/data/788784/000119312526499406/d122372d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/788784/000119312526499406/0001193125-26-499406-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-499372",
+   "cik": 821189,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02"
+   ],
+   "name": "EOG RESOURCES INC  (EOG)  (CIK 0000821189)",
+   "url": "https://www.sec.gov/Archives/edgar/data/821189/000119312526499372/d69992d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/821189/000119312526499372/0001193125-26-499372-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-499346",
+   "cik": 1393311,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Public Storage  (PSA, PSA-PF, PSA-PG, PSA-PH, PSA-PI, PSA-PJ, PSA-PK, PSA-PL, PSA-PM, PSA-PN, PSA-PO, PSA-PP, PSA-PU)  (CIK 0001393311)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1393311/000119312526499346/d104916d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1393311/000119312526499346/0001193125-26-499346-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-498548",
+   "cik": 1751008,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "AppLovin Corp  (APP)  (CIK 0001751008)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/d175026d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/0001193125-26-498548-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-498519",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/0001193125-26-498519-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-497759",
+   "cik": 93556,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "STANLEY BLACK & DECKER, INC.  (SWK)  (CIK 0000093556)",
+   "url": "https://www.sec.gov/Archives/edgar/data/93556/000119312526497759/d160255d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/93556/000119312526497759/0001193125-26-497759-index.htm"
+  },
+  {
+   "adsh": "0001171843-26-008122",
+   "cik": 866787,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "5.07",
+    "8.01",
+    "9.01"
+   ],
+   "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008122/f8k_121626.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008122/0001171843-26-008122-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-137888",
+   "cik": 895126,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "EXPAND ENERGY Corp  (EXE)  (CIK 0000895126)",
+   "url": "https://www.sec.gov/Archives/edgar/data/895126/000110465926137888/tm2632051d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/895126/000110465926137888/0001104659-26-137888-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-137621",
+   "cik": 96021,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "2.01",
+    "3.01",
+    "3.03",
+    "5.02",
+    "5.03",
+    "7.01",
+    "9.01"
+   ],
+   "name": "SYSCO CORP  (SYY)  (CIK 0000096021)",
+   "url": "https://www.sec.gov/Archives/edgar/data/96021/000110465926137621/tm2631345d29_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/96021/000110465926137621/0001104659-26-137621-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-137568",
+   "cik": 1002910,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02"
+   ],
+   "name": "AMEREN CORP  (AEE)  (CIK 0001002910)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002910/000110465926137568/tm2631926d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1002910/000110465926137568/0001104659-26-137568-index.htm"
+  },
+  {
+   "adsh": "0000940944-26-000071",
+   "cik": 940944,
+   "form": "8-K/A",
+   "date": "2026-12-16",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "DARDEN RESTAURANTS INC  (DRI)  (CIK 0000940944)",
+   "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000071/dri-20261211.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000071/0000940944-26-000071-index.htm"
+  },
+  {
+   "adsh": "0000866374-26-000054",
+   "cik": 866374,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01"
+   ],
+   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000054/flex-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866374/000086637426000054/0000866374-26-000054-index.htm"
+  },
+  {
+   "adsh": "0000320335-26-000240",
+   "cik": 320335,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "GLOBE LIFE INC.  (GL, GL-PD)  (CIK 0000320335)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000240/gl-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000240/0000320335-26-000240-index.htm"
+  },
+  {
+   "adsh": "0000092230-26-000135",
+   "cik": 92230,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "TRUIST FINANCIAL CORP  (TFC, TFC-PI, TFC-PO, TFC-PR)  (CIK 0000092230)",
+   "url": "https://www.sec.gov/Archives/edgar/data/92230/000009223026000135/tfc-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/92230/000009223026000135/0000092230-26-000135-index.htm"
+  },
+  {
+   "adsh": "0000080661-26-000393",
+   "cik": 80661,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PROGRESSIVE CORP/OH/  (PGR)  (CIK 0000080661)",
+   "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000393/pgr-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000393/0000080661-26-000393-index.htm"
+  },
+  {
+   "adsh": "0000063754-26-000360",
+   "cik": 63754,
+   "form": "8-K/A",
+   "date": "2026-12-16",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "MCCORMICK & CO INC  (MKC, MKC-V)  (CIK 0000063754)",
+   "url": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000360/mkc-20261210.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/63754/000006375426000360/0000063754-26-000360-index.htm"
+  },
+  {
+   "adsh": "0001999371-26-027677",
+   "cik": 726958,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "CASEYS GENERAL STORES INC  (CASY)  (CIK 0000726958)",
+   "url": "https://www.sec.gov/Archives/edgar/data/726958/000199937126027677/casey-8k_121526.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/726958/000199937126027677/0001999371-26-027677-index.htm"
+  },
+  {
+   "adsh": "0001637459-26-000095",
+   "cik": 1637459,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Kraft Heinz Co  (KHC)  (CIK 0001637459)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/khc-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/0001637459-26-000095-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000282",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/nws-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/0001564708-26-000282-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-497579",
+   "cik": 75362,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "PACCAR INC  (PCAR)  (CIK 0000075362)",
+   "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526497579/pcar-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/75362/000119312526497579/0001193125-26-497579-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-497514",
+   "cik": 19617,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "JPMORGAN CHASE & CO  (JPM, AMJB, VYLD, JPM-PC, JPM-PD, JPM-PJ, JPM-PK, JPM-PL, JPM-PM)  (CIK 0000019617)",
+   "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/0001193125-26-497514-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-496757",
+   "cik": 1467858,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "General Motors Co  (GM)  (CIK 0001467858)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/0001193125-26-496757-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-496745",
+   "cik": 73309,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "NUCOR CORP  (NUE)  (CIK 0000073309)",
+   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526496745/d155636d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/73309/000119312526496745/0001193125-26-496745-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-496712",
+   "cik": 87347,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.02"
+   ],
+   "name": "SLB LIMITED/NV  (SLB)  (CIK 0000087347)",
+   "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526496712/d195738d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/87347/000119312526496712/0001193125-26-496712-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-137427",
+   "cik": 1126328,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "PRINCIPAL FINANCIAL GROUP INC  (PFG)  (CIK 0001126328)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/tm2631884d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/0001104659-26-137427-index.htm"
+  },
+  {
+   "adsh": "0001099219-26-000069",
+   "cik": 1099219,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01"
+   ],
+   "name": "METLIFE INC  (MET, MET-PA, MET-PE, MET-PF)  (CIK 0001099219)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/0001099219-26-000069-index.htm"
+  },
+  {
+   "adsh": "0001058290-26-000043",
+   "cik": 1058290,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.03",
+    "9.01"
+   ],
+   "name": "COGNIZANT TECHNOLOGY SOLUTIONS CORP  (CTSH)  (CIK 0001058290)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000043/ctsh-20261211.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1058290/000105829026000043/0001058290-26-000043-index.htm"
+  },
+  {
+   "adsh": "0001058090-26-000112",
+   "cik": 1058090,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01"
+   ],
+   "name": "CHIPOTLE MEXICAN GRILL INC  (CMG)  (CIK 0001058090)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000112/cmg-20261211.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1058090/000105809026000112/0001058090-26-000112-index.htm"
+  },
+  {
+   "adsh": "0001032208-26-000059",
+   "cik": 1032208,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.02"
+   ],
+   "name": "SEMPRA  (SRE, SREA)  (CIK 0001032208)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000059/sempra-20261210.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000059/0001032208-26-000059-index.htm"
+  },
+  {
+   "adsh": "0000927628-26-000166",
+   "cik": 927628,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "CAPITAL ONE FINANCIAL CORP  (COF, COF-PI, COF-PJ, COF-PK, COF-PL, COF-PN)  (CIK 0000927628)",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000166/cof-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000166/0000927628-26-000166-index.htm"
+  },
+  {
+   "adsh": "0000922224-26-000054",
+   "cik": 922224,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "2.03",
+    "9.01"
+   ],
+   "name": "PPL Corp  (PPL, PPLC)  (CIK 0000922224)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000054/ppl-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000054/0000922224-26-000054-index.htm"
+  },
+  {
+   "adsh": "0000899051-26-000166",
+   "cik": 899051,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01"
+   ],
+   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/0000899051-26-000166-index.htm"
+  },
+  {
+   "adsh": "0000864749-26-000125",
+   "cik": 864749,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "TRIMBLE INC.  (TRMB)  (CIK 0000864749)",
+   "url": "https://www.sec.gov/Archives/edgar/data/864749/000086474926000125/trmb-20261210.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/864749/000086474926000125/0000864749-26-000125-index.htm"
+  },
+  {
+   "adsh": "0000860731-26-000060",
+   "cik": 860731,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01"
+   ],
+   "name": "TYLER TECHNOLOGIES INC  (TYL)  (CIK 0000860731)",
+   "url": "https://www.sec.gov/Archives/edgar/data/860731/000086073126000060/tyl-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/860731/000086073126000060/0000860731-26-000060-index.htm"
+  },
+  {
+   "adsh": "0000731766-26-000288",
+   "cik": 731766,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01"
+   ],
+   "name": "UNITEDHEALTH GROUP INC  (UNH)  (CIK 0000731766)",
+   "url": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/unh-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/731766/000073176626000288/0000731766-26-000288-index.htm"
+  },
+  {
+   "adsh": "0000726728-26-000070",
+   "cik": 726728,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "REALTY INCOME CORP  (O)  (CIK 0000726728)",
+   "url": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000070/o-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/726728/000072672826000070/0000726728-26-000070-index.htm"
+  },
+  {
+   "adsh": "0000078003-26-000139",
+   "cik": 78003,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PFIZER INC  (PFE)  (CIK 0000078003)",
+   "url": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000139/pfe-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/78003/000007800326000139/0000078003-26-000139-index.htm"
+  },
+  {
+   "adsh": "0000072331-26-000085",
+   "cik": 72331,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "2.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "NORDSON CORP  (NDSN)  (CIK 0000072331)",
+   "url": "https://www.sec.gov/Archives/edgar/data/72331/000007233126000085/ndsn-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/72331/000007233126000085/0000072331-26-000085-index.htm"
+  },
+  {
+   "adsh": "0000060667-26-000143",
+   "cik": 60667,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "5.02",
+    "5.04",
+    "9.01"
+   ],
+   "name": "LOWES COMPANIES INC  (LOW)  (CIK 0000060667)",
+   "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000143/low-20261211.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000143/0000060667-26-000143-index.htm"
+  },
+  {
+   "adsh": "0000049196-26-000096",
+   "cik": 49196,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "HUNTINGTON BANCSHARES INC /MD/  (HBAN, HBANL, HBANM, HBANP, HBANZ)  (CIK 0000049196)",
+   "url": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000096/hban-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/49196/000004919626000096/0000049196-26-000096-index.htm"
+  },
+  {
+   "adsh": "0000037996-26-000222",
+   "cik": 37996,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "FORD MOTOR CO  (F, F-PB, F-PC, F-PD)  (CIK 0000037996)",
+   "url": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000222/f-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/37996/000003799626000222/0000037996-26-000222-index.htm"
+  },
+  {
+   "adsh": "0000004962-26-000454",
+   "cik": 4962,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01"
+   ],
+   "name": "AMERICAN EXPRESS CO  (AXP)  (CIK 0000004962)",
+   "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000454/axp-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000454/0000004962-26-000454-index.htm"
   }
  ]
 }
