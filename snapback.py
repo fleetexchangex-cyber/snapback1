@@ -142,6 +142,7 @@ def load_state():
             state["ext_alerted"] = old.get("ext_alerted", {})
             state["no_news"] = old.get("no_news", {})
             state["groups_alerted"] = old.get("groups_alerted", {})
+            state["filings_cache"] = old.get("filings_cache", [])
             if old.get("date") == today:
                 state["price_alerted"] = old.get("price_alerted", {})
         except Exception as e:  # corrupt file: start clean rather than crash
@@ -448,7 +449,9 @@ def extended_moves(tickers, daily_close, now=None):
     """Latest pre-market or after-hours price versus the last regular-session close.
     The reference is the official daily close (not the last intraday bar: Yahoo sometimes prints stray
     bars after a half-day close, which once made a flat stock look -16%).
-    Returns (returns, latest price, reference close, number of 15-minute bars with trades) as Series by ticker.
+    Returns (returns, latest price, reference close, number of 15-minute bars with trades, peer returns)
+    as Series by ticker. "returns" only has stocks whose move is confirmed (alert candidates); "peer returns"
+    has every stock that traded recently, so peers can be compared even when they moved less.
     A stock needs trades in at least 2 bars this session and one in the last 45 minutes,
     so a single stray print does not trigger an alert. (Yahoo does not report extended-hours volume.)"""
     px = yf.download(tickers + ["SPY"], period="5d", interval="15m", prepost=True,
@@ -490,11 +493,11 @@ def extended_moves(tickers, daily_close, now=None):
     conf = pd.Series({c: confirmed(c) for c in s_cl.columns})
     ok = fresh & conf.reindex(fresh.index).fillna(False).astype(bool)
     ok["SPY"] = True
-    return ret.where(ok), last, ref, bars
+    return ret.where(ok), last, ref, bars, ret.where(fresh)
 
 
 def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, ret_now, spy_ret,
-               session, ext=None, prior=None, store_key=None):
+               session, ext=None, prior=None, store_key=None, peer_ret=None):
     """Send alerts for stocks moving DROP_PCT down / UP_PCT up. Returns the number of messages sent."""
     sent = 0
     alerted = state["ext_alerted"][store_key] if store_key else state["price_alerted"]
@@ -549,7 +552,7 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
 
     for t, r, prev in hits:
         peers = [p for p in uni.ticker if group[p] == group[t] and p != t]
-        pr = ret_now.reindex(peers).dropna()
+        pr = (peer_ret if peer_ret is not None else ret_now).reindex(peers).dropna()
         peers_down = pr[pr <= -PEER_PCT / 100].sort_values()
         peers_up = pr[pr >= PEER_PCT / 100].sort_values(ascending=False)
         same_way = peers_down if r < 0 else peers_up
@@ -711,10 +714,11 @@ def run(state, force=False):
 
     try:
         filings = recent_8ks()
+        ours = [f for f in filings if f["cik"] in ticker_of_cik]
+        state["filings_cache"] = ours          # kept so a failed search next run still knows recent filings
     except Exception as e:
-        log(f"SEC filing search failed: {e}")
-        filings = []
-    ours = [f for f in filings if f["cik"] in ticker_of_cik]
+        log(f"SEC filing search failed: {e} - using the last successful filing list")
+        ours = [f for f in state.get("filings_cache", []) if f["cik"] in ticker_of_cik]
     by_ticker = {}
     for f in ours:
         by_ticker.setdefault(ticker_of_cik[f["cik"]], []).append(f)
@@ -742,7 +746,15 @@ def run(state, force=False):
                 rets = close.pct_change(fill_method=None)
                 today_ret = rets.iloc[-1]
                 spy_ret = float(today_ret.get("SPY", 0) or 0)
-                pre_today = state["ext_alerted"].get(f"pre:{datetime.now(NY).date()}", {})
+                # already flagged last night after-hours or this morning pre-market: only alert again if the move grows
+                pre_today = {}
+                posts = sorted(k for k in state["ext_alerted"]
+                               if k.startswith("post:") and k.split(":")[1] < str(datetime.now(NY).date()))
+                for src in ([state["ext_alerted"][posts[-1]]] if posts else []) + \
+                           [state["ext_alerted"].get(f"pre:{datetime.now(NY).date()}", {})]:
+                    for t, v in src.items():
+                        if t not in pre_today or abs(v) > abs(pre_today[t]):
+                            pre_today[t] = v
                 sent += price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol,
                                    today_ret, spy_ret, "regular", prior=pre_today)
         elif session in ("pre", "post") and close is not None and len(close) > 25:
@@ -752,7 +764,7 @@ def run(state, force=False):
                 log(f"extended-hours download failed: {e}")
                 ext = None
             if ext is not None:
-                ext_ret, ext_px, ext_ref, ext_vol = ext
+                ext_ret, ext_px, ext_ref, ext_vol, ext_peer = ext
                 key = f"{session}:{datetime.now(NY).date()}"
                 state["ext_alerted"].setdefault(key, {})
                 for k in sorted(state["ext_alerted"], key=lambda k: k.split(":")[1])[:-4]:
@@ -763,7 +775,8 @@ def run(state, force=False):
                     posts = sorted(k for k in state["ext_alerted"] if k.startswith("post:"))
                     prior = state["ext_alerted"][posts[-1]] if posts else None
                 sent += price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol,
-                                   ext_ret, spy_e, session, ext=(ext_px, ext_ref, ext_vol), prior=prior, store_key=key)
+                                   ext_ret, spy_e, session, ext=(ext_px, ext_ref, ext_vol), prior=prior, store_key=key,
+                                   peer_ret=ext_peer)
     else:
         log("outside US trading hours (4:00-20:00 New York) - price scan skipped, filings still checked")
 
