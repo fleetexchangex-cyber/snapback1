@@ -127,3 +127,10 @@ out, who else is affected, the drop type with its historical base rates, and wha
 - `universe.csv` is a fixed list; update it when index membership changes.
 - `state.json` records what has already been alerted, so nothing is sent twice. Deleting it
   makes the next run treat all recent filings as already seen (no flood of old alerts).
+
+**Daily unusual-options scan** (`options_scan.py`, FYI, once a day between 15:15 and 16:30 New York)
+Free Yahoo options data for the next 5 weeks of expiries. Flags out-of-the-money (5%+) calls or
+puts where one contract traded 1,000+ times, 5x+ its open interest, with $250K+ spent, and these
+make up 25%+ of the stock's call (or put) volume. Up to 10 names in one silent message, logged to
+alerts_log.csv. This is a forward test: there is no free history to backtest it.
+Settings: OPT_MIN_VOL, OPT_MIN_RATIO, OPT_MIN_PREMIUM, OPT_MIN_SHARE, OPT_MAX_DAYS, OPT_OTM, OPT_MAX_NAMES.

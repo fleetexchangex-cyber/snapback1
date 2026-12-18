@@ -25,7 +25,7 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -48,6 +48,15 @@ jobs:
             dry)  DRY_RUN=1 python snapback.py --force ;;
             *)    python snapback.py ;;
           esac
+      - name: Daily unusual-options scan (acts once a day, 15:15-16:30 New York)
+        if: ${{ inputs.mode != 'test' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: python options_scan.py
       - name: Save what was already alerted and the alert log
         if: ${{ inputs.mode != 'dry' }}
         run: |
