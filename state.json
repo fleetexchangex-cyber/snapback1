@@ -11,7 +11,9 @@
   "CCL": 7.86,
   "CHTR": 7.45,
   "APP": 7.1,
-  "RDDT": 7.5
+  "RDDT": 7.5,
+  "RCL": 7.14,
+  "NCLH": 7.37
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -399,7 +401,8 @@
   "regular:2026-12-18": [
    "Software|UP",
    "Technology|DOWN",
-   "Technology|UP"
+   "Technology|UP",
+   "Consumer Cyclical|UP"
   ]
  },
  "filings_cache": [
