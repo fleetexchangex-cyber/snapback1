@@ -367,7 +367,9 @@
   "0001193125-26-503242",
   "0001104659-26-139134",
   "0000947871-26-001111",
-  "0000004127-26-000066"
+  "0000004127-26-000066",
+  "0001792789-26-000073",
+  "0001193125-26-503279"
  ],
  "ext_alerted": {
   "pre:2026-12-17": {
@@ -411,6 +413,18 @@
   "post:2026-12-18": []
  },
  "filings_cache": [
+  {
+   "adsh": "0001792789-26-000073",
+   "cik": 1792789,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "DoorDash, Inc.  (DASH)  (CIK 0001792789)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000073/dash-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000073/0001792789-26-000073-index.htm"
+  },
   {
    "adsh": "0001751008-26-000082",
    "cik": 1751008,
@@ -462,6 +476,19 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000285/nws-20261217.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000285/0001564708-26-000285-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503279",
+   "cik": 352541,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.03",
+    "9.01"
+   ],
+   "name": "ALLIANT ENERGY CORP  (LNT)  (CIK 0000352541)",
+   "url": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/d49665d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/0001193125-26-503279-index.htm"
   },
   {
    "adsh": "0001193125-26-503242",
@@ -1043,6 +1070,36 @@
    "index": "https://www.sec.gov/Archives/edgar/data/895126/000110465926137888/0001104659-26-137888-index.htm"
   },
   {
+   "adsh": "0001104659-26-137621",
+   "cik": 96021,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "2.01",
+    "3.01",
+    "3.03",
+    "5.02",
+    "5.03",
+    "7.01",
+    "9.01"
+   ],
+   "name": "SYSCO CORP  (SYY)  (CIK 0000096021)",
+   "url": "https://www.sec.gov/Archives/edgar/data/96021/000110465926137621/tm2631345d29_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/96021/000110465926137621/0001104659-26-137621-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-137568",
+   "cik": 1002910,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02"
+   ],
+   "name": "AMEREN CORP  (AEE)  (CIK 0001002910)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1002910/000110465926137568/tm2631926d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1002910/000110465926137568/0001104659-26-137568-index.htm"
+  },
+  {
    "adsh": "0000940944-26-000071",
    "cik": 940944,
    "form": "8-K/A",
@@ -1171,71 +1228,6 @@
    "name": "PACCAR INC  (PCAR)  (CIK 0000075362)",
    "url": "https://www.sec.gov/Archives/edgar/data/75362/000119312526497579/pcar-20261215.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/75362/000119312526497579/0001193125-26-497579-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-497514",
-   "cik": 19617,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "JPMORGAN CHASE & CO  (JPM, AMJB, VYLD, JPM-PC, JPM-PD, JPM-PJ, JPM-PK, JPM-PL, JPM-PM)  (CIK 0000019617)",
-   "url": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/d167159d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/19617/000119312526497514/0001193125-26-497514-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-496757",
-   "cik": 1467858,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "5.02",
-    "7.01",
-    "9.01"
-   ],
-   "name": "General Motors Co  (GM)  (CIK 0001467858)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/d172624d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1467858/000119312526496757/0001193125-26-496757-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-496745",
-   "cik": 73309,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "5.02",
-    "9.01"
-   ],
-   "name": "NUCOR CORP  (NUE)  (CIK 0000073309)",
-   "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526496745/d155636d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/73309/000119312526496745/0001193125-26-496745-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-496712",
-   "cik": 87347,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "5.02"
-   ],
-   "name": "SLB LIMITED/NV  (SLB)  (CIK 0000087347)",
-   "url": "https://www.sec.gov/Archives/edgar/data/87347/000119312526496712/d195738d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/87347/000119312526496712/0001193125-26-496712-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-137427",
-   "cik": 1126328,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "5.04",
-    "9.01"
-   ],
-   "name": "PRINCIPAL FINANCIAL GROUP INC  (PFG)  (CIK 0001126328)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/tm2631884d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1126328/000110465926137427/0001104659-26-137427-index.htm"
   },
   {
    "adsh": "0001099219-26-000069",
