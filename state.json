@@ -896,6 +896,46 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1751008/000119312526498548/0001193125-26-498548-index.htm"
   },
   {
+   "adsh": "0001193125-26-498519",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/0001193125-26-498519-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-497759",
+   "cik": 93556,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.04",
+    "9.01"
+   ],
+   "name": "STANLEY BLACK & DECKER, INC.  (SWK)  (CIK 0000093556)",
+   "url": "https://www.sec.gov/Archives/edgar/data/93556/000119312526497759/d160255d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/93556/000119312526497759/0001193125-26-497759-index.htm"
+  },
+  {
+   "adsh": "0001171843-26-008122",
+   "cik": 866787,
+   "form": "8-K",
+   "date": "2026-12-16",
+   "items": [
+    "5.02",
+    "5.07",
+    "8.01",
+    "9.01"
+   ],
+   "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008122/f8k_121626.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008122/0001171843-26-008122-index.htm"
+  },
+  {
    "adsh": "0001104659-26-137888",
    "cik": 895126,
    "form": "8-K",
@@ -1029,19 +1069,6 @@
    "name": "CASEYS GENERAL STORES INC  (CASY)  (CIK 0000726958)",
    "url": "https://www.sec.gov/Archives/edgar/data/726958/000199937126027677/casey-8k_121526.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/726958/000199937126027677/0001999371-26-027677-index.htm"
-  },
-  {
-   "adsh": "0001637459-26-000095",
-   "cik": 1637459,
-   "form": "8-K",
-   "date": "2026-12-15",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "Kraft Heinz Co  (KHC)  (CIK 0001637459)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/khc-20261214.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/0001637459-26-000095-index.htm"
   },
   {
    "adsh": "0001564708-26-000282",
