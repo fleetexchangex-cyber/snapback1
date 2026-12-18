@@ -1,7 +1,10 @@
 {
  "date": "2026-12-18",
  "price_alerted": {
-  "MU": -8.31
+  "MU": -8.31,
+  "CRWD": 7.03,
+  "ZS": 7.14,
+  "FTNT": 7.54
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -347,7 +350,8 @@
   "0001193125-26-502187",
   "0001193125-26-502195",
   "0001193125-26-502212",
-  "0000815097-26-000121"
+  "0000815097-26-000121",
+  "0000080661-26-000396"
  ],
  "ext_alerted": {
   "post:2026-12-16": {
@@ -390,7 +394,9 @@
   ],
   "post:2026-12-17": [],
   "pre:2026-12-18": [],
-  "regular:2026-12-18": []
+  "regular:2026-12-18": [
+   "Software|UP"
+  ]
  },
  "filings_cache": [
   {
@@ -498,6 +504,19 @@
    "index": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000059/0000764622-26-000059-index.htm"
   },
   {
+   "adsh": "0000080661-26-000396",
+   "cik": 80661,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PROGRESSIVE CORP/OH/  (PGR)  (CIK 0000080661)",
+   "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000396/pgr-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000396/0000080661-26-000396-index.htm"
+  },
+  {
    "adsh": "0001628280-26-080049",
    "cik": 1512673,
    "form": "8-K",
@@ -561,18 +580,6 @@
    "name": "Accenture plc  (ACN)  (CIK 0001467373)",
    "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-500401",
-   "cik": 883241,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "8.01"
-   ],
-   "name": "SYNOPSYS INC  (SNPS)  (CIK 0000883241)",
-   "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/d14631d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/0001193125-26-500401-index.htm"
   },
   {
    "adsh": "0001193125-26-500266",
@@ -649,6 +656,18 @@
    "name": "VERTEX PHARMACEUTICALS INC / MA  (VRTX)  (CIK 0000875320)",
    "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/vrtx-20261215.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/0000875320-26-000319-index.htm"
+  },
+  {
+   "adsh": "0000858877-26-000212",
+   "cik": 858877,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.07"
+   ],
+   "name": "CISCO SYSTEMS, INC.  (CSCO)  (CIK 0000858877)",
+   "url": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/csco-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/858877/000085887726000212/0000858877-26-000212-index.htm"
   },
   {
    "adsh": "0000723254-26-000052",
