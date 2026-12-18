@@ -9,7 +9,8 @@
   "WDC": -7.11,
   "FFIV": 7.36,
   "CCL": 7.86,
-  "CHTR": 7.45
+  "CHTR": 7.45,
+  "APP": 7.1
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -651,6 +652,32 @@
    "index": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/0000950142-26-003318-index.htm"
   },
   {
+   "adsh": "0000899051-26-000168",
+   "cik": 899051,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/all-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/0000899051-26-000168-index.htm"
+  },
+  {
+   "adsh": "0000875320-26-000319",
+   "cik": 875320,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "VERTEX PHARMACEUTICALS INC / MA  (VRTX)  (CIK 0000875320)",
+   "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/vrtx-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000319/0000875320-26-000319-index.htm"
+  },
+  {
    "adsh": "0000858877-26-000212",
    "cik": 858877,
    "form": "8-K",
@@ -1056,6 +1083,19 @@
    "name": "Kraft Heinz Co  (KHC)  (CIK 0001637459)",
    "url": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/khc-20261214.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1637459/000163745926000095/0001637459-26-000095-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000282",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/nws-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000282/0001564708-26-000282-index.htm"
   },
   {
    "adsh": "0001193125-26-497579",
