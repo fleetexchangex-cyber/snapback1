@@ -662,6 +662,25 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
     return sent
 
 
+# Follow-ups: news that lands this long after the move is probably not its cause.
+LATE_NEWS_HOURS = float(os.getenv("LATE_NEWS_HOURS", "6"))
+NEG_WORDS = ("breach", "hack", "lawsuit", "sued", "probe", "investigat", "subpoena", "downgrade", "cuts ",
+             "cut to", "lowers", "miss", "recall", "fraud", "halt", "plunge", "slump", "tumble", "falls",
+             "drops", "sinks", "layoff", "job cuts", "resign", "steps down", "warning", "warns", "fine ",
+             "fined", "penalty", "outage", "delay", "short seller", "short report", "exposed")
+POS_WORDS = ("beat", "raises", "upgrade", "approval", "approved", "acquire", "to buy", "buyout", "takeover",
+             "record", "surge", "soar", "jump", "rall", "wins", "partnership", "deal with", "contract",
+             "buyback", "outperform", "price target raised")
+
+
+def headline_direction(title):
+    """+1 positive, -1 negative, 0 unclear - crude keyword check on a headline."""
+    low = f" {title.lower()} "
+    neg = any(w in low for w in NEG_WORDS)
+    pos = any(w in low for w in POS_WORDS)
+    return 0 if neg == pos else (1 if pos else -1)
+
+
 def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
     """For stocks alerted with no news: send one update as soon as a filing or headline shows up."""
     sent = 0
@@ -675,10 +694,35 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
         news = [h for h in fresh_company_news(headlines(name.get(t, t), t, n=6)) if h[3] >= pd.Timestamp(at).tz_convert("UTC") - pd.Timedelta(hours=1)][:3]
         if not fl and not news:
             continue
-        lines = ["SNAPBACK UPDATE - NEWS NOW OUT",
+        # How late is the news, and does it point the same way as the move?
+        at_utc = pd.Timestamp(at).tz_convert("UTC")
+        # a headline carries its time; a filing has only a date, so "now" (when the bot first saw it) stands in
+        times = [h[3] for h in news] + ([pd.Timestamp(datetime.now(NY)).tz_convert("UTC")] if fl else [])
+        first_news = min(times)
+        hours_late = max(0.0, (first_news - at_utc).total_seconds() / 3600)
+        late = hours_late > LATE_NEWS_HOURS
+        up = info["move"] > 0
+        dirs = [headline_direction(h[0]) for h in news]
+        opposite = bool(news) and not fl and all(d == (-1 if up else 1) for d in dirs)
+        earnings = any("2.02" in f["items"] for f in fl)
+        strong = any(set(f["items"]) & STRONG_ITEMS for f in fl)
+        if t in CRYPTO:
+            loud = earnings
+        elif strong and not late:
+            loud = True
+        else:
+            loud = not late and not opposite
+        tag = ""
+        if late:
+            tag = f" - LATE ({hours_late:.0f}h after the move), probably not the cause"
+        elif opposite:
+            tag = " - headline points the OTHER way to the move, probably not the cause"
+        lines = ["SNAPBACK UPDATE - NEWS NOW OUT" + tag,
                  f"{t} {name.get(t, t)}: flagged {info['move']:+.1f}% {info['when']} at "
                  f"{at.astimezone(STHLM):%d %b %H:%M} Stockholm with no news found",
                  f"Now: {datetime.now(STHLM):%d %b %H:%M} Stockholm"]
+        if opposite and late:
+            lines.append("Also: the headline points the other way to the move.")
         if today_ret is not None and t in today_ret and not pd.isna(today_ret[t]):
             lines.append(f"Stock today {pct(float(today_ret[t]))}")
         if fl:
@@ -690,7 +734,7 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
             lines.append("Headlines (check the times - the move came before or after these):")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines), track=[(t, "News now out", None, None)])
+        send("\n".join(lines), loud=loud, track=[(t, "News now out", None, None)])
         sent += 1
         del state["no_news"][t]
     return sent

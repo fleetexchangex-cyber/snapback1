@@ -18,7 +18,8 @@ PRIORITY:
   restructuring, a restatement, bankruptcy or a change of control, or a fresh company
   headline when the rest of its sector is not moving the same way.
 - A 7%+ move with no news found, or with only commentary or older stories.
-- "NEWS NOW OUT" follow-ups.
+- "NEWS NOW OUT" follow-ups where the news came within 6 hours of the move and does not
+  point the other way.
 - Market-wide summaries (more than 10 stocks at once).
 - Important SEC filings (see the list below).
 
@@ -26,6 +27,10 @@ FYI:
 - Sector bundles, and stocks whose only headline is shared with a sector-wide move.
 - A move whose only filing is a routine one.
 - Crypto-linked stocks (MSTR, COIN, HOOD), which mostly follow bitcoin, unless they report earnings.
+  This includes their "NEWS NOW OUT" follow-ups.
+- "NEWS NOW OUT" follow-ups marked LATE (news more than 6 hours after the move) or where the
+  headline points the other way to the move (for example a breach after a jump). Both are
+  probably not the cause of the move.
 
 Dropped completely: director appointments and lower-level executive changes, routine
 loan and bond paperwork, and deals closing that were announced earlier (with the delisting
@@ -99,6 +104,7 @@ Repository variables (Settings > Secrets and variables > Actions > Variables):
 - `DROP_PCT` - size of drop that triggers a price alert, in percent (default 7)
 - `UP_PCT` - size of rise that triggers a price alert, in percent (default 7)
 - `LOUD_NO_NEWS_PCT` - a no-news move this big is PRIORITY instead of FYI (default 7)
+- `LATE_NEWS_HOURS` - news this many hours after a move is marked LATE in follow-ups (default 6)
 - `CRYPTO_TICKERS` - stocks treated as crypto-linked, comma-separated (default MSTR,COIN,HOOD)
 - `EXT_CONFIRM_BARS` - pre-market/after-hours periods that must confirm a move (default 3)
 
