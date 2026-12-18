@@ -572,6 +572,43 @@
    "index": "https://www.sec.gov/Archives/edgar/data/319201/000119312526501779/0001193125-26-501779-index.htm"
   },
   {
+   "adsh": "0001104659-26-139134",
+   "cik": 1035983,
+   "form": "8-K/A",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "COMFORT SYSTEMS USA INC  (FIX)  (CIK 0001035983)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/tm2632283d1_8ka.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/0001104659-26-139134-index.htm"
+  },
+  {
+   "adsh": "0000947871-26-001111",
+   "cik": 1022079,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "8.01"
+   ],
+   "name": "QUEST DIAGNOSTICS INC  (DGX)  (CIK 0001022079)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/0000947871-26-001111-index.htm"
+  },
+  {
+   "adsh": "0000940944-26-000079",
+   "cik": 940944,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "DARDEN RESTAURANTS INC  (DRI)  (CIK 0000940944)",
+   "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/dri-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/0000940944-26-000079-index.htm"
+  },
+  {
    "adsh": "0000815097-26-000121",
    "cik": 815097,
    "form": "8-K",
@@ -673,19 +710,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000284/nws-20261216.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000284/0001564708-26-000284-index.htm"
-  },
-  {
-   "adsh": "0001467373-26-000056",
-   "cik": 1467373,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "name": "Accenture plc  (ACN)  (CIK 0001467373)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
   },
   {
    "adsh": "0001193125-26-500401",
