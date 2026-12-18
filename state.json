@@ -1,6 +1,8 @@
 {
  "date": "2026-12-18",
- "price_alerted": {},
+ "price_alerted": {
+  "MU": -8.31
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -377,12 +379,6 @@
   }
  },
  "groups_alerted": {
-  "regular:2026-12-16": [
-   "Semis|UP",
-   "Technology|UP",
-   "Industrials|UP",
-   "Healthcare|UP"
-  ],
   "post:2026-12-16": [],
   "pre:2026-12-17": [],
   "regular:2026-12-17": [
@@ -393,6 +389,7 @@
    "Financial Services|UP"
   ],
   "post:2026-12-17": [],
-  "pre:2026-12-18": []
+  "pre:2026-12-18": [],
+  "regular:2026-12-18": []
  }
 }
