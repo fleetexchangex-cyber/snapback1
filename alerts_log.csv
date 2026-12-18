@@ -53,3 +53,8 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-18T17:46:20+00:00,2026-12-18 18:46,RDDT,Price move up,regular,7.5,108.065,FYI,FYI | SNAPBACK ALERT - PRICE MOVE
 2026-12-18T20:02:15+00:00,2026-12-18 21:02,NCLH,Sector move up,regular,7.37,19.585,FYI,FYI | SNAPBACK SECTOR MOVE - Consumer Cyclical UP
 2026-12-18T20:02:15+00:00,2026-12-18 21:02,RCL,Sector move up,regular,7.14,329.0,FYI,FYI | SNAPBACK SECTOR MOVE - Consumer Cyclical UP
+2026-12-18T20:16:56+00:00,2026-12-18 21:16,MRNA,Options calls,regular,,241.5,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today
+2026-12-18T20:16:56+00:00,2026-12-18 21:16,AMAT,Options calls,regular,,325.3555,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today
+2026-12-18T20:16:56+00:00,2026-12-18 21:16,COIN,Options calls,regular,,92.9469,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today
+2026-12-18T20:16:56+00:00,2026-12-18 21:16,COHR,Options calls,regular,,294.345,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today
+2026-12-18T20:16:56+00:00,2026-12-18 21:16,NSC,Options calls,regular,,318.215,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today
