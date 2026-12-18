@@ -709,6 +709,81 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
   },
   {
+   "adsh": "0001193125-26-500401",
+   "cik": 883241,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "8.01"
+   ],
+   "name": "SYNOPSYS INC  (SNPS)  (CIK 0000883241)",
+   "url": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/d14631d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/883241/000119312526500401/0001193125-26-500401-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-500266",
+   "cik": 1137774,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PRUDENTIAL FINANCIAL INC  (PFH, PRH, PRS, PRU)  (CIK 0001137774)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526500266/d197629d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526500266/0001193125-26-500266-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-138520",
+   "cik": 1415404,
+   "form": "8-K/A",
+   "date": "2026-12-17",
+   "items": [
+    "9.01"
+   ],
+   "name": "EchoStar CORP  (ECHO)  (CIK 0001415404)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/sats-20261001x8ka.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/0001104659-26-138520-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-138146",
+   "cik": 1022671,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "STEEL DYNAMICS INC  (STLD)  (CIK 0001022671)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/tm2632135d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/0001104659-26-138146-index.htm"
+  },
+  {
+   "adsh": "0000950142-26-003318",
+   "cik": 857005,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "5.07"
+   ],
+   "name": "PTC INC.  (PTC)  (CIK 0000857005)",
+   "url": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/eh260868911_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/0000950142-26-003318-index.htm"
+  },
+  {
+   "adsh": "0000899051-26-000168",
+   "cik": 899051,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/all-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/0000899051-26-000168-index.htm"
+  },
+  {
    "adsh": "0000875320-26-000319",
    "cik": 875320,
    "form": "8-K",
@@ -862,56 +937,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000283/nws-20261215.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000283/0001564708-26-000283-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-138520",
-   "cik": 1415404,
-   "form": "8-K/A",
-   "date": "2026-12-17",
-   "items": [
-    "9.01"
-   ],
-   "name": "EchoStar CORP  (ECHO)  (CIK 0001415404)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/sats-20261001x8ka.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1415404/000110465926138520/0001104659-26-138520-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-138146",
-   "cik": 1022671,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "STEEL DYNAMICS INC  (STLD)  (CIK 0001022671)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/tm2632135d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/0001104659-26-138146-index.htm"
-  },
-  {
-   "adsh": "0000950142-26-003318",
-   "cik": 857005,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "5.07"
-   ],
-   "name": "PTC INC.  (PTC)  (CIK 0000857005)",
-   "url": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/eh260868911_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/0000950142-26-003318-index.htm"
-  },
-  {
-   "adsh": "0000899051-26-000168",
-   "cik": 899051,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
-   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/all-20261217.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000168/0000899051-26-000168-index.htm"
   },
   {
    "adsh": "0001213900-26-129927",
@@ -1299,6 +1324,44 @@
    "name": "SEMPRA  (SRE, SREA)  (CIK 0001032208)",
    "url": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000059/sempra-20261210.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1032208/000103220826000059/0001032208-26-000059-index.htm"
+  },
+  {
+   "adsh": "0000927628-26-000166",
+   "cik": 927628,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "CAPITAL ONE FINANCIAL CORP  (COF, COF-PI, COF-PJ, COF-PK, COF-PL, COF-PN)  (CIK 0000927628)",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000166/cof-20261214.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/927628/000092762826000166/0000927628-26-000166-index.htm"
+  },
+  {
+   "adsh": "0000922224-26-000054",
+   "cik": 922224,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "2.03",
+    "9.01"
+   ],
+   "name": "PPL Corp  (PPL, PPLC)  (CIK 0000922224)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000054/ppl-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000054/0000922224-26-000054-index.htm"
+  },
+  {
+   "adsh": "0000899051-26-000166",
+   "cik": 899051,
+   "form": "8-K",
+   "date": "2026-12-15",
+   "items": [
+    "8.01"
+   ],
+   "name": "ALLSTATE CORP  (ALL, ALL-PB, ALL-PH, ALL-PI, ALL-PJ)  (CIK 0000899051)",
+   "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/0000899051-26-000166-index.htm"
   },
   {
    "adsh": "0000864749-26-000125",
