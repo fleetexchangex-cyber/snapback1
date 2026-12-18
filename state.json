@@ -636,18 +636,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1022671/000110465926138146/0001104659-26-138146-index.htm"
   },
   {
-   "adsh": "0000950142-26-003318",
-   "cik": 857005,
-   "form": "8-K",
-   "date": "2026-12-17",
-   "items": [
-    "5.07"
-   ],
-   "name": "PTC INC.  (PTC)  (CIK 0000857005)",
-   "url": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/eh260868911_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/857005/000095014226003318/0000950142-26-003318-index.htm"
-  },
-  {
    "adsh": "0000899051-26-000168",
    "cik": 899051,
    "form": "8-K",
