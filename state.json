@@ -712,6 +712,19 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000284/0001564708-26-000284-index.htm"
   },
   {
+   "adsh": "0001467373-26-000056",
+   "cik": 1467373,
+   "form": "8-K",
+   "date": "2026-12-17",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "Accenture plc  (ACN)  (CIK 0001467373)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/acn-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1467373/000146737326000056/0001467373-26-000056-index.htm"
+  },
+  {
    "adsh": "0001193125-26-500401",
    "cik": 883241,
    "form": "8-K",
@@ -874,45 +887,6 @@
    "name": "WEYERHAEUSER CO  (WY)  (CIK 0000106535)",
    "url": "https://www.sec.gov/Archives/edgar/data/106535/000010653526000017/wy-20261217.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/106535/000010653526000017/0000106535-26-000017-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-079770",
-   "cik": 920760,
-   "form": "8-K",
-   "date": "2026-12-16",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "name": "LENNAR CORP /NEW/  (LEN, LEN-B)  (CIK 0000920760)",
-   "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/len-20261216.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/0001628280-26-079770-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-079728",
-   "cik": 1754301,
-   "form": "8-K",
-   "date": "2026-12-16",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "Fox Corp  (FOX, FOXA)  (CIK 0001754301)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1754301/000162828026079728/fox-20261216.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1754301/000162828026079728/0001628280-26-079728-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-079456",
-   "cik": 898293,
-   "form": "8-K",
-   "date": "2026-12-16",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "name": "JABIL INC  (JBL)  (CIK 0000898293)",
-   "url": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/jbl-20261216.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/898293/000162828026079456/0001628280-26-079456-index.htm"
   },
   {
    "adsh": "0001628280-26-079447",
