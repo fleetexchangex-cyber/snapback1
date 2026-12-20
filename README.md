@@ -134,3 +134,10 @@ puts where one contract traded 1,000+ times, 5x+ its open interest, with $250K+ 
 make up 25%+ of the stock's call (or put) volume. Up to 10 names in one silent message, logged to
 alerts_log.csv. This is a forward test: there is no free history to backtest it.
 Settings: OPT_MIN_VOL, OPT_MIN_RATIO, OPT_MIN_PREMIUM, OPT_MIN_SHARE, OPT_MAX_DAYS, OPT_OTM, OPT_MAX_NAMES.
+
+**Daily collateral-drop scan** (`collateral_scan.py`, once a day between 15:15 and 16:30 New York)
+Forward test of the backtested setup: a big company falls 7%+ vs the S&P 500 on 3x+ volume and its own
+news (calm market, at most 3 such stocks); one of its 10 most similar stocks (1-year correlation) falls
+4-10% vs the S&P 500 on normal volume (<3x) with no earnings within 3 days. PRIORITY when the leader's news
+is not earnings, FYI when it is. A DAY 2 alert follows if the peer falls another 2%+ the next day.
+Settings: COLL_LEADER_PCT, COLL_LEADER_VOL, COLL_PEER_MIN, COLL_PEER_MAX, COLL_PEER_VOL, COLL_TOP_N, COLL_DAY2_PCT.
