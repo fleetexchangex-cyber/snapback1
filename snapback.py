@@ -36,7 +36,7 @@ import sys
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
-from datetime import date, datetime, timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -464,7 +464,6 @@ def extended_moves(tickers, daily_close, now=None):
     idx = cl.index.tz_convert(NY)
     cl.index = vo.index = idx
     mins = idx.hour * 60 + idx.minute
-    regular = (mins >= 9 * 60 + 30) & (mins < 16 * 60)
     now = now or datetime.now(NY)
     today = now.date()
     if now.hour < 12:   # pre-market: bars from 4:00 today
@@ -476,7 +475,7 @@ def extended_moves(tickers, daily_close, now=None):
     dates = pd.Index([d.date() for d in dc.index])
     pick = dc[dates < today] if now.hour < 12 else dc[dates == today]   # pre: last session; post: today's close
     ref = pick.iloc[-1].reindex(cl.columns) if len(pick) else None
-    s_cl, s_vo = cl[sess], vo[sess]
+    s_cl = cl[sess]
     if ref is None or s_cl.dropna(how="all").empty:
         log("no extended-hours trading data yet")
         return None

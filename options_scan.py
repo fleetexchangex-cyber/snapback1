@@ -15,7 +15,6 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date
 
-import pandas as pd
 import yfinance as yf
 
 import snapback as sb
@@ -102,8 +101,12 @@ def main(force=False):
         lines += [f"Time: {datetime.now(sb.STHLM):%d %b %Y %H:%M} Stockholm",
                   "Often earnings bets, hedges or one big trader. Check for an upcoming earnings date first.",
                   "Paste this into Claude for the full picture. Facts only, not advice."]
-        sb.send("\n".join(lines), loud=False,
-                track=[(t, f"Options {side}", None, spot) for t, side, spot, _ in rows])
+        try:
+            sb.send("\n".join(lines), loud=False,
+                    track=[(t, f"Options {side}", None, spot) for t, side, spot, _ in rows])
+        except Exception as e:
+            sb.log(f"options: could not send: {e}")
+            return   # not marked done: the next run in the window tries again
     state["options_done"] = today
     sb.save_state(state)
 

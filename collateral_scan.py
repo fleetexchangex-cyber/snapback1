@@ -216,10 +216,15 @@ def main(force=False, watch=False):
                 f"{p} {name.get(p, p)} no longer fits the setup at the close: {why}.", stamp, tail]))
         state["collateral_done"] = today
 
-    for t, label, price, loud, lines in msgs:
-        sb.send("\n".join(lines), loud=loud, track=[(t, label, None, float(price))])
-    sb.log(f"collateral scan ({'watch' if watch else 'confirm'}): {len(msgs)} alerts")
-    sb.save_state(state)
+    try:
+        for t, label, price, loud, lines in msgs:
+            try:
+                sb.send("\n".join(lines), loud=loud, track=[(t, label, None, float(price))])
+            except Exception as e:   # one failed message must not stop the others
+                sb.log(f"collateral: could not send {t} {label}: {e}")
+        sb.log(f"collateral scan ({'watch' if watch else 'confirm'}): {len(msgs)} alerts")
+    finally:
+        sb.save_state(state)
 
 
 if __name__ == "__main__":
