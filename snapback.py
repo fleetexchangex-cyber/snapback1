@@ -146,6 +146,7 @@ def load_state():
             state["options_done"] = old.get("options_done", "")
             state["collateral_done"] = old.get("collateral_done", "")
             state["collateral"] = old.get("collateral", {})
+            state["collateral_watch"] = old.get("collateral_watch", {})
             if old.get("date") == today:
                 state["price_alerted"] = old.get("price_alerted", {})
         except Exception as e:  # corrupt file: start clean rather than crash
