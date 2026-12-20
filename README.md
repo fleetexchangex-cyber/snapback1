@@ -139,7 +139,7 @@ Settings: OPT_MIN_VOL, OPT_MIN_RATIO, OPT_MIN_PREMIUM, OPT_MIN_SHARE, OPT_MAX_DA
 Forward test of the backtested setup: a big company falls 7%+ vs the S&P 500 on 3x+ volume and its own
 news (calm market, at most 3 such stocks); one of its 10 most similar stocks (1-year correlation) falls
 4-10% vs the S&P 500 on normal volume (<3x, adjusted for time of day) with no earnings within 3 days.
-- COLLATERAL WATCH: setup forming, checked every run 11:30-15:14 New York (17:30-21:14 Stockholm), once per stock per day.
+- COLLATERAL WATCH: setup forming, checked every run 10:00-15:14 New York (16:00-21:14 Stockholm), once per stock per day.
 - COLLATERAL SETUP: confirmed near the close (15:15-16:30 New York). A watched stock that no longer fits gets
   a short WATCH ENDED note instead.
 - DAY 2: the confirmed stock fell another 2%+ the next day.

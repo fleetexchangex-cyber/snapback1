@@ -48,7 +48,7 @@ jobs:
             dry)  DRY_RUN=1 python snapback.py --force ;;
             *)    python snapback.py ;;
           esac
-      - name: Collateral-drop scan (watch 11:30-15:14, confirm 15:15-16:30 New York)
+      - name: Collateral-drop scan (watch 10:00-15:14, confirm 15:15-16:30 New York)
         if: ${{ inputs.mode != 'test' }}
         continue-on-error: true
         timeout-minutes: 6

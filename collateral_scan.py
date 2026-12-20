@@ -8,7 +8,7 @@ Setup, from the 2015-2026 backtest (Research log in the tracker):
 - Best when the leader's news is not earnings. Strongest when the peer falls another 2%+ next day.
 
 Three alerts:
-- COLLATERAL WATCH  - setup forming during the day (every run 11:30-15:14 New York, once per stock per day)
+- COLLATERAL WATCH  - setup forming during the day (every run 10:00-15:14 New York, once per stock per day)
 - COLLATERAL SETUP  - confirmed near the close (one run 15:15-16:30 New York); a watched stock that no
                       longer fits gets a short "watch ended" note instead
 - COLLATERAL SETUP - DAY 2 - the confirmed stock fell another 2%+ the next day (checked near the close)
@@ -35,7 +35,7 @@ PEER_MAX = float(os.getenv("COLL_PEER_MAX", "10"))
 PEER_VOL = float(os.getenv("COLL_PEER_VOL", "3"))
 TOP_N = int(os.getenv("COLL_TOP_N", "10"))
 DAY2_PCT = float(os.getenv("COLL_DAY2_PCT", "2"))
-WATCH_WINDOW = ("11:30", "15:14")     # New York time
+WATCH_WINDOW = ("10:00", "15:14")     # New York time
 CONFIRM_WINDOW = ("15:15", "16:30")
 
 
