@@ -537,6 +537,226 @@
    "name": "AppLovin Corp  (APP)  (CIK 0001751008)",
    "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/app-20261218.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/0001751008-26-000082-index.htm"
+  },
+  {
+   "adsh": "0001660134-26-000089",
+   "cik": 1660134,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02",
+    "5.03",
+    "9.01"
+   ],
+   "name": "Okta, Inc.  (OKTA)  (CIK 0001660134)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000089/okta-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1660134/000166013426000089/0001660134-26-000089-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080397",
+   "cik": 55785,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "KIMBERLY CLARK CORP  (KMB)  (CIK 0000055785)",
+   "url": "https://www.sec.gov/Archives/edgar/data/55785/000162828026080397/kmb-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/55785/000162828026080397/0001628280-26-080397-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000285",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000285/nws-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000285/0001564708-26-000285-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503454",
+   "cik": 900075,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "1.01",
+    "2.03",
+    "7.01",
+    "9.01"
+   ],
+   "name": "COPART INC  (CPRT)  (CIK 0000900075)",
+   "url": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/d198529d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/0001193125-26-503454-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503279",
+   "cik": 352541,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.03",
+    "9.01"
+   ],
+   "name": "ALLIANT ENERGY CORP  (LNT)  (CIK 0000352541)",
+   "url": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/d49665d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/0001193125-26-503279-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503242",
+   "cik": 1043277,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "C. H. ROBINSON WORLDWIDE, INC.  (CHRW)  (CIK 0001043277)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1043277/000119312526503242/d207588d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1043277/000119312526503242/0001193125-26-503242-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-502212",
+   "cik": 866374,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866374/000119312526502212/d177782d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866374/000119312526502212/0001193125-26-502212-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-502195",
+   "cik": 1571949,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.01",
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "name": "Intercontinental Exchange, Inc.  (ICE)  (CIK 0001571949)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1571949/000119312526502195/d130585d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1571949/000119312526502195/0001193125-26-502195-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-502187",
+   "cik": 31791,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "REVVITY, INC.  (RVTY)  (CIK 0000031791)",
+   "url": "https://www.sec.gov/Archives/edgar/data/31791/000119312526502187/d138602d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/31791/000119312526502187/0001193125-26-502187-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-501779",
+   "cik": 319201,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "KLA CORP  (KLAC)  (CIK 0000319201)",
+   "url": "https://www.sec.gov/Archives/edgar/data/319201/000119312526501779/d192295d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/319201/000119312526501779/0001193125-26-501779-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139134",
+   "cik": 1035983,
+   "form": "8-K/A",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "COMFORT SYSTEMS USA INC  (FIX)  (CIK 0001035983)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/tm2632283d1_8ka.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/0001104659-26-139134-index.htm"
+  },
+  {
+   "adsh": "0000947871-26-001111",
+   "cik": 1022079,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "8.01"
+   ],
+   "name": "QUEST DIAGNOSTICS INC  (DGX)  (CIK 0001022079)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/0000947871-26-001111-index.htm"
+  },
+  {
+   "adsh": "0000940944-26-000079",
+   "cik": 940944,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "DARDEN RESTAURANTS INC  (DRI)  (CIK 0000940944)",
+   "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/dri-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/0000940944-26-000079-index.htm"
+  },
+  {
+   "adsh": "0000815097-26-000121",
+   "cik": 815097,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "Carnival Corp Ltd.  (CCL)  (CIK 0000815097)",
+   "url": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/ccl-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/815097/000081509726000121/0000815097-26-000121-index.htm"
+  },
+  {
+   "adsh": "0000764622-26-000059",
+   "cik": 764622,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "PINNACLE WEST CAPITAL CORP  (PNW)  (CIK 0000764622)",
+   "url": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000059/pnw-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/764622/000076462226000059/0000764622-26-000059-index.htm"
+  },
+  {
+   "adsh": "0000080661-26-000396",
+   "cik": 80661,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "PROGRESSIVE CORP/OH/  (PGR)  (CIK 0000080661)",
+   "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000396/pgr-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000396/0000080661-26-000396-index.htm"
+  },
+  {
+   "adsh": "0000004127-26-000066",
+   "cik": 4127,
+   "form": "8-K/A",
+   "date": "2026-12-18",
+   "items": [
+    "9.01"
+   ],
+   "name": "SKYWORKS SOLUTIONS, INC.  (SWKS)  (CIK 0000004127)",
+   "url": "https://www.sec.gov/Archives/edgar/data/4127/000000412726000066/swks-20261005.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/4127/000000412726000066/0000004127-26-000066-index.htm"
   }
  ],
  "options_done": "2026-12-18",
