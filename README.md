@@ -147,3 +147,18 @@ news (calm market, at most 3 such stocks); one of its 10 most similar stocks (1-
 - DAY 2: the confirmed stock fell another 2%+ the next day.
 PRIORITY when the leader's news is not earnings, FYI when it is (DAY 2 is always PRIORITY).
 Settings: COLL_LEADER_PCT, COLL_LEADER_VOL, COLL_PEER_MIN, COLL_PEER_MAX, COLL_PEER_VOL, COLL_TOP_N, COLL_DAY2_PCT.
+
+**IPO day-2 breakdown scan** (`ipo_scan.py`, PRIORITY)
+Forward test: a new US IPO (no SPACs) whose second trading day closes below its first day's low.
+Counts only IPOs with $50M+ traded on day 1 and a day-1 close of $5+; $200M+ is tagged LARGE.
+New IPOs come from SEC full-text search for final prospectuses (424B4, last 14 days, refreshed daily
+from 08:00 New York); a filer counts only if its first Yahoo price bar is within 10 days of the filing.
+- IPO DAY-2 WATCH: during day 2 (12:00-15:14 New York, 18:00-21:14 Stockholm) the price is below the day-1 low.
+- IPO DAY-2 BREAKDOWN: after the day-2 close (16:00-17:30 New York) it closed below the day-1 low.
+  A watched stock that closed back above gets an FYI WATCH ENDED note.
+- IPO RESULT: 20 trading days after the day-3 open, the stock's move vs the S&P 500 (as a short) and the
+  running tally of all results.
+- IPO FORWARD TEST CHECK: after 15 results, a message if the average is below +2% vs the S&P 500
+  (the alert stays on; sent again only after the average recovers and falls back).
+Backtest: worked 2019-2026, failed on 2010-2018 (Research log in the tracker), hence a forward test.
+Replay past IPOs without sending: `DRY_RUN=1 python ipo_scan.py --replay CAVA,CART`.

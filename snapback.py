@@ -149,6 +149,9 @@ def load_state():
             state["collateral_watch"] = old.get("collateral_watch", {})
             state["options_seen"] = old.get("options_seen", {})
             state["options_last_scan"] = old.get("options_last_scan", "")
+            for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned"):
+                if k in old:
+                    state[k] = old[k]
             if old.get("date") == today:
                 state["price_alerted"] = old.get("price_alerted", {})
         except Exception as e:  # corrupt file: start clean rather than crash

@@ -67,6 +67,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python options_scan.py
+      - name: IPO day-2 breakdown scan (list daily, watch 12:00-15:14, confirm 16:00-17:30 New York)
+        if: ${{ inputs.mode != 'test' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: python ipo_scan.py
       - name: Save what was already alerted and the alert log
         # on a conflict keep this run's state (during a rebase 'theirs' is the commit being replayed = this run)
         if: ${{ inputs.mode != 'dry' }}
