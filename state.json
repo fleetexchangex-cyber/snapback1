@@ -421,6 +421,20 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
   },
   {
+   "adsh": "0001193125-26-504465",
+   "cik": 318154,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "AMGEN INC  (AMGN)  (CIK 0000318154)",
+   "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/0001193125-26-504465-index.htm"
+  },
+  {
    "adsh": "0001193125-26-504393",
    "cik": 927628,
    "form": "8-K",
@@ -748,7 +762,9 @@
  "options_done": "2026-12-18",
  "collateral_done": "",
  "collateral": {},
- "collateral_watch": {},
+ "collateral_watch": {
+  "2026-12-21": []
+ },
  "options_seen": {},
  "options_last_scan": ""
 }
