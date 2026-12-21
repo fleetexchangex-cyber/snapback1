@@ -376,7 +376,9 @@
   "0001136893-26-000066",
   "0001104659-26-139614",
   "0001104659-26-139611",
-  "0001104659-26-139714"
+  "0001104659-26-139714",
+  "0001171843-26-008203",
+  "0001140361-26-049057"
  ],
  "ext_alerted": {
   "pre:2026-12-18": {
@@ -528,6 +530,34 @@
    "name": "CORPAY, INC.  (CPAY)  (CIK 0001175454)",
    "url": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/flt-20261221.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/0001175454-26-000071-index.htm"
+  },
+  {
+   "adsh": "0001171843-26-008203",
+   "cik": 866787,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm"
+  },
+  {
+   "adsh": "0001140361-26-049057",
+   "cik": 51253,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.02",
+    "5.02",
+    "9.01"
+   ],
+   "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC  (IFF)  (CIK 0000051253)",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/ef20088301_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/0001140361-26-049057-index.htm"
   },
   {
    "adsh": "0001140361-26-048913",
