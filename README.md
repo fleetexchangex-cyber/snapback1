@@ -150,7 +150,7 @@ Settings: COLL_LEADER_PCT, COLL_LEADER_VOL, COLL_PEER_MIN, COLL_PEER_MAX, COLL_P
 
 **IPO day-2 breakdown scan** (`ipo_scan.py`, PRIORITY)
 Forward test: a new US IPO (no SPACs) whose second trading day closes below its first day's low.
-Counts only IPOs with $50M+ traded on day 1 and a day-1 close of $5+; $200M+ is tagged LARGE.
+Counts only IPOs with $50M+ traded on day 1 (same filter as the backtest); $200M+ is tagged LARGE.
 New IPOs come from SEC full-text search for final prospectuses (424B4, last 14 days, refreshed daily
 from 08:00 New York); a filer counts only if its first Yahoo price bar is within 10 days of the filing.
 - IPO DAY-2 WATCH: during day 2 (12:00-15:14 New York, 18:00-21:14 Stockholm) the price is below the day-1 low.

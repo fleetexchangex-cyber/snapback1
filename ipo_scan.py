@@ -2,7 +2,7 @@
 
 Rule: a new US IPO (not a SPAC) whose second trading day CLOSES below its first day's LOW.
 Tracked from the day-3 open to the close 20 trading days later (day 22), measured against the S&P 500.
-Only IPOs with $50M+ traded on day one and a day-1 close of $5+ count; $200M+ is tagged LARGE.
+Only IPOs with $50M+ traded on day one count (same as the backtest); $200M+ is tagged LARGE.
 
 Alerts (all from the bot's normal runs):
 - IPO DAY-2 WATCH     - during day 2 (12:00-15:14 New York) the stock trades below its day-1 low
@@ -31,7 +31,6 @@ import snapback as sb
 
 MIN_DV = 50e6          # day-1 dollar volume
 LARGE_DV = 200e6
-MIN_PRICE = 5.0
 HOLD = 20              # trading days from the day-3 open
 CHECK_AFTER = 15       # results before the forward-test check
 CHECK_MIN = 2.0        # % vs S&P 500
@@ -136,7 +135,7 @@ def step(t, info, b, spy, now, mode, state, msgs):
                 info["status"] = "missed"
             return
         d1 = day1_numbers(b)
-        if d1["dv"] < MIN_DV or d1["c"] < MIN_PRICE:
+        if d1["dv"] < MIN_DV:
             info["status"] = "too_small"
             return
         if n > 2:
