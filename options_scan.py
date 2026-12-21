@@ -16,6 +16,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, date, timedelta
 
+import pandas as pd
 import yfinance as yf
 
 import snapback as sb
@@ -53,6 +54,7 @@ def scan_one(t):
 def _scan_one(t):
     """One stock: dict with its unusual calls/puts, or None. Raises on download errors."""
     tk = yf.Ticker(t.replace(".", "-"))
+    today_ny = datetime.now(sb.NY).date()
     exps = [e for e in tk.options if 1 <= (date.fromisoformat(e) - datetime.now(sb.NY).date()).days <= MAX_DAYS][:3]
     if not exps:
         return None
@@ -65,6 +67,13 @@ def _scan_one(t):
         for side, df in (("calls", ch.calls), ("puts", ch.puts)):
             if df is None or df.empty:
                 continue
+            # Yahoo keeps the previous session's volume on contracts not yet traded today:
+            # only count contracts whose last trade was today (New York date)
+            if "lastTradeDate" in df:
+                ltd = pd.to_datetime(df["lastTradeDate"], utc=True, errors="coerce").dt.tz_convert(sb.NY).dt.date
+                df = df[ltd == today_ny]
+                if df.empty:
+                    continue
             df = df.fillna({"volume": 0, "openInterest": 0, "lastPrice": 0})
             out["call_vol" if side == "calls" else "put_vol"] += int(df.volume.sum())
             otm = df.strike >= spot * (1 + OTM) if side == "calls" else df.strike <= spot * (1 - OTM)
