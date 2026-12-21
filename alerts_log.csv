@@ -61,3 +61,7 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-21T12:16:45+00:00,2026-12-21 13:16,CPAY,SEC filing,pre,,471.49,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
 2026-12-21T12:46:48+00:00,2026-12-21 13:46,TT,SEC filing,pre,,396.3,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
 2026-12-21T14:16:44+00:00,2026-12-21 15:16,AMGN,SEC filing,pre,,475.54,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
+2026-12-21T15:34:34+00:00,2026-12-21 16:34,MSTR,Options (hourly) puts,regular,,59.1412,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-21T15:34:34+00:00,2026-12-21 16:34,MRNA,Options (hourly) calls,regular,,238.265,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-21T15:34:34+00:00,2026-12-21 16:34,VRSN,Options (hourly) puts,regular,,333.41,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-21T15:34:34+00:00,2026-12-21 16:34,ANET,Options (hourly) puts,regular,,228.5352,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
