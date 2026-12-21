@@ -672,6 +672,32 @@
    "index": "https://www.sec.gov/Archives/edgar/data/900075/000119312526503454/0001193125-26-503454-index.htm"
   },
   {
+   "adsh": "0001193125-26-503279",
+   "cik": 352541,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "2.03",
+    "9.01"
+   ],
+   "name": "ALLIANT ENERGY CORP  (LNT)  (CIK 0000352541)",
+   "url": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/d49665d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/352541/000119312526503279/0001193125-26-503279-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503242",
+   "cik": 1043277,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "C. H. ROBINSON WORLDWIDE, INC.  (CHRW)  (CIK 0001043277)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1043277/000119312526503242/d207588d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1043277/000119312526503242/0001193125-26-503242-index.htm"
+  },
+  {
    "adsh": "0001193125-26-502212",
    "cik": 866374,
    "form": "8-K",
@@ -734,31 +760,6 @@
    "name": "COMFORT SYSTEMS USA INC  (FIX)  (CIK 0001035983)",
    "url": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/tm2632283d1_8ka.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1035983/000110465926139134/0001104659-26-139134-index.htm"
-  },
-  {
-   "adsh": "0000947871-26-001111",
-   "cik": 1022079,
-   "form": "8-K",
-   "date": "2026-12-18",
-   "items": [
-    "8.01"
-   ],
-   "name": "QUEST DIAGNOSTICS INC  (DGX)  (CIK 0001022079)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/ss7181133_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1022079/000094787126001111/0000947871-26-001111-index.htm"
-  },
-  {
-   "adsh": "0000940944-26-000079",
-   "cik": 940944,
-   "form": "8-K",
-   "date": "2026-12-18",
-   "items": [
-    "2.02",
-    "9.01"
-   ],
-   "name": "DARDEN RESTAURANTS INC  (DRI)  (CIK 0000940944)",
-   "url": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/dri-20261218.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/940944/000094094426000079/0000940944-26-000079-index.htm"
   },
   {
    "adsh": "0000815097-26-000121",
