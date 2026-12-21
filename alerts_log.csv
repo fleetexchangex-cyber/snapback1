@@ -67,3 +67,6 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-21T15:34:34+00:00,2026-12-21 16:34,ANET,Options (hourly) puts,regular,,228.5352,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
 2026-12-21T17:46:29+00:00,2026-12-21 18:46,VST,Price move up,regular,7.11,149.81,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
 2026-12-21T20:20:28+00:00,2026-12-21 21:20,ANET,Options puts,regular,,231.1299,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
+2026-12-21T20:31:48+00:00,2026-12-21 21:31,HAS,Price move down,regular,-7.25,104.22,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
+2026-12-21T20:31:49+00:00,2026-12-21 21:31,GM,Price move up,regular,7.07,91.12,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
+2026-12-21T20:31:50+00:00,2026-12-21 21:31,CSGP,Price move up,regular,8.73,33.12,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
