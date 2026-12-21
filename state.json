@@ -380,13 +380,6 @@
  },
  "no_news": {},
  "groups_alerted": {
-  "regular:2026-12-17": [
-   "Technology|UP",
-   "Semis|UP",
-   "Industrials|UP",
-   "Software|UP",
-   "Financial Services|UP"
-  ],
   "post:2026-12-17": [],
   "pre:2026-12-18": [],
   "regular:2026-12-18": [
@@ -396,7 +389,8 @@
    "Consumer Cyclical|UP"
   ],
   "post:2026-12-18": [],
-  "pre:2026-12-21": []
+  "pre:2026-12-21": [],
+  "regular:2026-12-21": []
  },
  "filings_cache": [
   {
@@ -425,20 +419,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-504465",
-   "cik": 318154,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "1.01",
-    "7.01",
-    "9.01"
-   ],
-   "name": "AMGEN INC  (AMGN)  (CIK 0000318154)",
-   "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/0001193125-26-504465-index.htm"
   },
   {
    "adsh": "0001193125-26-504393",
