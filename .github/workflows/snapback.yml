@@ -58,10 +58,10 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python collateral_scan.py
-      - name: Daily unusual-options scan (acts once a day, 15:15-16:30 New York)
+      - name: Unusual-options scan (hourly 10:30-15:14, end-of-day list 15:15-16:30 New York)
         if: ${{ inputs.mode != 'test' }}
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 8
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
