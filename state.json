@@ -362,7 +362,9 @@
   "0001099219-26-000072",
   "0001564708-26-000286",
   "0001175454-26-000071",
-  "0001628280-26-080525"
+  "0001628280-26-080525",
+  "0001193125-26-504393",
+  "0001193125-26-504333"
  ],
  "ext_alerted": {
   "post:2026-12-17": {
@@ -422,6 +424,32 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504393",
+   "cik": 927628,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "CAPITAL ONE FINANCIAL CORP  (COF, COF-PI, COF-PJ, COF-PK, COF-PL, COF-PN)  (CIK 0000927628)",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/0001193125-26-504393-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504333",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/0001193125-26-504333-index.htm"
   },
   {
    "adsh": "0001193125-26-503758",
