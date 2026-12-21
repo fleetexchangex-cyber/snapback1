@@ -639,5 +639,7 @@
  "options_done": "2026-12-18",
  "collateral_done": "",
  "collateral": {},
- "collateral_watch": {}
+ "collateral_watch": {},
+ "options_seen": {},
+ "options_last_scan": ""
 }
