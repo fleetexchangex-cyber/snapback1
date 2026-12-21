@@ -514,6 +514,31 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000072/0001099219-26-000072-index.htm"
   },
   {
+   "adsh": "0001792789-26-000073",
+   "cik": 1792789,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "5.02"
+   ],
+   "name": "DoorDash, Inc.  (DASH)  (CIK 0001792789)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000073/dash-20261215.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1792789/000179278926000073/0001792789-26-000073-index.htm"
+  },
+  {
+   "adsh": "0001751008-26-000082",
+   "cik": 1751008,
+   "form": "8-K",
+   "date": "2026-12-18",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "AppLovin Corp  (APP)  (CIK 0001751008)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/app-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1751008/000175100826000082/0001751008-26-000082-index.htm"
+  },
+  {
    "adsh": "0001660134-26-000089",
    "cik": 1660134,
    "form": "8-K",
