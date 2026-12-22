@@ -3,7 +3,9 @@
  "price_alerted": {
   "MRVL": -7.75,
   "AMD": -7.15,
-  "MPWR": -7.0
+  "MPWR": -7.0,
+  "AMAT": -7.1,
+  "KLAC": -7.01
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -512,7 +514,8 @@
  "collateral_done": "2026-12-21",
  "collateral": {},
  "collateral_watch": {
-  "2026-12-21": []
+  "2026-12-21": [],
+  "2026-12-22": []
  },
  "options_seen": {
   "2026-12-21": [
