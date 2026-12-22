@@ -575,6 +575,59 @@
    "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
   },
   {
+   "adsh": "0001628280-26-080658",
+   "cik": 922621,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01"
+   ],
+   "name": "ERIE INDEMNITY CO  (ERIE)  (CIK 0000922621)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/0001628280-26-080658-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080656",
+   "cik": 1466258,
+   "form": "8-K/A",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/0001628280-26-080656-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080525",
+   "cik": 1466258,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/0001628280-26-080525-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000286",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
+  },
+  {
    "adsh": "0001193125-26-504465",
    "cik": 318154,
    "form": "8-K",
@@ -734,18 +787,6 @@
    "name": "United Airlines Holdings, Inc.  (UAL)  (CIK 0000100517)",
    "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465926139611/tm2632237d1_8k.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/100517/000110465926139611/0001104659-26-139611-index.htm"
-  },
-  {
-   "adsh": "0001099219-26-000072",
-   "cik": 1099219,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "7.01"
-   ],
-   "name": "METLIFE INC  (MET, MET-PA, MET-PE, MET-PF)  (CIK 0001099219)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000072/met-20261221.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000072/0001099219-26-000072-index.htm"
   }
  ],
  "options_done": "2026-12-22",
