@@ -138,14 +138,18 @@ Retries when Yahoo rate-limits; the log line says how many stocks were skipped. 
 Settings: OPT_MIN_VOL, OPT_MIN_RATIO, OPT_MIN_PREMIUM, OPT_MIN_SHARE, OPT_MAX_DAYS, OPT_OTM, OPT_MAX_NAMES, OPT_EVERY_MIN.
 
 **Collateral-drop scan** (`collateral_scan.py`)
-Forward test of the backtested setup: a big company falls 7%+ vs the S&P 500 on 3x+ volume and its own
-news (calm market, at most 3 such stocks); one of its 10 most similar stocks (1-year correlation) falls
+Forward test of the backtested setup: a big company falls 7%+ vs the S&P 500 on 3x+ volume (calm market,
+at most 3 such stocks that day - the backtest's way to leave out sector-wide days; like the backtest, no
+headline is required, it only describes the cause, and sector sell-off stories are not shown as the
+leader's own news); one of its 10 most similar stocks (1-year correlation) falls
 4-10% vs the S&P 500 on normal volume (<3x, adjusted for time of day) with no earnings within 3 days.
 - COLLATERAL WATCH: setup forming, checked every run 10:00-15:14 New York (16:00-21:14 Stockholm), once per stock per day.
 - COLLATERAL SETUP: confirmed near the close (15:15-16:30 New York). A watched stock that no longer fits gets
   a short WATCH ENDED note instead.
 - DAY 2: the confirmed stock fell another 2%+ the next day.
 PRIORITY when the leader's news is not earnings, FYI when it is (DAY 2 is always PRIORITY).
+Telegram send failures are retried (4 tries); a message that still fails is not marked as sent, and the
+save step runs even if a scan step failed, so nothing is repeated or forgotten.
 Settings: COLL_LEADER_PCT, COLL_LEADER_VOL, COLL_PEER_MIN, COLL_PEER_MAX, COLL_PEER_VOL, COLL_TOP_N, COLL_DAY2_PCT.
 
 **IPO day-2 breakdown scan** (`ipo_scan.py`, PRIORITY)

@@ -49,7 +49,7 @@ jobs:
             *)    python snapback.py ;;
           esac
       - name: Collateral-drop scan (watch 10:00-15:14, confirm 15:15-16:30 New York)
-        if: ${{ inputs.mode != 'test' }}
+        if: ${{ !cancelled() && inputs.mode != 'test' }}
         continue-on-error: true
         timeout-minutes: 6
         env:
@@ -59,7 +59,7 @@ jobs:
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python collateral_scan.py
       - name: Unusual-options scan (hourly 10:30-15:14, end-of-day list 15:15-16:30 New York)
-        if: ${{ inputs.mode != 'test' }}
+        if: ${{ !cancelled() && inputs.mode != 'test' }}
         continue-on-error: true
         timeout-minutes: 8
         env:
@@ -68,7 +68,7 @@ jobs:
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python options_scan.py
       - name: IPO day-2 breakdown scan (list daily, watch 12:00-15:14, confirm 16:00-17:30 New York)
-        if: ${{ inputs.mode != 'test' }}
+        if: ${{ !cancelled() && inputs.mode != 'test' }}
         continue-on-error: true
         timeout-minutes: 5
         env:
@@ -78,8 +78,9 @@ jobs:
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python ipo_scan.py
       - name: Save what was already alerted and the alert log
+        # runs even if a scan step failed, so what was already sent is never forgotten (no repeat alerts)
         # on a conflict keep this run's state (during a rebase 'theirs' is the commit being replayed = this run)
-        if: ${{ inputs.mode != 'dry' }}
+        if: ${{ !cancelled() && inputs.mode != 'dry' }}
         run: |
           git config user.name "snapback-bot"
           git config user.email "snapback-bot@users.noreply.github.com"

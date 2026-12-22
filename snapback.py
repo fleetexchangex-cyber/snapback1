@@ -194,15 +194,27 @@ def send(text, loud=True, track=None):
     if DRY_RUN:
         print(text + "\n" + "-" * 70, flush=True)
         return
-    for attempt in range(3):
-        r = requests.post(
-            f"https://api.telegram.org/bot{TOKEN}/sendMessage",
-            json={"chat_id": CHAT_ID, "text": text[:4000], "disable_web_page_preview": True,
-                  "disable_notification": not loud},
-            timeout=20,
-        )
+    last_err = None
+    for attempt in range(4):
+        try:
+            r = requests.post(
+                f"https://api.telegram.org/bot{TOKEN}/sendMessage",
+                json={"chat_id": CHAT_ID, "text": text[:4000], "disable_web_page_preview": True,
+                      "disable_notification": not loud},
+                timeout=20,
+            )
+        except requests.RequestException as e:      # connection reset, timeout...: wait and retry
+            last_err = f"{type(e).__name__}"
+            log(f"Telegram send failed ({last_err}), retry {attempt + 1}")
+            time.sleep(3 * (attempt + 1))
+            continue
         if r.status_code == 429:  # Telegram rate limit
+            last_err = "rate limit"
             time.sleep(int(r.json().get("parameters", {}).get("retry_after", 3)) + 1)
+            continue
+        if r.status_code >= 500:   # Telegram server error: retry
+            last_err = f"HTTP {r.status_code}"
+            time.sleep(3 * (attempt + 1))
             continue
         r.raise_for_status()
         time.sleep(0.5)
@@ -211,8 +223,12 @@ def send(text, loud=True, track=None):
                 log_alert(track, loud, text)
             except Exception as e:   # logging must never stop alerts
                 log(f"could not write alert log: {e}")
-        return
-    log("gave up sending a message after Telegram rate limits")
+        return True
+    raise SendError(f"gave up sending a message ({last_err})")
+
+
+class SendError(Exception):
+    """A message could not be delivered after retries. Callers don't mark it as alerted, so the next run retries."""
 
 
 def pct(x):
@@ -546,7 +562,11 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
                  "Biggest: " + ", ".join(f"{t} {pct(r)}" for t, r, _ in hits[:20]),
                  "By sector: " + ", ".join(f"{g} {n}" for g, n in
                                           pd.Series([group[t] for t, _, _ in hits]).value_counts().head(6).items())]
-        send("\n".join(lines), track=[(t, f"Summary{label.lower()}", r, px_now(t)) for t, r, _ in hits])
+        try:
+            send("\n".join(lines), track=[(t, f"Summary{label.lower()}", r, px_now(t)) for t, r, _ in hits])
+        except SendError as e:
+            log(f"summary not sent, will retry next run: {e}")
+            return 0
         for t, r, _ in hits:
             alerted[t] = round(r * 100, 2)
         return 1
@@ -632,21 +652,24 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         elif not news:
             lines.append("Read: NO NEWS FOUND - the stock is moving on its own with no filing or headline yet. "
                          "Could be news not yet public or not yet picked up; the bot will message you if news appears")
-            state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
-                                   "when": when}
         else:
             lines.append("Read: NO FRESH NEWS - only commentary or older stories found; the bot will message you if real news appears")
-            state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
-                                   "when": when}
         if r < 0:
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t),
                           any_headlines=bool(news))
         kind = {"regular": "Price move", "pre": "Pre-market", "post": "After-hours"}[session]
-        send("\n".join(lines), loud=loud, track=[(t, f"{kind} {'up' if r > 0 else 'down'}", r, px_now(t))])
+        try:
+            send("\n".join(lines), loud=loud, track=[(t, f"{kind} {'up' if r > 0 else 'down'}", r, px_now(t))])
+        except SendError as e:
+            log(f"{t} alert not sent, will retry next run: {e}")
+            continue
         sent += 1
         alerted[t] = round(r * 100, 2)
+        if not has_news:
+            state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
+                                   "when": when}
 
     for gkey, b in sector_batches.items():
         movers = sorted(b["hits"], key=lambda h: -abs(h[1]))
@@ -663,8 +686,14 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         if b["dir"] == "DOWN":
             lines.append(BACKTEST)
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines), loud=False,
-             track=[(t, f"Sector move {b['dir'].lower()}", r, px_now(t)) for t, r in movers])
+        try:
+            send("\n".join(lines), loud=False,
+                 track=[(t, f"Sector move {b['dir'].lower()}", r, px_now(t)) for t, r in movers])
+        except SendError as e:
+            log(f"{b['group']} sector message not sent, will retry next run: {e}")
+            for t, _ in movers:
+                alerted.pop(t, None)
+            continue
         sent += 1
         groups_done.append(gkey)
     return sent
@@ -742,7 +771,11 @@ def news_followups(state, name, by_ticker, today_ret, keep_hours=36):
             lines.append("Headlines (check the times - the move came before or after these):")
             lines += [f"- {title} ({pub}) {link}" for title, link, pub, *_ in news]
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
-        send("\n".join(lines), loud=loud, track=[(t, "News now out", None, None)])
+        try:
+            send("\n".join(lines), loud=loud, track=[(t, "News now out", None, None)])
+        except SendError as e:
+            log(f"{t} news follow-up not sent, will retry next run: {e}")
+            continue
         sent += 1
         del state["no_news"][t]
     return sent
@@ -882,7 +915,12 @@ def run(state, force=False):
                 price = float(close[t].dropna().iloc[-1])   # last close; replaced by the live price when analysed
             except Exception:
                 pass
-        send("\n".join(lines), track=[(t, "SEC filing", None, price)])
+        try:
+            send("\n".join(lines), track=[(t, "SEC filing", None, price)])
+        except SendError as e:
+            log(f"{t} filing alert not sent, will retry next run: {e}")
+            state["filings_seen"].remove(f["adsh"])
+            continue
         sent += 1
 
     log(f"done: {sent} message(s) sent")

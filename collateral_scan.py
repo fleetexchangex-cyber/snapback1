@@ -66,6 +66,17 @@ def earnings_near(t, day, days=3):
     return out
 
 
+SECTOR_PHRASES = ("chip stocks", "chipmakers", "semiconductor stocks", "tech stocks", "ai stocks", "stocks sell off",
+                  "stocks sell-off", "sell off", "sell-off", "selloff", "sector", "stocks fall", "stocks slide",
+                  "stocks drop", "stocks sink", "stocks tumble", "peers", "market rout", "broader market")
+
+
+def sector_story(title):
+    """True if a headline is about a sector or market move rather than the company's own news."""
+    low = " " + title.rsplit(" - ", 1)[0].lower() + " "
+    return any(p in low for p in SECTOR_PHRASES)
+
+
 def find_setups(now, uni, name, close, vol, ret):
     """Today's setups: list of dicts (peer, leader, numbers, cause...), plus today's moves vs S&P 500."""
     ex = ret.drop(columns="SPY").sub(ret["SPY"], axis=0)
@@ -87,10 +98,22 @@ def find_setups(now, uni, name, close, vol, ret):
     for L in lead.index:
         l_fil = [f for f in fl if cik.get(L) == f["cik"]]
         l_earn = any("2.02" in f["items"] for f in l_fil) or earnings_near(L, now.date(), days=1)
-        news = sb.fresh_company_news(sb.headlines(name.get(L, L), L), hours=24)
-        if not (l_fil or news or l_earn) or L not in corr:
-            continue          # no own news found for the leader: not a clean setup
-        cause = "earnings" if l_earn else (news[0][0] if news else "8-K filing")
+        if L not in corr:
+            continue
+        # Leader rule = the backtest's rule: 7%+ below the S&P 500 on 3x volume, calm S&P, at most 3 such
+        # stocks today. The backtest had no headline check, so a headline is NOT required here either;
+        # it is only used to describe the cause. Sector/market sell-off stories don't count as the
+        # leader's own news (e.g. "X tumbles as chip stocks sell off").
+        news = [h for h in sb.fresh_company_news(sb.headlines(name.get(L, L), L), hours=24)
+                if not sector_story(h[0])]
+        if l_earn:
+            cause = "earnings"
+        elif news:
+            cause = news[0][0]
+        elif l_fil:
+            cause = "8-K filing"
+        else:
+            cause = "no company-specific headline found (not required: the backtest used price and volume only)"
         for p in corr[L].drop(L).dropna().sort_values(ascending=False).index[:TOP_N]:
             x = today_ex.get(p)
             if x is None or not np.isfinite(x) or p in lead.index:
