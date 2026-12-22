@@ -390,7 +390,11 @@
   "0001564708-26-000287",
   "0000091142-26-000111",
   "0000723531-26-000011",
-  "0001628280-26-080871"
+  "0001628280-26-080871",
+  "0001410636-26-000179",
+  "0001193125-26-506878",
+  "0001104659-26-140095",
+  "0000720005-26-000094"
  ],
  "ext_alerted": {
   "pre:2026-12-21": {},
@@ -479,6 +483,96 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/nws-20261221.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
+  },
+  {
+   "adsh": "0001410636-26-000179",
+   "cik": 1410636,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "American Water Works Company, Inc.  (AWK)  (CIK 0001410636)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/awk-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/0001410636-26-000179-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-506878",
+   "cik": 1393818,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Blackstone Inc.  (BX)  (CIK 0001393818)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/d329735d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140095",
+   "cik": 1811074,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Texas Pacific Land Corp  (TPL)  (CIK 0001811074)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/tm2632508d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/0001104659-26-140095-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139738",
+   "cik": 1539838,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01"
+   ],
+   "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/tm2632337d4_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/0001104659-26-139738-index.htm"
+  },
+  {
+   "adsh": "0000723531-26-000011",
+   "cik": 723531,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "PAYCHEX INC  (PAYX)  (CIK 0000723531)",
+   "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/payx-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/0000723531-26-000011-index.htm"
+  },
+  {
+   "adsh": "0000720005-26-000094",
+   "cik": 720005,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "RAYMOND JAMES FINANCIAL INC  (RJF)  (CIK 0000720005)",
+   "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000094/rjf-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000094/0000720005-26-000094-index.htm"
+  },
+  {
+   "adsh": "0000091142-26-000111",
+   "cik": 91142,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "SMITH A O CORP  (AOS)  (CIK 0000091142)",
+   "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
   },
   {
    "adsh": "0001628280-26-080658",
