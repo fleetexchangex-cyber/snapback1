@@ -90,3 +90,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-22T15:32:27+00:00,2026-12-22 16:32,LRCX,Collateral watch,regular,,178.9,PRIORITY,PRIORITY | SNAPBACK COLLATERAL WATCH - setup forming
 2026-12-22T15:32:28+00:00,2026-12-22 16:32,KEYS,Collateral watch,regular,,312.02,PRIORITY,PRIORITY | SNAPBACK COLLATERAL WATCH - setup forming
 2026-12-22T15:32:29+00:00,2026-12-22 16:32,MPWR,Collateral watch,regular,,1399.385,PRIORITY,PRIORITY | SNAPBACK COLLATERAL WATCH - setup forming
+2026-12-22T15:46:29+00:00,2026-12-22 16:46,SNPS,Price move down,regular,-8.22,433.73,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
