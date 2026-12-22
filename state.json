@@ -374,7 +374,10 @@
   "0001104659-26-139714",
   "0001171843-26-008203",
   "0001140361-26-049057",
-  "0001104659-26-139738"
+  "0001104659-26-139738",
+  "0001628280-26-080768",
+  "0001564708-26-000287",
+  "0000091142-26-000111"
  ],
  "ext_alerted": {
   "post:2026-12-18": {},
@@ -408,6 +411,32 @@
  },
  "filings_cache": [
   {
+   "adsh": "0001628280-26-080768",
+   "cik": 51434,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "INTERNATIONAL PAPER CO /NEW/  (IP, INPAP)  (CIK 0000051434)",
+   "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026080768/ip-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/51434/000162828026080768/0001628280-26-080768-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000287",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/nws-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
+  },
+  {
    "adsh": "0001104659-26-139738",
    "cik": 1539838,
    "form": "8-K",
@@ -418,6 +447,19 @@
    "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
    "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/tm2632337d4_8k.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/0001104659-26-139738-index.htm"
+  },
+  {
+   "adsh": "0000091142-26-000111",
+   "cik": 91142,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "SMITH A O CORP  (AOS)  (CIK 0000091142)",
+   "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
   },
   {
    "adsh": "0001628280-26-080658",
