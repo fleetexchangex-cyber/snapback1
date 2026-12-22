@@ -9,7 +9,8 @@
   "COHR": -13.62,
   "CDNS": -8.59,
   "CIEN": -7.24,
-  "SNPS": -8.22
+  "SNPS": -8.22,
+  "VRT": -7.25
  },
  "filings_seen": [
   "0001964738-26-000061",
@@ -417,6 +418,11 @@
    "move": -8.22,
    "at": "2026-12-22T10:46-05:00",
    "when": "today"
+  },
+  "VRT": {
+   "move": -7.25,
+   "at": "2026-12-22T11:16-05:00",
+   "when": "today"
   }
  },
  "groups_alerted": {
@@ -497,6 +503,32 @@
    "name": "SMITH A O CORP  (AOS)  (CIK 0000091142)",
    "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080658",
+   "cik": 922621,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01"
+   ],
+   "name": "ERIE INDEMNITY CO  (ERIE)  (CIK 0000922621)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/0001628280-26-080658-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080656",
+   "cik": 1466258,
+   "form": "8-K/A",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/0001628280-26-080656-index.htm"
   },
   {
    "adsh": "0001628280-26-080525",
