@@ -173,17 +173,43 @@ def main(force=False, watch=False):
     stamp = f"Time: {datetime.now(sb.STHLM):%d %b %Y %H:%M} Stockholm"
     tail = "Paste this into Claude for the full picture. Facts only, not advice."
 
+    def leader_lines(L, group):
+        g0 = group[0]
+        return [f"Leader: {L} {name.get(L, L)} {g0['lx'] * 100:+.1f}% vs S&P 500 today (volume {g0['lvol']:.1f}x) "
+                f"on: {g0['cause']}",
+                ("Weaker version: the leader's news is earnings, which the market often reads across to peers."
+                 if g0["l_earn"] else "Stronger version: the leader's news is not earnings.")]
+
+    def stock_line(s):
+        p = s["p"]
+        return (f"- {p} {name.get(p, p)} ${s['price']:.2f}: {s['x'] * 100:+.1f}% vs S&P 500, volume {s['pvol']:.1f}x "
+                f"normal so far, similarity {s['corr']:.2f}")
+
+    by_leader = {}
+    for s_ in setups:
+        by_leader.setdefault(s_["L"], []).append(s_)
+    for L in by_leader:
+        by_leader[L].sort(key=lambda s_: -s_["corr"])
+
     if watch:
-        for s in setups:
-            if any(e.split("|")[0] == s["p"] for e in seen_today):
+        # one message per leader listing every stock it drags down (rule unchanged, only bundled)
+        for L, group in by_leader.items():
+            new = [s_ for s_ in group if not any(e.split("|")[0] == s_["p"] for e in seen_today)]
+            if not new:
                 continue
-            lines = ["SNAPBACK COLLATERAL WATCH - setup forming"] + describe(s, name) + [
-                "Not confirmed yet: you'll get COLLATERAL SETUP near the close if it still fits, or a note if it doesn't.",
-                "Backtest (last 2 years, hourly): entering when the setup first appeared did about as well as "
-                "entering at the close; 42% of daytime setups no longer fitted by the close.",
-                stamp, tail]
-            msgs.append((s["p"], "Collateral watch", s["price"], not s["l_earn"], lines))
-            seen_today.append(f"{s['p']}|{s['L']}")
+            lines = [f"SNAPBACK COLLATERAL WATCH - setup forming ({len(new)} stock{'s' if len(new) > 1 else ''})"]
+            lines += leader_lines(L, new)
+            lines.append(f"Dragged down (among {L}'s {TOP_N} most similar stocks, no earnings within 3 days):")
+            lines += [stock_line(s_) for s_ in new]
+            lines += ["Not confirmed yet: you'll get COLLATERAL SETUP near the close for those that still fit, "
+                      "or a note for those that don't.",
+                      "Backtest (last 2 years, hourly): entering when the setup first appeared did about as well as "
+                      "entering at the close; 42% of daytime setups no longer fitted by the close.",
+                      stamp, tail]
+            msgs.append(([(s_["p"], "Collateral watch", None, s_["price"]) for s_ in new],
+                         not new[0]["l_earn"], lines))
+            for s_ in new:
+                seen_today.append(f"{s_['p']}|{L}")
     else:
         # day 2: confirmed yesterday, fell again today
         prev = state.get("collateral", {})
@@ -194,7 +220,7 @@ def main(force=False, watch=False):
             if len(close.index[close.index > pd.Timestamp(info["date"])]) == 1 and x is not None \
                     and np.isfinite(x) and x <= -DAY2_PCT / 100:
                 px_now = float(close[t].iloc[-1])
-                msgs.append((t, "Collateral day 2", px_now, True, [
+                msgs.append(([(t, "Collateral day 2", None, px_now)], True, [
                     "SNAPBACK COLLATERAL SETUP - DAY 2",
                     f"{t} {name.get(t, t)} fell again: {x * 100:+.1f}% vs S&P 500 today (${px_now:.2f}), "
                     f"after being dragged down yesterday by {info['leader']}.",
@@ -204,24 +230,30 @@ def main(force=False, watch=False):
                 info["day2_sent"] = True
         keep10 = (now.date() - timedelta(days=10)).isoformat()
         state["collateral"] = {t: i for t, i in prev.items() if i.get("date", "") >= keep10}
-        confirmed = set()
-        for s in setups:
-            p = s["p"]
-            confirmed.add(p)
-            if p in state["collateral"]:
+        confirmed = {s_["p"] for s_ in setups}
+        for L, group in by_leader.items():
+            new = [s_ for s_ in group if s_["p"] not in state["collateral"]]
+            if not new:
                 continue
-            p_news = sb.fresh_company_news(sb.headlines(name.get(p, p), p), hours=24)
             stats = ("Backtest (2015-2026), earnings-led cases: about +0.8% vs S&P 500 over 5 days, 56% of the time."
-                     if s["l_earn"] else
+                     if new[0]["l_earn"] else
                      "Backtest (2015-2026): such peers beat the S&P 500 by about +1.8% over 5 days, 66% of the "
                      "time (254 cases); weaker since 2023.")
-            lines = ["SNAPBACK COLLATERAL SETUP - confirmed near the close"] + describe(s, name) + [
-                stats, f"If {p} falls another {DAY2_PCT:.0f}%+ tomorrow you'll get a DAY 2 alert."]
-            if p_news:
-                lines.append(f"Note: {p} has its own headline today, check it: {p_news[0][0]}")
-            msgs.append((p, "Collateral setup", s["price"], not s["l_earn"], lines + [stamp, tail]))
-            state["collateral"][p] = {"date": today, "leader": s["L"], "price": s["price"]}
-        leaders_now = {s["L"] for s in setups}
+            lines = [f"SNAPBACK COLLATERAL SETUP - confirmed near the close ({len(new)} stock{'s' if len(new) > 1 else ''})"]
+            lines += leader_lines(L, new)
+            lines.append(f"Dragged down (among {L}'s {TOP_N} most similar stocks, no earnings within 3 days):")
+            lines += [stock_line(s_) for s_ in new]
+            lines += [stats, f"Any of these that falls another {DAY2_PCT:.0f}%+ tomorrow gets a DAY 2 alert."]
+            for s_ in new:
+                p_news = sb.fresh_company_news(sb.headlines(name.get(s_["p"], s_["p"]), s_["p"]), hours=24)
+                if p_news:
+                    lines.append(f"Note: {s_['p']} has its own headline today, check it: {p_news[0][0]}")
+            msgs.append(([(s_["p"], "Collateral setup", None, s_["price"]) for s_ in new],
+                         not new[0]["l_earn"], lines + [stamp, tail]))
+            for s_ in new:
+                state["collateral"][s_["p"]] = {"date": today, "leader": L, "price": s_["price"]}
+        leaders_now = set(by_leader)
+        ended = []
         for entry in seen_today:
             p, L = (entry.split("|") + [""])[:2]
             if p in confirmed:
@@ -234,18 +266,21 @@ def main(force=False, watch=False):
                        if lx is not None and np.isfinite(lx) else f"{L} no longer qualifies")
             else:
                 why = f"{p}'s volume got too heavy or the market moved too much"
-            msgs.append((p, "Collateral watch ended", float(close[p].iloc[-1]), False, [
-                "SNAPBACK COLLATERAL WATCH ENDED",
-                f"{p} {name.get(p, p)} no longer fits the setup at the close: {why}.", stamp, tail]))
+            ended.append((p, why))
+        if ended:
+            msgs.append(([(p, "Collateral watch ended", None, float(close[p].iloc[-1])) for p, _ in ended], False,
+                         [f"SNAPBACK COLLATERAL WATCH ENDED ({len(ended)} stock{'s' if len(ended) > 1 else ''})",
+                          "No longer fit the setup at the close:"]
+                         + [f"- {p} {name.get(p, p)}: {why}" for p, why in ended] + [stamp, tail]))
         state["collateral_done"] = today
 
     try:
-        for t, label, price, loud, lines in msgs:
+        for track, loud, lines in msgs:
             try:
-                sb.send("\n".join(lines), loud=loud, track=[(t, label, None, float(price))])
+                sb.send("\n".join(lines), loud=loud, track=track)
             except Exception as e:   # one failed message must not stop the others
-                sb.log(f"collateral: could not send {t} {label}: {e}")
-        sb.log(f"collateral scan ({'watch' if watch else 'confirm'}): {len(msgs)} alerts")
+                sb.log(f"collateral: could not send {track[0][0]} {track[0][1]}: {e}")
+        sb.log(f"collateral scan ({'watch' if watch else 'confirm'}): {len(msgs)} messages")
     finally:
         sb.save_state(state)
 

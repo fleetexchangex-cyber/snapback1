@@ -144,6 +144,7 @@ headline is required, it only describes the cause, and sector sell-off stories a
 leader's own news); one of its 10 most similar stocks (1-year correlation) falls
 4-10% vs the S&P 500 on normal volume (<3x, adjusted for time of day) with no earnings within 3 days.
 - COLLATERAL WATCH: setup forming, checked every run 10:00-15:14 New York (16:00-21:14 Stockholm), once per stock per day.
+  One message per leader lists every stock it drags down (same for SETUP and WATCH ENDED).
 - COLLATERAL SETUP: confirmed near the close (15:15-16:30 New York). A watched stock that no longer fits gets
   a short WATCH ENDED note instead.
 - DAY 2: the confirmed stock fell another 2%+ the next day.
@@ -151,6 +152,12 @@ PRIORITY when the leader's news is not earnings, FYI when it is (DAY 2 is always
 Telegram send failures are retried (4 tries); a message that still fails is not marked as sent, and the
 save step runs even if a scan step failed, so nothing is repeated or forgotten.
 Settings: COLL_LEADER_PCT, COLL_LEADER_VOL, COLL_PEER_MIN, COLL_PEER_MAX, COLL_PEER_VOL, COLL_TOP_N, COLL_DAY2_PCT.
+
+**Weekly scorecard** (`scorecard.py`, FYI, Fridays 16:00-17:30 New York = 22:00-23:30 Stockholm)
+One message with each forward test so far: finished signals, average result vs the S&P 500, share that beat
+it, how many are still running, and the backtest figure to compare with. Collateral setups and DAY 2:
+5 trading days; options flags: 5 days in the bet's direction; price drops 7%+: 10 days; IPO day-2
+breakdowns: the bot's 20-day short results. Test it now: `DRY_RUN=1 python scorecard.py --force`.
 
 **IPO day-2 breakdown scan** (`ipo_scan.py`, PRIORITY)
 Forward test: a new US IPO (no SPACs) whose second trading day closes below its first day's low.

@@ -149,7 +149,8 @@ def load_state():
             state["collateral_watch"] = old.get("collateral_watch", {})
             state["options_seen"] = old.get("options_seen", {})
             state["options_last_scan"] = old.get("options_last_scan", "")
-            for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned"):
+            for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned",
+                      "scorecard_week"):
                 if k in old:
                     state[k] = old[k]
             if old.get("date") == today:
