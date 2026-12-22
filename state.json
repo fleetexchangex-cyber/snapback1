@@ -531,6 +531,165 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504465",
+   "cik": 318154,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "AMGEN INC  (AMGN)  (CIK 0000318154)",
+   "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/0001193125-26-504465-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504393",
+   "cik": 927628,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "CAPITAL ONE FINANCIAL CORP  (COF, COF-PI, COF-PJ, COF-PK, COF-PL, COF-PN)  (CIK 0000927628)",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/0001193125-26-504393-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504333",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/0001193125-26-504333-index.htm"
+  },
+  {
+   "adsh": "0001175454-26-000071",
+   "cik": 1175454,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "CORPAY, INC.  (CPAY)  (CIK 0001175454)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/flt-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/0001175454-26-000071-index.htm"
+  },
+  {
+   "adsh": "0001171843-26-008203",
+   "cik": 866787,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm"
+  },
+  {
+   "adsh": "0001140361-26-049057",
+   "cik": 51253,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.02",
+    "5.02",
+    "9.01"
+   ],
+   "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC  (IFF)  (CIK 0000051253)",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/ef20088301_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/0001140361-26-049057-index.htm"
+  },
+  {
+   "adsh": "0001140361-26-048913",
+   "cik": 1692819,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/0001140361-26-048913-index.htm"
+  },
+  {
+   "adsh": "0001136893-26-000066",
+   "cik": 1136893,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Fidelity National Information Services, Inc.  (FIS)  (CIK 0001136893)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000066/fis-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000066/0001136893-26-000066-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139714",
+   "cik": 1539838,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/tm2632337d3_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/0001104659-26-139714-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139614",
+   "cik": 315189,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "DEERE & CO  (DE)  (CIK 0000315189)",
+   "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926139614/de-20261221x8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/315189/000110465926139614/0001104659-26-139614-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139611",
+   "cik": 100517,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "5.02"
+   ],
+   "name": "United Airlines Holdings, Inc.  (UAL)  (CIK 0000100517)",
+   "url": "https://www.sec.gov/Archives/edgar/data/100517/000110465926139611/tm2632237d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/100517/000110465926139611/0001104659-26-139611-index.htm"
+  },
+  {
+   "adsh": "0001099219-26-000072",
+   "cik": 1099219,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01"
+   ],
+   "name": "METLIFE INC  (MET, MET-PA, MET-PE, MET-PF)  (CIK 0001099219)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000072/met-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000072/0001099219-26-000072-index.htm"
   }
  ],
  "options_done": "2026-12-21",
