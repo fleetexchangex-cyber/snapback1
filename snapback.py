@@ -400,14 +400,24 @@ def load_prices(tickers):
     return close, vol
 
 
-def classify(t, ret, spy_ret, peers_down, need, earn_8k):
+def classify(t, ret, spy_ret, peers_down, need, earn_8k, similar_down=()):
     if earn_8k:
         return "Earnings (results filed with the SEC in the last 2 days)"
     if spy_ret <= -0.02:
         return "Market-wide (S&P 500 down 2% or more today)"
     if ret < 0 and len(peers_down) >= need:
         return "Collateral? (several same-sector stocks also down; check whether the cause is someone else's news)"
+    if ret < 0 and similar_down:
+        return ("Collateral? (its most similar stock" + ("s " if len(similar_down) > 1 else " ")
+                + ", ".join(similar_down) + " also down 4%+; check whether the cause is someone else's news)")
     return "Company-specific? (no earnings filing, peers mostly calm; check the cause)"
+
+
+def day_fraction(now):
+    """Share of the regular session elapsed, for comparing volume so far with a normal day's pace."""
+    start = now.replace(hour=9, minute=30, second=0, microsecond=0)
+    mins = (now - start).total_seconds() / 60
+    return min(max(mins / 390, 0.15), 1.0)
 
 
 EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", "takeover", "bid for", "agrees",
@@ -571,6 +581,18 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             alerted[t] = round(r * 100, 2)
         return 1
 
+    # most similar stocks by daily price moves over the last ~3 months (catches close rivals the broad
+    # sector group misses, e.g. Synopsys/Cadence inside a 24-stock Software group)
+    try:
+        corrm = close.drop(columns="SPY", errors="ignore").pct_change().iloc[-61:-1].corr(min_periods=40)
+    except Exception:
+        corrm = None
+
+    def most_similar(t, k=3):
+        if corrm is None or t not in corrm:
+            return []
+        return list(corrm[t].drop(t, errors="ignore").dropna().sort_values(ascending=False).index[:k])
+
     day = store_key or f"regular:{datetime.now(NY).date()}"
     groups_done = state["groups_alerted"].setdefault(day, [])
     for k in sorted(state["groups_alerted"], key=lambda k: k.split(":")[1])[:-6]:
@@ -585,6 +607,11 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         peers_up = pr[pr >= PEER_PCT / 100].sort_values(ascending=False)
         same_way = peers_down if r < 0 else peers_up
         need = max(2, math.ceil(0.05 * len(pr)))
+        src = peer_ret if peer_ret is not None else ret_now
+        sim = [(p, src.get(p)) for p in most_similar(t)]
+        sim = [(p, float(x)) for p, x in sim if x is not None and not pd.isna(x)]
+        sim_same = [f"{p} {pct(x)}" for p, x in sim
+                    if (x <= -PEER_PCT / 100 if r < 0 else x >= PEER_PCT / 100)]
         direction = "DOWN" if r < 0 else "UP"
         fl = by_ticker.get(t, [])
         new_filings = [f for f in fl if f["date"] >= yesterday]
@@ -618,9 +645,11 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             month = ext_px[t] / month_base - 1 if month_base == month_base else float("nan")
         else:
             v = vol[t].dropna()
-            avg_vol = v.iloc[-21:-1].mean()
-            vol_x = v.iloc[-1] / avg_vol if avg_vol else float("nan")
-            lines.append(f"Price {c.iloc[-1]:.2f} (yesterday's close {c.iloc[-2]:.2f}), volume so far {vol_x:.1f}x the 20-day average")
+            avg_vol = v.iloc[-21:-1].median()
+            frac = day_fraction(datetime.now(NY))
+            vol_x = v.iloc[-1] / (avg_vol * frac) if avg_vol else float("nan")
+            lines.append(f"Price {c.iloc[-1]:.2f} (yesterday's close {c.iloc[-2]:.2f}), volume so far {vol_x:.1f}x a "
+                         f"normal day's pace (adjusted for time of day)")
             month = c.iloc[-1] / month_base - 1 if month_base == month_base else float("nan")
         lines += [
             f"Time: {datetime.now(STHLM):%d %b %Y %H:%M} Stockholm",
@@ -629,8 +658,10 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             + (", ".join(f"{p} {pct(x)}" for p, x in same_way.head(6).items()) or "none")
             + f" (of {len(pr)})",
         ]
+        if sim:
+            lines.append("Most similar stocks (by price moves): " + ", ".join(f"{p} {pct(x)}" for p, x in sim))
         if r < 0:
-            lines.append("First-pass drop type: " + classify(t, r, spy_ret, peers_down, need, filed_earnings(t)))
+            lines.append("First-pass drop type: " + classify(t, r, spy_ret, peers_down, need, filed_earnings(t), sim_same))
         if fl:
             lines.append("SEC 8-K filings, last 3 days:")
             for f in sorted(fl, key=lambda f: f["date"], reverse=True)[:3]:
@@ -674,7 +705,8 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
     for gkey, b in sector_batches.items():
         movers = sorted(b["hits"], key=lambda h: -abs(h[1]))
         names = {t for t, _ in movers}
-        others = [(p, x) for p, x in b["peers"].items() if p not in names]
+        # leave out stocks that already had their own alert today (they would be listed twice)
+        others = [(p, x) for p, x in b["peers"].items() if p not in names and p not in alerted]
         lines = [f"SNAPBACK SECTOR MOVE{label} - {b['group']} {b['dir']}",
                  f"{len(movers)} stock(s) moved {DROP_PCT if b['dir'] == 'DOWN' else UP_PCT:.0f}%+ {when}: "
                  + ", ".join(f"{t} {pct(r)}" for t, r in movers),
