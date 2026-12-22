@@ -756,67 +756,78 @@
    "name": "Fairmount Biotech Opportunities Corp.",
    "cik": 2160342,
    "filed": "2026-12-21",
-   "status": "new"
+   "status": "too_small",
+   "first": "2026-12-18"
   },
   "THH": {
    "name": "TryHard Holdings Ltd",
    "cik": 2044241,
    "filed": "2026-12-18",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "NXL": {
    "name": "Nexalin Technology, Inc.",
    "cik": 1527352,
    "filed": "2026-12-17",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "LIS": {
    "name": "LIS Technologies Inc",
    "cik": 1973276,
    "filed": "2026-12-17",
-   "status": "new"
+   "status": "too_small",
+   "first": "2026-12-16"
   },
   "AUUD": {
    "name": "AUDDIA INC.",
    "cik": 1554818,
    "filed": "2026-12-16",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "PPBT": {
    "name": "PURPLE BIOTECH LTD.",
    "cik": 1614744,
    "filed": "2026-12-09",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "MWH": {
    "name": "SOLV Energy, Inc.",
    "cik": 2065636,
    "filed": "2026-12-09",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "ARXS": {
    "name": "Arxis, Inc.",
    "cik": 2093536,
    "filed": "2026-12-09",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "AKAN": {
    "name": "AKANDA CORP.",
    "cik": 1888014,
    "filed": "2026-12-08",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "OBAI": {
    "name": "Our Bond, Inc.",
    "cik": 1756064,
    "filed": "2026-12-07",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   },
   "GOVX": {
    "name": "GeoVax Labs, Inc.",
    "cik": 832489,
    "filed": "2026-12-07",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-22"
   }
  },
  "ipo_pending": {},
