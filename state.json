@@ -389,10 +389,10 @@
   "0001628280-26-080768",
   "0001564708-26-000287",
   "0000091142-26-000111",
-  "0000723531-26-000011"
+  "0000723531-26-000011",
+  "0001628280-26-080871"
  ],
  "ext_alerted": {
-  "post:2026-12-18": {},
   "pre:2026-12-21": {},
   "post:2026-12-21": {},
   "pre:2026-12-22": {
@@ -401,7 +401,8 @@
    "LRCX": -7.26,
    "SNDK": -7.13,
    "TER": -7.02
-  }
+  },
+  "post:2026-12-22": {}
  },
  "no_news": {
   "HAS": {
@@ -426,7 +427,6 @@
   }
  },
  "groups_alerted": {
-  "post:2026-12-18": [],
   "pre:2026-12-21": [],
   "regular:2026-12-21": [],
   "post:2026-12-21": [],
@@ -437,9 +437,23 @@
   "regular:2026-12-22": [
    "Semis|DOWN",
    "Technology|DOWN"
-  ]
+  ],
+  "post:2026-12-22": []
  },
  "filings_cache": [
+  {
+   "adsh": "0001628280-26-080871",
+   "cik": 4977,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "AFLAC INC  (AFL)  (CIK 0000004977)",
+   "url": "https://www.sec.gov/Archives/edgar/data/4977/000162828026080871/afl-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/4977/000162828026080871/0001628280-26-080871-index.htm"
+  },
   {
    "adsh": "0001628280-26-080768",
    "cik": 51434,
@@ -465,18 +479,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/nws-20261221.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-139738",
-   "cik": 1539838,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "8.01"
-   ],
-   "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/tm2632337d4_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/0001104659-26-139738-index.htm"
   },
   {
    "adsh": "0001628280-26-080658",
