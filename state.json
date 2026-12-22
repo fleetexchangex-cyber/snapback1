@@ -385,7 +385,8 @@
   "post:2026-12-21": {},
   "pre:2026-12-22": {
    "COHR": -7.17,
-   "LITE": -7.2
+   "LITE": -7.2,
+   "LRCX": -7.26
   }
  },
  "no_news": {
@@ -407,7 +408,8 @@
   "regular:2026-12-21": [],
   "post:2026-12-21": [],
   "pre:2026-12-22": [
-   "Technology|DOWN"
+   "Technology|DOWN",
+   "Semis|DOWN"
   ]
  },
  "filings_cache": [
@@ -773,5 +775,5 @@
   }
  },
  "ipo_pending": {},
- "ipo_list_day": "2026-12-21"
+ "ipo_list_day": "2026-12-22"
 }
