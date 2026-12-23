@@ -564,31 +564,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
   },
   {
-   "adsh": "0001140361-26-049274",
-   "cik": 1692819,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "8.01"
-   ],
-   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/ef20088413_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140095",
-   "cik": 1811074,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "Texas Pacific Land Corp  (TPL)  (CIK 0001811074)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/tm2632508d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/0001104659-26-140095-index.htm"
-  },
-  {
    "adsh": "0001104659-26-139738",
    "cik": 1539838,
    "form": "8-K",
@@ -691,6 +666,102 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504465",
+   "cik": 318154,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "AMGEN INC  (AMGN)  (CIK 0000318154)",
+   "url": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/amgn-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/318154/000119312526504465/0001193125-26-504465-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504393",
+   "cik": 927628,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "CAPITAL ONE FINANCIAL CORP  (COF, COF-PI, COF-PJ, COF-PK, COF-PL, COF-PN)  (CIK 0000927628)",
+   "url": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/d193636d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/927628/000119312526504393/0001193125-26-504393-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-504333",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/0001193125-26-504333-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-503758",
+   "cik": 1389170,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "Targa Resources Corp.  (TRGP)  (CIK 0001389170)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526503758/d160598d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526503758/0001193125-26-503758-index.htm"
+  },
+  {
+   "adsh": "0001175454-26-000071",
+   "cik": 1175454,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "5.02",
+    "7.01",
+    "9.01"
+   ],
+   "name": "CORPAY, INC.  (CPAY)  (CIK 0001175454)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/flt-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000071/0001175454-26-000071-index.htm"
+  },
+  {
+   "adsh": "0001171843-26-008203",
+   "cik": 866787,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm"
+  },
+  {
+   "adsh": "0001140361-26-049057",
+   "cik": 51253,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.02",
+    "5.02",
+    "9.01"
+   ],
+   "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC  (IFF)  (CIK 0000051253)",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/ef20088301_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/0001140361-26-049057-index.htm"
   },
   {
    "adsh": "0001140361-26-048913",
