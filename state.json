@@ -564,6 +564,31 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
   },
   {
+   "adsh": "0001140361-26-049274",
+   "cik": 1692819,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01"
+   ],
+   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/ef20088413_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140095",
+   "cik": 1811074,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Texas Pacific Land Corp  (TPL)  (CIK 0001811074)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/tm2632508d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/0001104659-26-140095-index.htm"
+  },
+  {
    "adsh": "0001104659-26-139738",
    "cik": 1539838,
    "form": "8-K",
