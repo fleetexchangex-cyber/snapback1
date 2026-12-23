@@ -439,6 +439,19 @@
  },
  "filings_cache": [
   {
+   "adsh": "0001783879-26-000181",
+   "cik": 1783879,
+   "form": "8-K",
+   "date": "2026-12-23",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "Robinhood Markets, Inc.  (HOOD)  (CIK 0001783879)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/hood-20261217.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1783879/000178387926000181/0001783879-26-000181-index.htm"
+  },
+  {
    "adsh": "0001564708-26-000288",
    "cik": 1564708,
    "form": "8-K",
@@ -463,70 +476,6 @@
    "name": "TransDigm Group INC  (TDG)  (CIK 0001260221)",
    "url": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/tdg-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/0001260221-26-000083-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140294",
-   "cik": 1013871,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "8.01"
-   ],
-   "name": "NRG ENERGY, INC.  (NRG)  (CIK 0001013871)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/tm2632522d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926140294/0001104659-26-140294-index.htm"
-  },
-  {
-   "adsh": "0000920148-26-000239",
-   "cik": 920148,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "LABCORP HOLDINGS INC.  (LH)  (CIK 0000920148)",
-   "url": "https://www.sec.gov/Archives/edgar/data/920148/000092014826000239/lh-20261223.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/920148/000092014826000239/0000920148-26-000239-index.htm"
-  },
-  {
-   "adsh": "0001868275-26-000134",
-   "cik": 1868275,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "8.01"
-   ],
-   "name": "Constellation Energy Corp  (CEG)  (CIK 0001868275)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/ceg-20261222.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1868275/000186827526000134/0001868275-26-000134-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-508519",
-   "cik": 943819,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "RESMED INC  (RMD, RSMDF)  (CIK 0000943819)",
-   "url": "https://www.sec.gov/Archives/edgar/data/943819/000119312526508519/d201644d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/943819/000119312526508519/0001193125-26-508519-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140602",
-   "cik": 1535527,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "5.02",
-    "9.01"
-   ],
-   "name": "CrowdStrike Holdings, Inc.  (CRWD)  (CIK 0001535527)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/tm2632608d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926140602/0001104659-26-140602-index.htm"
   },
   {
    "adsh": "0001628280-26-080871",
@@ -555,42 +504,30 @@
    "index": "https://www.sec.gov/Archives/edgar/data/51434/000162828026080768/0001628280-26-080768-index.htm"
   },
   {
-   "adsh": "0001193125-26-506878",
-   "cik": 1393818,
+   "adsh": "0001564708-26-000287",
+   "cik": 1564708,
    "form": "8-K",
    "date": "2026-12-22",
    "items": [
-    "7.01",
+    "8.01",
     "9.01"
    ],
-   "name": "Blackstone Inc.  (BX)  (CIK 0001393818)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/d329735d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/nws-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
   },
   {
-   "adsh": "0001140361-26-049274",
-   "cik": 1692819,
+   "adsh": "0001410636-26-000179",
+   "cik": 1410636,
    "form": "8-K",
    "date": "2026-12-22",
    "items": [
-    "8.01"
-   ],
-   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/ef20088413_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140095",
-   "cik": 1811074,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "7.01",
+    "8.01",
     "9.01"
    ],
-   "name": "Texas Pacific Land Corp  (TPL)  (CIK 0001811074)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/tm2632508d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/0001104659-26-140095-index.htm"
+   "name": "American Water Works Company, Inc.  (AWK)  (CIK 0001410636)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/awk-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/0001410636-26-000179-index.htm"
   },
   {
    "adsh": "0001104659-26-139738",
@@ -642,6 +579,59 @@
    "name": "SMITH A O CORP  (AOS)  (CIK 0000091142)",
    "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080658",
+   "cik": 922621,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01"
+   ],
+   "name": "ERIE INDEMNITY CO  (ERIE)  (CIK 0000922621)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/0001628280-26-080658-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080656",
+   "cik": 1466258,
+   "form": "8-K/A",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/0001628280-26-080656-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080525",
+   "cik": 1466258,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/0001628280-26-080525-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000286",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
   },
   {
    "adsh": "0001193125-26-504465",
