@@ -433,6 +433,19 @@
  },
  "filings_cache": [
   {
+   "adsh": "0001564708-26-000288",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-23",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000288/nws-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000288/0001564708-26-000288-index.htm"
+  },
+  {
    "adsh": "0001868275-26-000134",
    "cik": 1868275,
    "form": "8-K",
@@ -719,60 +732,6 @@
    "name": "AUTOZONE INC  (AZO)  (CIK 0000866787)",
    "url": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/f8k_122126.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm"
-  },
-  {
-   "adsh": "0001140361-26-049057",
-   "cik": 51253,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "1.02",
-    "5.02",
-    "9.01"
-   ],
-   "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC  (IFF)  (CIK 0000051253)",
-   "url": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/ef20088301_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/0001140361-26-049057-index.htm"
-  },
-  {
-   "adsh": "0001140361-26-048913",
-   "cik": 1692819,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/0001140361-26-048913-index.htm"
-  },
-  {
-   "adsh": "0001136893-26-000066",
-   "cik": 1136893,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "5.02",
-    "7.01",
-    "9.01"
-   ],
-   "name": "Fidelity National Information Services, Inc.  (FIS)  (CIK 0001136893)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000066/fis-20261217.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1136893/000113689326000066/0001136893-26-000066-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-139714",
-   "cik": 1539838,
-   "form": "8-K",
-   "date": "2026-12-21",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/tm2632337d3_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/0001104659-26-139714-index.htm"
   },
   {
    "adsh": "0001104659-26-139614",
