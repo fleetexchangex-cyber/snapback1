@@ -101,3 +101,5 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-22T20:17:29+00:00,2026-12-22 21:17,KEYS,Collateral watch ended,regular,,313.485,FYI,FYI | SNAPBACK COLLATERAL WATCH ENDED (8 stocks)
 2026-12-22T20:17:29+00:00,2026-12-22 21:17,MPWR,Collateral watch ended,regular,,1409.245,FYI,FYI | SNAPBACK COLLATERAL WATCH ENDED (8 stocks)
 2026-12-22T21:02:14+00:00,2026-12-22 22:02,CDNS,Price move down,regular,-13.86,277.71,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE (moving further)
+2026-12-23T20:20:13+00:00,2026-12-23 21:20,LITE,Options calls,regular,,639.571,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
+2026-12-23T20:20:13+00:00,2026-12-23 21:20,CVX,Options calls,regular,,207.93,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
