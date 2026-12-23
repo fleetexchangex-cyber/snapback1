@@ -551,19 +551,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/0001410636-26-000179-index.htm"
   },
   {
-   "adsh": "0001193125-26-506878",
-   "cik": 1393818,
-   "form": "8-K",
-   "date": "2026-12-22",
-   "items": [
-    "7.01",
-    "9.01"
-   ],
-   "name": "Blackstone Inc.  (BX)  (CIK 0001393818)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/d329735d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
-  },
-  {
    "adsh": "0001140361-26-049274",
    "cik": 1692819,
    "form": "8-K",
