@@ -497,6 +497,19 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
   },
   {
+   "adsh": "0001410636-26-000179",
+   "cik": 1410636,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "American Water Works Company, Inc.  (AWK)  (CIK 0001410636)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/awk-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000179/0001410636-26-000179-index.htm"
+  },
+  {
    "adsh": "0001193125-26-506878",
    "cik": 1393818,
    "form": "8-K",
