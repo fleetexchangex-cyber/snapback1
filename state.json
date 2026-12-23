@@ -564,6 +564,18 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1393818/000119312526506878/0001193125-26-506878-index.htm"
   },
   {
+   "adsh": "0001140361-26-049274",
+   "cik": 1692819,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01"
+   ],
+   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/ef20088413_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm"
+  },
+  {
    "adsh": "0001104659-26-140095",
    "cik": 1811074,
    "form": "8-K",
@@ -763,6 +775,33 @@
    "index": "https://www.sec.gov/Archives/edgar/data/866787/000117184326008203/0001171843-26-008203-index.htm"
   },
   {
+   "adsh": "0001140361-26-049057",
+   "cik": 51253,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.02",
+    "5.02",
+    "9.01"
+   ],
+   "name": "INTERNATIONAL FLAVORS & FRAGRANCES INC  (IFF)  (CIK 0000051253)",
+   "url": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/ef20088301_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/51253/000114036126049057/0001140361-26-049057-index.htm"
+  },
+  {
+   "adsh": "0001140361-26-048913",
+   "cik": 1692819,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Vistra Corp.  (VST)  (CIK 0001692819)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/ef20088225_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126048913/0001140361-26-048913-index.htm"
+  },
+  {
    "adsh": "0001136893-26-000066",
    "cik": 1136893,
    "form": "8-K",
@@ -845,9 +884,9 @@
   "2026-12-23": []
  },
  "options_seen": {
-  "2026-12-22": []
+  "2026-12-23": []
  },
- "options_last_scan": "2026-12-22T14:32-05:00",
+ "options_last_scan": "2026-12-23T10:32-05:00",
  "ipo": {
   "FFM": {
    "name": "Fairmount Biotech Opportunities Corp.",
