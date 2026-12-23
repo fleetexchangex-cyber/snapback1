@@ -525,6 +525,19 @@
    "index": "https://www.sec.gov/Archives/edgar/data/51434/000162828026080768/0001628280-26-080768-index.htm"
   },
   {
+   "adsh": "0001564708-26-000287",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/nws-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000287/0001564708-26-000287-index.htm"
+  },
+  {
    "adsh": "0001410636-26-000179",
    "cik": 1410636,
    "form": "8-K",
