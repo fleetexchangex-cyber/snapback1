@@ -107,3 +107,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-24T16:35:39+00:00,2026-12-24 17:35,MRNA,Options (hourly) calls,regular,,251.05,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
 2026-12-24T17:16:32+00:00,2026-12-24 18:16,GNRC,Price move up,regular,7.05,241.0,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE
 2026-12-24T17:32:32+00:00,2026-12-24 18:32,LITE,Options (hourly) calls,regular,,637.7,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-24T20:18:18+00:00,2026-12-24 21:18,MRNA,Options calls,regular,,250.86,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
