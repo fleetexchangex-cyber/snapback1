@@ -1020,8 +1020,14 @@
    "filed": "2026-12-07",
    "status": "not_ipo",
    "first": "2026-09-22"
+  },
+  "SXTP": {
+   "name": "60 DEGREES PHARMACEUTICALS, INC.",
+   "cik": 1946563,
+   "filed": "2026-12-23",
+   "status": "new"
   }
  },
  "ipo_pending": {},
- "ipo_list_day": "2026-12-23"
+ "ipo_list_day": "2026-12-24"
 }
