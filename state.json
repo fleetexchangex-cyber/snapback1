@@ -631,6 +631,123 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1692819/000114036126049274/0001140361-26-049274-index.htm"
   },
   {
+   "adsh": "0001104659-26-140095",
+   "cik": 1811074,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "Texas Pacific Land Corp  (TPL)  (CIK 0001811074)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/tm2632508d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1811074/000110465926140095/0001104659-26-140095-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-139738",
+   "cik": 1539838,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "8.01"
+   ],
+   "name": "Diamondback Energy, Inc.  (FANG)  (CIK 0001539838)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/tm2632337d4_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139738/0001104659-26-139738-index.htm"
+  },
+  {
+   "adsh": "0000723531-26-000011",
+   "cik": 723531,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "2.02",
+    "9.01"
+   ],
+   "name": "PAYCHEX INC  (PAYX)  (CIK 0000723531)",
+   "url": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/payx-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/723531/000072353126000011/0000723531-26-000011-index.htm"
+  },
+  {
+   "adsh": "0000720005-26-000094",
+   "cik": 720005,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "RAYMOND JAMES FINANCIAL INC  (RJF)  (CIK 0000720005)",
+   "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000094/rjf-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000094/0000720005-26-000094-index.htm"
+  },
+  {
+   "adsh": "0000091142-26-000111",
+   "cik": 91142,
+   "form": "8-K",
+   "date": "2026-12-22",
+   "items": [
+    "7.01",
+    "9.01"
+   ],
+   "name": "SMITH A O CORP  (AOS)  (CIK 0000091142)",
+   "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/0000091142-26-000111-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080658",
+   "cik": 922621,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01"
+   ],
+   "name": "ERIE INDEMNITY CO  (ERIE)  (CIK 0000922621)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/erie-20261216.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922621/000162828026080658/0001628280-26-080658-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080656",
+   "cik": 1466258,
+   "form": "8-K/A",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080656/0001628280-26-080656-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-080525",
+   "cik": 1466258,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "1.01",
+    "7.01",
+    "9.01"
+   ],
+   "name": "Trane Technologies plc  (TT)  (CIK 0001466258)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/tt-20261219.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1466258/000162828026080525/0001628280-26-080525-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000286",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-21",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/nws-20261218.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000286/0001564708-26-000286-index.htm"
+  },
+  {
    "adsh": "0001193125-26-504465",
    "cik": 318154,
    "form": "8-K",
