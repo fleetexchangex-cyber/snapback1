@@ -449,57 +449,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000288/nws-20261222.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000288/0001564708-26-000288-index.htm"
-  },
-  {
-   "adsh": "0001260221-26-000083",
-   "cik": 1260221,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "TransDigm Group INC  (TDG)  (CIK 0001260221)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/tdg-20261223.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1260221/000126022126000083/0001260221-26-000083-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-508751",
-   "cik": 313927,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "5.02"
-   ],
-   "name": "CHURCH & DWIGHT CO INC /DE/  (CHD)  (CIK 0000313927)",
-   "url": "https://www.sec.gov/Archives/edgar/data/313927/000119312526508751/chd-20261218.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/313927/000119312526508751/0001193125-26-508751-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-508519",
-   "cik": 943819,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "RESMED INC  (RMD, RSMDF)  (CIK 0000943819)",
-   "url": "https://www.sec.gov/Archives/edgar/data/943819/000119312526508519/d201644d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/943819/000119312526508519/0001193125-26-508519-index.htm"
-  },
-  {
-   "adsh": "0001174922-26-000083",
-   "cik": 1174922,
-   "form": "8-K",
-   "date": "2026-12-23",
-   "items": [
-    "5.02"
-   ],
-   "name": "WYNN RESORTS LTD  (WYNN)  (CIK 0001174922)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/0001174922-26-000083-index.htm"
   }
  ],
  "options_done": "2026-12-23",
