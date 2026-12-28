@@ -394,7 +394,9 @@
   "0001193125-26-508519",
   "0001104659-26-140602",
   "0001193125-26-508751",
-  "0001174922-26-000083"
+  "0001174922-26-000083",
+  "0001564708-26-000289",
+  "0001104659-26-140715"
  ],
  "ext_alerted": {
   "post:2026-12-23": {},
@@ -411,7 +413,35 @@
   "post:2026-12-24": [],
   "pre:2026-12-28": []
  },
- "filings_cache": [],
+ "filings_cache": [
+  {
+   "adsh": "0001564708-26-000289",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140715",
+   "cik": 1041061,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
+  }
+ ],
  "options_done": "2026-12-25",
  "collateral_done": "2026-12-24",
  "collateral": {},
