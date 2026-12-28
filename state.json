@@ -619,5 +619,29 @@
   ],
   "day": "2026-12-28",
   "count": 1
+ },
+ "feed_health": {
+  "2026-W53": {
+   "SEC": {
+    "ok": 2,
+    "fail": 0,
+    "last_ok": "28 Dec 13:02"
+   },
+   "Yahoo prices": {
+    "ok": 1,
+    "fail": 0,
+    "last_ok": "28 Dec 13:02"
+   },
+   "Google News": {
+    "ok": 20,
+    "fail": 0,
+    "last_ok": "28 Dec 13:02"
+   },
+   "Fed feed": {
+    "ok": 1,
+    "fail": 0,
+    "last_ok": "28 Dec 13:02"
+   }
+  }
  }
 }
