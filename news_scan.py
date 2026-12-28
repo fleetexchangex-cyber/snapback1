@@ -166,10 +166,18 @@ ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "s
 
 
 def entities(title):
-    """Proper nouns (places, companies, people) that tell which story a headline is about."""
-    toks = re.findall(r"\b[A-Z][a-zA-Z\.&'-]+", title)
-    return {t.strip(".'").lower() for t in toks[1:] if t.strip(".'") not in COMMON_CAPS and len(t) > 2} | \
-           {t.strip(".'").lower() for t in toks[:1] if t.strip(".'") not in COMMON_CAPS and len(t) > 3 and t.isupper() is False and t.lower() not in STOP}
+    """Proper nouns (places, companies, people) that tell which story a headline is about.
+    Headlines Written In Title Case are skipped, since every word is capitalised there."""
+    ws = re.findall(r"[A-Za-z][A-Za-z\.&'-]*", title)
+    if not ws or sum(w[0].isupper() for w in ws) / len(ws) > 0.6:
+        return set()
+    out = set()
+    for i, w in enumerate(ws):
+        t = w.strip(".'")
+        if i == 0 or not t[:1].isupper() or len(t) < 3 or t in COMMON_CAPS or t.lower() in STOP:
+            continue
+        out.add(t.lower())
+    return out
 
 
 MILITARY_MATTERS = re.compile(
@@ -321,6 +329,9 @@ def main():
             sb.log("daily news cap reached")
             break
         first = min(g, key=lambda x: x["ts"])
+        wire = ("Reuters", "AP", "Bloomberg")
+        # headline shown: the one most like the rest of the story (so a side angle isn't picked), wires first
+        best = max(g, key=lambda x: (sum(len(words(x["title"]) & words(y["title"])) for y in g), x["outlet"] in wire))
         titles = [x["title"] for x in g]
         named = named_tickers(titles, names)
         if cat in ("Trump post on a company or sector", "Industry-wide regulation") and not named:
@@ -338,7 +349,7 @@ def main():
                 continue
         tick = list(dict.fromkeys(named + exposed))[:10]
         lines = [f"NEWS: {cat.upper()}",
-                 first["title"],
+                 best["title"],
                  f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} "
                  f"outlets: {', '.join(outlets[:6])}"]
         if named:
