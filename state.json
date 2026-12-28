@@ -683,10 +683,35 @@
      "china",
      "cuba"
     ]
+   },
+   {
+    "ts": "2026-12-28T15:16:32.213539+00:00",
+    "cat": "Military / conflict",
+    "words": [
+     "americans",
+     "attack",
+     "celebrate",
+     "cuban",
+     "hail",
+     "island",
+     "launches",
+     "long",
+     "miami",
+     "military",
+     "strikes",
+     "targets",
+     "threatened",
+     "trump"
+    ],
+    "ents": [
+     "americans",
+     "cuban",
+     "miami"
+    ]
    }
   ],
   "day": "2026-12-28",
-  "count": 3
+  "count": 4
  },
  "silent_no_news": [
   {
@@ -700,34 +725,34 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 28,
+    "ok": 31,
     "fail": 0,
-    "last_ok": "28 Dec 16:02"
+    "last_ok": "28 Dec 16:17"
    },
    "Yahoo prices": {
-    "ok": 13,
+    "ok": 14,
     "fail": 0,
-    "last_ok": "28 Dec 16:02"
+    "last_ok": "28 Dec 16:16"
    },
    "Google News": {
-    "ok": 234,
-    "fail": 27,
-    "last_ok": "28 Dec 16:02"
+    "ok": 251,
+    "fail": 30,
+    "last_ok": "28 Dec 16:16"
    },
    "Fed feed": {
-    "ok": 13,
+    "ok": 14,
     "fail": 0,
-    "last_ok": "28 Dec 16:02"
+    "last_ok": "28 Dec 16:16"
    },
    "Telegram": {
-    "ok": 3,
+    "ok": 4,
     "fail": 0,
-    "last_ok": "28 Dec 16:02"
+    "last_ok": "28 Dec 16:16"
    },
    "Yahoo news": {
-    "ok": 2,
+    "ok": 3,
     "fail": 0,
-    "last_ok": "28 Dec 16:02"
+    "last_ok": "28 Dec 16:16"
    }
   }
  }
