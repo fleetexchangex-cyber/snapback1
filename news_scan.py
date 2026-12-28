@@ -160,7 +160,9 @@ def fed_feed(hours):
     return out
 
 
-COMMON_CAPS = set("US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
+COMMON_CAPS = set("Stocks Stock Shares Oil Gold Markets Market Dow Wall Street Investors Traders Global World "
+                  "Breaking Exclusive Analysis Watch Here How Why What When Who This That These Top Big "
+                  "US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
                   "Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July "
                   "August September October November December New Breaking Update Live Report Reports Says Officials".split())
 ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes", "nuclear",
@@ -176,7 +178,9 @@ def entities(title):
     out = set()
     for i, w in enumerate(ws):
         t = w.strip(".'")
-        if i == 0 or not t[:1].isupper() or len(t) < 3 or t in COMMON_CAPS or t.lower() in STOP:
+        # the first word counts too (a sentence-case headline often starts with the place: "Cuba warns ..."),
+        # unless it is a common word
+        if not t[:1].isupper() or len(t) < 3 or t in COMMON_CAPS or t.lower() in STOP:
             continue
         out.add(t.lower())
     return out
