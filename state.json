@@ -458,8 +458,8 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
- "options_done": "2026-12-25",
- "collateral_done": "2026-12-24",
+ "options_done": "2026-12-28",
+ "collateral_done": "2026-12-28",
  "collateral": {},
  "collateral_watch": {
   "2026-12-23": [],
@@ -469,7 +469,8 @@
  "options_seen": {
   "2026-12-28": [
    "GE|calls",
-   "LITE|calls"
+   "LITE|calls",
+   "MRNA|puts"
   ]
  },
  "options_last_scan": "2026-12-28T14:32-05:00",
@@ -845,29 +846,29 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 96,
+    "ok": 100,
     "fail": 0,
-    "last_ok": "28 Dec 21:02"
+    "last_ok": "28 Dec 21:17"
    },
    "Yahoo prices": {
-    "ok": 34,
+    "ok": 35,
     "fail": 0,
-    "last_ok": "28 Dec 21:01"
+    "last_ok": "28 Dec 21:16"
    },
    "Google News": {
-    "ok": 624,
-    "fail": 57,
-    "last_ok": "28 Dec 21:02"
+    "ok": 643,
+    "fail": 58,
+    "last_ok": "28 Dec 21:16"
    },
    "Fed feed": {
-    "ok": 34,
+    "ok": 35,
     "fail": 0,
-    "last_ok": "28 Dec 21:02"
+    "last_ok": "28 Dec 21:16"
    },
    "Telegram": {
-    "ok": 7,
+    "ok": 8,
     "fail": 0,
-    "last_ok": "28 Dec 19:17"
+    "last_ok": "28 Dec 21:17"
    },
    "Yahoo news": {
     "ok": 7,
