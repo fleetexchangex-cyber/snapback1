@@ -174,8 +174,15 @@ COMMON_CAPS = set("Missile Missiles Attack Attacks Strike Strikes War Drone Dron
                   "US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
                   "Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July "
                   "August September October November December New Breaking Update Live Report Reports Says Officials".split())
-ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes", "nuclear",
-              "kills", "killed", "closes strait", "shuts")
+ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes",
+              "fresh strikes", "more strikes", "launches attack on", "fires missiles", "shoots down", "nuclear",
+              "closes strait", "blockade", "invades", "invasion")
+
+
+def escalation(g):
+    """A real escalation: at least 2 different outlets use escalation words in their headlines."""
+    hits = [x for x in g if any(k in x["title"].lower() for k in ESCALATION)]
+    return len({x["outlet"] for x in hits}) >= 2, hits
 
 
 DEMONYM = {"cuban": "cuba", "cubans": "cuba", "venezuelan": "venezuela", "venezuelans": "venezuela",
@@ -362,10 +369,11 @@ def main():
                 continue
             if any(similar(w, c[4]) and c[1] == cat for c in candidates):
                 continue
-            escal = any(k in x["title"].lower() for x in g for k in ESCALATION)
+            escal, _ = escalation(g)
             recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
-            if any(ents & set(s.get("ents", [])) for s in recent) and not escal:
-                continue
+            same = [s for s in recent if ents & set(s.get("ents", []))]
+            if same and (not escal or any(s.get("update") for s in same)):
+                continue   # same story; only one escalation update per 12 hours gets through
             candidates.append((loud, cat, g, outlets, w, exposed, note, ents))
     candidates.sort(key=lambda c: (not c[0], -len(c[3])))
     for loud, cat, g, outlets, w, exposed, note, ents in candidates:
@@ -388,11 +396,18 @@ def main():
             cat = other[0]
             loud, _, _, exposed, note = CATS[cat]
             recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
-            escal = any(k in t.lower() for t in titles for k in ESCALATION)
-            if any(ents & set(s.get("ents", [])) for s in recent) and not escal:
+            escal, _ = escalation(g)
+            same = [s for s in recent if ents & set(s.get("ents", []))]
+            if same and (not escal or any(s.get("update") for s in same)):
                 continue
         tick = list(dict.fromkeys(named + exposed))[:10]
-        lines = [f"NEWS: {cat.upper()}",
+        is_update, esc_hits = escalation(g)
+        prior = [s for s in ns["sent"] if s["cat"] == cat and set(s.get("ents", [])) & ents
+                 and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+        is_update = is_update and bool(prior)
+        if is_update:
+            best = max(esc_hits, key=lambda x: x["outlet"] in ("Reuters", "AP", "Bloomberg"))
+        lines = [f"NEWS: {cat.upper()}" + (" - ESCALATION UPDATE" if is_update else ""),
                  best["title"],
                  f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} "
                  f"outlets: {', '.join(outlets[:6])}"]
@@ -415,7 +430,7 @@ def main():
         except sb.SendError as e:
             sb.log(str(e))
             continue   # not marked as sent: the next run tries again
-        ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents)))
+        ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents), update=is_update))
         sent_words.append(w)
         ns["count"] += 1
     sb.save_state(state)
