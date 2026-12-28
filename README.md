@@ -173,3 +173,26 @@ from 08:00 New York); a filer counts only if its first Yahoo price bar is within
   (the alert stays on; sent again only after the average recovers and falls back).
 Backtest: worked 2019-2026, failed on 2010-2018 (Research log in the tracker), hence a forward test.
 Replay past IPOs without sending: `DRY_RUN=1 python ipo_scan.py --replay CAVA,CART`.
+
+
+## Breaking market news (news_scan.py)
+
+Every run (and hourly at night and on weekends via `news_offhours.yml`) the bot checks Google News and the Fed's
+press feed for big news that moves whole groups of stocks:
+
+| Category | Tier |
+|---|---|
+| Military / conflict (US, NATO, China/Taiwan, oil region; daily headlines of ongoing wars are skipped) | PRIORITY |
+| Sanctions, tariffs, export controls | PRIORITY |
+| Trump posts naming a listed company (otherwise filed under the matching category) | PRIORITY |
+| Fed emergencies and banking stress | PRIORITY |
+| Oil supply shocks (OPEC+, tankers, Hormuz, Red Sea, oil facilities) | PRIORITY |
+| Industry-wide regulation naming a listed company | FYI |
+| Market halts, major outages, cyberattacks | FYI |
+| FDA and drug pricing (insurers, pharma) | FYI |
+| Natural disasters (hurricanes, wildfires) | FYI |
+
+Rules: known outlets only, no opinion/explainer/speculation headlines, at least 2 outlets on the same story
+(the Fed's own feed counts alone), one alert per story (same place or company in the same category is muted for
+12 hours unless it escalates), at most 6 a day. Each alert lists the exposed stocks with their move since the
+last close (pre-market and after-hours included); military alerts add the strike backtest base rates.

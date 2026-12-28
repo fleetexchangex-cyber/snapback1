@@ -150,7 +150,7 @@ def load_state():
             state["options_seen"] = old.get("options_seen", {})
             state["options_last_scan"] = old.get("options_last_scan", "")
             for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned",
-                      "scorecard_week"):
+                      "scorecard_week", "news"):
                 if k in old:
                     state[k] = old[k]
             if old.get("date") == today:

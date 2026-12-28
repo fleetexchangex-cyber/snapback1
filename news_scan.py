@@ -1,0 +1,368 @@
+"""Breaking market news: big headlines that move whole groups of US stocks, sent within minutes.
+
+Nine categories (PRIORITY: military, sanctions/tariffs/export controls, Trump posts on companies,
+Fed emergencies and banking stress, oil supply; FYI: industry-wide regulation, market halts and outages,
+FDA and drug pricing, natural disasters).
+
+How a story qualifies
+- Headlines come from Google News searches (one or two per category, last ~2 hours) and the Fed's own
+  press-release feed.
+- A headline must come from a known outlet, contain the category's key words, and not read like
+  opinion, an explainer or speculation.
+- The same story must be reported by at least 2 different outlets (the Fed's own feed counts on its own).
+- A story is sent once: later headlines that share most words with a story already sent are skipped,
+  for 48 hours. At most MAX_PER_DAY alerts per New York day.
+
+Each alert lists the stocks most exposed to that kind of news, their move since the last close
+(pre-market and after-hours included) and, for military news, the base rates from the strike backtest.
+
+Run: python news_scan.py                (normal)
+     DRY_RUN=1 python news_scan.py      (print only)
+     python news_scan.py --hours 24     (look further back, for testing)
+"""
+import re
+import sys
+import time
+from datetime import datetime
+from urllib.parse import quote_plus
+
+import pandas as pd
+import yfinance as yf
+
+import snapback as sb
+
+LOOKBACK_H = 2.0          # headlines older than this are ignored
+MIN_SOURCES = 2
+MAX_PER_DAY = 6
+SAME_STORY = 0.34         # word overlap (Jaccard) at which two headlines are the same story
+
+OUTLETS = {
+    "reuters": "Reuters", "associated press": "AP", "ap news": "AP", "bloomberg": "Bloomberg", "cnbc": "CNBC",
+    "the wall street journal": "WSJ", "wsj": "WSJ", "financial times": "FT", "nbc news": "NBC News",
+    "cbs news": "CBS News", "abc news": "ABC News", "fox news": "Fox News", "fox business": "Fox Business",
+    "cnn": "CNN", "politico": "Politico", "axios": "Axios", "the new york times": "NYT", "nytimes": "NYT",
+    "the washington post": "Washington Post", "marketwatch": "MarketWatch", "barron's": "Barron's",
+    "yahoo finance": "Yahoo Finance", "al jazeera": "Al Jazeera", "bbc": "BBC", "the guardian": "Guardian",
+    "npr": "NPR", "the hill": "The Hill", "investing.com": "Investing.com", "s&p global": "S&P Global",
+    "the economist": "Economist", "nikkei asia": "Nikkei", "south china morning post": "SCMP",
+    "stat": "STAT", "fierce pharma": "Fierce Pharma", "endpoints news": "Endpoints",
+    "american banker": "American Banker", "oilprice.com": "OilPrice", "argus media": "Argus",
+}
+SKIP = ("opinion", "analysis:", "explainer", "what to know", "what we know", "here's what", "how to ",
+        "why ", "what is", "what are", "?", "podcast", "live updates", "live:", "watch:", "video:",
+        "could ", "might ", "may ", "would ", "considering", "weighs ", "mulls", "if ", "preview",
+        "week ahead", "years ago", "anniversary", "recap", "lessons", "history of", "timeline")
+
+# category: (priority, google news queries, headline must match one of these, exposed tickers, note)
+CATS = {
+    "Military / conflict": (True,
+        ["US strike OR strikes OR attack military", "war missile attack troops invasion"],
+        r"\b(strikes?|struck|attack(s|ed)?|missiles?|bomb(s|ed|ing)?|invad(es|ed|ing)|invasion|airstrikes?|"
+        r"war\b|troops|military operation|drone attack|shoots? down|declares? war)",
+        ["LMT", "NOC", "RTX", "GD", "XOM", "CVX", "USO", "DAL", "UAL", "CCL", "RCL", "GLD"],
+        "Strike backtest (12 shocks 2017-2026, vs S&P 500): defence +2.0% on day 1 then flat; airlines -1.8% "
+        "and kept falling (-1.5% more in 5 days); cruise -1.8% then flat; oil stocks +0.7% then faded. "
+        "S&P 500 itself moved little (worst day -1.1%) unless oil supply was at risk."),
+    "Sanctions / tariffs / export controls": (True,
+        ["tariff OR tariffs announced", "sanctions OR export controls OR chip ban", "China Taiwan"],
+        r"(tariffs?|sanction(s|ed)?|export (control|ban|curbs|restriction|bill|rules?)|entity list|chip (ban|bill|export)|chips act|"
+        r"rare earths?|trade war|blockade|taiwan strait|import ban|retaliat)",
+        ["NVDA", "AMD", "AVGO", "QCOM", "AMAT", "LRCX", "KLAC", "TSM", "AAPL", "TSLA", "CAT", "DE", "WMT"],
+        "Example: the 21-22 Dec chip export bill sent semis and AI hardware down 5-14% in a day."),
+    "Trump post on a company or sector": (True,
+        ["Trump Truth Social post company", "Trump says company OR stock OR shares"],
+        r"\btrump\b.*\b(truth social|posts?|post on|says|slams|blasts|attacks|threatens|orders|demands|praises)",
+        [], "Companies named in the headline are listed below when found."),
+    "Fed emergency / banking stress": (True,
+        ["Federal Reserve emergency OR unscheduled", "bank failure OR bank run OR FDIC seizes"],
+        r"(emergency (rate|cut|meeting|lending|facility)|unscheduled|inter-meeting|bank (failure|run|collapse)|"
+        r"fdic (seizes|takes over|closes)|bailout|liquidity facility|discount window|deposit (flight|outflows))",
+        ["SPY", "KRE", "JPM", "BAC", "WFC", "C", "SCHW", "TLT", "GLD"],
+        "Banking stress spreads fast to regional banks (KRE); March 2023 saw KRE fall ~30% in two weeks."),
+    "Oil supply shock": (True,
+        ["OPEC+ output OR production cut", "oil tanker attack OR Strait of Hormuz OR Red Sea shipping",
+         "oil field OR refinery attack OR pipeline"],
+        r"(opec|strait of hormuz|red sea|tankers?|oil (field|facility|facilities|supply|output|production|"
+        r"exports?)|refiner(y|ies)|pipeline|crude (output|supply|exports?)|houthis?)",
+        ["USO", "XOM", "CVX", "COP", "OXY", "SLB", "DAL", "UAL", "AAL", "FDX"],
+        "Oil was what made military shocks big: Abqaiq 2019 oil +12% in a day, Iran war 2026 S&P -7.7% in 20 days."),
+    "Industry-wide regulation": (False,
+        ["antitrust lawsuit OR DOJ sues OR FTC sues", "EU fine OR regulators ban company"],
+        r"(antitrust|doj sues|ftc sues|ftc (bans|blocks)|sues to block|break ?up|monopoly|eu fines?|"
+        r"fined|ban on|bans |regulators? (block|ban|order))",
+        ["GOOGL", "AAPL", "META", "AMZN", "MSFT", "NVDA"], "Companies named in the headline are listed below when found."),
+    "Market halt / major outage": (False,
+        ["trading halted exchange OR NYSE OR Nasdaq glitch", "global outage OR cyberattack companies"],
+        r"(trading (halt|halted|suspended)|circuit breaker|exchange (outage|glitch)|nyse|nasdaq outage|"
+        r"global outage|outage hits|cyberattack|ransomware|systems down)",
+        ["SPY", "ICE", "NDAQ", "CRWD", "MSFT", "AMZN"], ""),
+    "FDA / drug pricing": (False,
+        ["FDA rule OR drug pricing OR Medicare negotiation", "pharma tariffs OR Medicare Advantage rates"],
+        r"(drug pric|medicare|medicaid|pharma(ceutical)? tariffs?|most.favou?red.nation|fda (bans|rule|"
+        r"rejects|halts|warns|pulls)|pbm|insulin price|vaccine (policy|approval))",
+        ["UNH", "HUM", "CVS", "ELV", "CI", "PFE", "MRK", "LLY", "BMY", "ABBV", "MRNA"],
+        "Insurer news hits the group at once (Humana and UnitedHealth fell 9-11% on Medicare news in 2024-25)."),
+    "Natural disaster / weather": (False,
+        ["hurricane landfall Gulf OR Florida", "wildfire utility OR earthquake OR major storm"],
+        r"(hurricane|landfall|wildfires?|earthquake|tsunami|tornado outbreak|flooding|winter storm)",
+        ["XOM", "VLO", "MPC", "PSX", "ALL", "TRV", "PGR", "EIX", "PCG", "HD", "LOW"],
+        "Wildfires hit utilities fast (Edison International -10% in a day, Jan 2025); hurricanes are forecast days ahead."),
+}
+STOP = set("a an the of to in on for and or as at by with from after over says say said us u.s. new is are was be "
+           "has have its it this that will amid against into up down more than he she they his her who what".split())
+
+
+def similar(a, b):
+    """Two word sets describe the same story: 3+ shared key words and decent overlap, or high overlap."""
+    j = len(a & b) / max(1, len(a | b))
+    return j >= SAME_STORY or (len(a & b) >= 3 and j >= 0.2)
+
+
+def words(title):
+    return {w for w in re.findall(r"[a-z0-9']+", title.lower()) if w not in STOP and len(w) > 2}
+
+
+def outlet_of(source_text, title):
+    s = (source_text or title.rsplit(" - ", 1)[-1]).strip().lower()
+    for k, v in OUTLETS.items():
+        if s == k or s.startswith(k):
+            return v
+    return None
+
+
+def gnews(query, hours):
+    when = "1h" if hours <= 1 else ("1d" if hours > 6 else f"{int(hours + 0.99)}h")
+    url = f"https://news.google.com/rss/search?q={quote_plus(query + ' when:' + when)}&hl=en-US&gl=US&ceid=US:en"
+    try:
+        root = sb.ET.fromstring(sb.requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"}).content)
+    except Exception as e:
+        sb.log(f"news feed failed ({query}): {e}")
+        return []
+    out = []
+    for item in root.iter("item"):
+        title = (item.findtext("title") or "").strip()
+        src = item.find("source")
+        try:
+            ts = pd.Timestamp(item.findtext("pubDate") or "").tz_convert("UTC")
+        except Exception:
+            continue
+        out.append(dict(title=title.rsplit(" - ", 1)[0].strip(), outlet=outlet_of(src.text if src is not None else "", title),
+                        link=(item.findtext("link") or "").strip(), ts=ts))
+    return out
+
+
+def fed_feed(hours):
+    out = []
+    for t, link, when, ts in sb._rss("https://www.federalreserve.gov/feeds/press_all.xml", max_age_h=hours):
+        out.append(dict(title=t, outlet="Federal Reserve", link=link, ts=ts, official=True))
+    return out
+
+
+COMMON_CAPS = set("US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
+                  "Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July "
+                  "August September October November December New Breaking Update Live Report Reports Says Officials".split())
+ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes", "nuclear",
+              "kills", "killed", "closes strait", "shuts")
+
+
+def entities(title):
+    """Proper nouns (places, companies, people) that tell which story a headline is about."""
+    toks = re.findall(r"\b[A-Z][a-zA-Z\.&'-]+", title)
+    return {t.strip(".'").lower() for t in toks[1:] if t.strip(".'") not in COMMON_CAPS and len(t) > 2} | \
+           {t.strip(".'").lower() for t in toks[:1] if t.strip(".'") not in COMMON_CAPS and len(t) > 3 and t.isupper() is False and t.lower() not in STOP}
+
+
+MILITARY_MATTERS = re.compile(
+    r"(\bu\.?s\.?\b|united states|american|pentagon|trump|nato|china|chinese|taiwan|iran|israel|saudi|gulf|"
+    r"hormuz|red sea|houthi|north korea|venezuela|cuba|declares? war|invad|invasion|nuclear)")
+ONGOING_ONLY = re.compile(r"\b(ukraine|ukrainian|kyiv|gaza|sudan|myanmar)\b")
+
+
+def military_ok(title):
+    """Skip the daily headlines of ongoing wars unless the US, NATO, oil or a nuclear angle is involved."""
+    low = title.lower()
+    if ONGOING_ONLY.search(low) and not re.search(r"(\bu\.?s\.?\b|united states|american|nato|nuclear|oil|declares? war)", low):
+        return False
+    return bool(MILITARY_MATTERS.search(low))
+
+
+def clusters(items):
+    groups = []
+    for it in sorted(items, key=lambda x: x["ts"]):
+        w = words(it["title"])
+        e = entities(it["title"])
+        for g in groups:
+            ge = set().union(*(entities(x["title"]) for x in g))
+            if e and ge:   # both name a place/company: same story only if they share one
+                if e & ge:
+                    g.append(it)
+                    break
+                continue
+            if any(similar(w, words(x["title"])) for x in g):
+                g.append(it)
+                break
+        else:
+            groups.append([it])
+    merged = []
+    for g in groups:      # same category + same place/company = same story, however it is worded
+        e = set().union(*(entities(x["title"]) for x in g))
+        for m in merged:
+            if e & m[1]:
+                m[0].extend(g); m[1] |= e
+                break
+        else:
+            merged.append([g, e])
+    return [m[0] for m in merged]
+
+
+def name_map():
+    m = {}
+    try:
+        uni = pd.read_csv(sb.HERE / "universe.csv")
+    except Exception:
+        return m
+    for t, n in zip(uni.ticker, uni.name):
+        short = re.sub(r"\b(inc|corp|corporation|co|company|plc|ltd|holdings|group|the|class [a-c]|n\.v\.|s\.a\.)\b\.?",
+                       "", str(n), flags=re.I).strip(" ,.&")
+        if len(short) >= 4:
+            m[short.lower()] = t
+    m.update({"google": "GOOGL", "alphabet": "GOOGL", "facebook": "META", "meta": "META", "tesla": "TSLA",
+              "apple": "AAPL", "amazon": "AMZN", "nvidia": "NVDA", "intel": "INTC", "boeing": "BA",
+              "microsoft": "MSFT", "netflix": "NFLX", "walmart": "WMT", "lockheed": "LMT", "exxon": "XOM"})
+    return m
+
+
+def named_tickers(titles, names):
+    found = []
+    text = " ".join(titles).lower()
+    for n, t in names.items():
+        if re.search(r"\b" + re.escape(n) + r"\b", text) and t not in found:
+            found.append(t)
+    return found[:8]
+
+
+def moves(tickers):
+    """Move since the last regular close, using the latest pre-market / regular / after-hours price."""
+    if not tickers:
+        return ""
+    try:
+        d = yf.download(tickers, period="5d", interval="5m", prepost=True, progress=False, auto_adjust=False,
+                        threads=False)["Close"]
+        daily = yf.download(tickers, period="10d", interval="1d", progress=False, auto_adjust=False,
+                            threads=False)["Close"]
+    except Exception as e:
+        sb.log(f"price lookup failed: {e}")
+        return ""
+    if isinstance(d, pd.Series):
+        d, daily = d.to_frame(tickers[0]), daily.to_frame(tickers[0])
+    today = datetime.now(sb.NY).date()
+    parts = []
+    for t in tickers:
+        try:
+            last = d[t].dropna().iloc[-1]
+            dc = daily[t].dropna()
+            prev = dc[dc.index.date < today].iloc[-1] if dc.index[-1].date() >= today else dc.iloc[-1]
+            parts.append(f"{t} {last / prev - 1:+.1%}")
+        except Exception:
+            continue
+    return ", ".join(parts)
+
+
+def main():
+    hours = LOOKBACK_H
+    if "--hours" in sys.argv:
+        hours = float(sys.argv[sys.argv.index("--hours") + 1])
+    state = sb.load_state()
+    ns = state.setdefault("news", {"sent": [], "day": "", "count": 0})
+    today = datetime.now(sb.NY).date().isoformat()
+    if ns.get("day") != today:
+        ns["day"], ns["count"] = today, 0
+    cutoff_keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=48)
+    ns["sent"] = [s for s in ns["sent"] if pd.Timestamp(s["ts"]) > cutoff_keep]
+    sent_words = [set(s["words"]) for s in ns["sent"]]
+    now = pd.Timestamp.now(tz="UTC")
+    names = name_map()
+    candidates = []
+    for cat, (loud, queries, pattern, exposed, note) in CATS.items():
+        items, seen = [], set()
+        for q in queries:
+            for it in gnews(q, hours):
+                key = it["title"].lower()
+                if key in seen or it["ts"] < now - pd.Timedelta(hours=hours):
+                    continue
+                seen.add(key)
+                low = " " + it["title"].lower() + " "
+                if not it["outlet"] or any(s in low for s in SKIP) or not re.search(pattern, low):
+                    continue
+                if cat == "Military / conflict" and not military_ok(it["title"]):
+                    continue
+                items.append(it)
+            time.sleep(0.5)
+        if cat == "Fed emergency / banking stress":
+            items += [it for it in fed_feed(hours) if re.search(pattern, it["title"].lower())]
+        for g in clusters(items):
+            outlets = sorted({x["outlet"] for x in g})
+            if len(outlets) < MIN_SOURCES and not any(x.get("official") for x in g):
+                continue
+            w = set().union(*(words(x["title"]) for x in g))
+            ents = set().union(*(entities(x["title"]) for x in g))
+            if any(similar(w, s) for s in sent_words):
+                continue
+            if any(similar(w, c[4]) and c[1] == cat for c in candidates):
+                continue
+            escal = any(k in x["title"].lower() for x in g for k in ESCALATION)
+            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+            if any(ents & set(s.get("ents", [])) for s in recent) and not escal:
+                continue
+            candidates.append((loud, cat, g, outlets, w, exposed, note, ents))
+    candidates.sort(key=lambda c: (not c[0], -len(c[3])))
+    for loud, cat, g, outlets, w, exposed, note, ents in candidates:
+        if ns["count"] >= MAX_PER_DAY:
+            sb.log("daily news cap reached")
+            break
+        first = min(g, key=lambda x: x["ts"])
+        titles = [x["title"] for x in g]
+        named = named_tickers(titles, names)
+        if cat in ("Trump post on a company or sector", "Industry-wide regulation") and not named:
+            # no company named: file it under another category whose key words it matches, else drop it
+            other = [c for c, v in CATS.items() if c not in ("Trump post on a company or sector", "Industry-wide regulation")
+                     and any(re.search(v[2], " " + t.lower() + " ") for t in titles)
+                     and (c != "Military / conflict" or any(military_ok(t) for t in titles))]
+            if not other:
+                continue
+            cat = other[0]
+            loud, _, _, exposed, note = CATS[cat]
+            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+            escal = any(k in t.lower() for t in titles for k in ESCALATION)
+            if any(ents & set(s.get("ents", [])) for s in recent) and not escal:
+                continue
+        tick = list(dict.fromkeys(named + exposed))[:10]
+        lines = [f"NEWS: {cat.upper()}",
+                 first["title"],
+                 f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} "
+                 f"outlets: {', '.join(outlets[:6])}"]
+        if named:
+            lines.append("Named in the headlines: " + ", ".join(named))
+        mv = moves(tick)
+        if mv:
+            lines.append("Exposed stocks, move since last close (pre-market/after-hours included): " + mv)
+        if note:
+            lines.append(note)
+        lines.append("Sources:")
+        for x in sorted(g, key=lambda x: x["ts"])[:2]:
+            lines.append(f"- {x['outlet']}: {x['link']}")
+        lines.append("Information only, not investment advice.")
+        try:
+            sb.send("\n".join(lines), loud=loud, track=[(t, "News: " + cat, None, None) for t in named])
+        except sb.SendError as e:
+            sb.log(str(e))
+            continue   # not marked as sent: the next run tries again
+        ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents)))
+        sent_words.append(w)
+        ns["count"] += 1
+    sb.save_state(state)
+    sb.log(f"news scan done: {len(candidates)} new stories, {ns['count']} sent today")
+
+
+if __name__ == "__main__":
+    main()

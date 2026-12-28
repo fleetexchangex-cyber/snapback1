@@ -48,6 +48,15 @@ jobs:
             dry)  DRY_RUN=1 python snapback.py --force ;;
             *)    python snapback.py ;;
           esac
+      - name: Breaking market news (military, sanctions/tariffs, Trump company posts, Fed/banks, oil, regulation, halts, FDA, disasters)
+        if: ${{ !cancelled() && inputs.mode != 'test' }}
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: python news_scan.py
       - name: Collateral-drop scan (watch 10:00-15:14, confirm 15:15-16:30 New York)
         if: ${{ !cancelled() && inputs.mode != 'test' }}
         continue-on-error: true
