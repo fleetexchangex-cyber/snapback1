@@ -416,48 +416,7 @@
   "pre:2026-12-28": [],
   "regular:2026-12-28": []
  },
- "filings_cache": [
-  {
-   "adsh": "0001564708-26-000289",
-   "cik": 1564708,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-509243",
-   "cik": 1050446,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "7.01",
-    "8.01"
-   ],
-   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140715",
-   "cik": 1041061,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
-  }
- ],
+ "filings_cache": [],
  "options_done": "2026-12-25",
  "collateral_done": "2026-12-24",
  "collateral": {},
@@ -845,24 +804,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 90,
+    "ok": 93,
     "fail": 0,
-    "last_ok": "28 Dec 20:41"
+    "last_ok": "28 Dec 20:47"
    },
    "Yahoo prices": {
-    "ok": 32,
+    "ok": 33,
     "fail": 0,
-    "last_ok": "28 Dec 20:40"
+    "last_ok": "28 Dec 20:46"
    },
    "Google News": {
-    "ok": 587,
-    "fail": 54,
-    "last_ok": "28 Dec 20:40"
+    "ok": 606,
+    "fail": 55,
+    "last_ok": "28 Dec 20:46"
    },
    "Fed feed": {
-    "ok": 32,
+    "ok": 33,
     "fail": 0,
-    "last_ok": "28 Dec 20:40"
+    "last_ok": "28 Dec 20:46"
    },
    "Telegram": {
     "ok": 7,
