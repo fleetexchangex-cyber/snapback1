@@ -165,7 +165,11 @@ def fed_feed(hours):
     return out
 
 
-COMMON_CAPS = set("American Americans Stocks Stock Shares Oil Gold Markets Market Dow Wall Street Investors Traders Global World "
+COMMON_CAPS = set("Missile Missiles Attack Attacks Strike Strikes War Drone Drones Explosion Explosions Fire Blast "
+                  "Bombing Airstrike Airstrikes Troops Military Navy Army Government Officials Ministry Bank Banks "
+                  "Crude Gas Tanker Tankers Shipping Ships Ship Chip Chips Chipmakers Tariff Tariffs Sanctions Trade "
+                  "Exports Export Prices Price Shares Rates Rate Inflation Jobs Report Earnings Hurricane Storm "
+                  "American Americans Stocks Stock Shares Oil Gold Markets Market Dow Wall Street Investors Traders Global World "
                   "Breaking Exclusive Analysis Watch Here How Why What When Who This That These Top Big "
                   "US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
                   "Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July "
@@ -195,6 +199,8 @@ def entities(title):
         # unless it is a common word
         if not t[:1].isupper() or len(t) < 3 or t in COMMON_CAPS or t.lower() in STOP:
             continue
+        if i == 0 and t.lower() not in DEMONYM and t.lower().endswith(("s", "ing", "ed")):
+            continue   # an opening plural or verb ("Explosions heard...", "Rising...") is not a place or company
         out.add(DEMONYM.get(t.lower(), t.lower()))
     return out
 
