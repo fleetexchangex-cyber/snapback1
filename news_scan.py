@@ -165,13 +165,21 @@ def fed_feed(hours):
     return out
 
 
-COMMON_CAPS = set("Stocks Stock Shares Oil Gold Markets Market Dow Wall Street Investors Traders Global World "
+COMMON_CAPS = set("American Americans Stocks Stock Shares Oil Gold Markets Market Dow Wall Street Investors Traders Global World "
                   "Breaking Exclusive Analysis Watch Here How Why What When Who This That These Top Big "
                   "US U.S U.S. UK EU UN Trump Biden President White House Pentagon Fed Federal Reserve Congress Senate House "
                   "Monday Tuesday Wednesday Thursday Friday Saturday Sunday January February March April May June July "
                   "August September October November December New Breaking Update Live Report Reports Says Officials".split())
 ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes", "nuclear",
               "kills", "killed", "closes strait", "shuts")
+
+
+DEMONYM = {"cuban": "cuba", "cubans": "cuba", "venezuelan": "venezuela", "venezuelans": "venezuela",
+           "iranian": "iran", "iranians": "iran", "chinese": "china", "israeli": "israel", "israelis": "israel",
+           "russian": "russia", "russians": "russia", "ukrainian": "ukraine", "mexican": "mexico",
+           "taiwanese": "taiwan", "saudi": "saudi arabia", "yemeni": "yemen", "syrian": "syria", "havana": "cuba",
+           "caracas": "venezuela", "tehran": "iran", "beijing": "china", "moscow": "russia", "kyiv": "ukraine",
+           "taipei": "taiwan", "north korean": "north korea", "pyongyang": "north korea"}
 
 
 def entities(title):
@@ -187,7 +195,7 @@ def entities(title):
         # unless it is a common word
         if not t[:1].isupper() or len(t) < 3 or t in COMMON_CAPS or t.lower() in STOP:
             continue
-        out.add(t.lower())
+        out.add(DEMONYM.get(t.lower(), t.lower()))
     return out
 
 
