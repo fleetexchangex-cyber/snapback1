@@ -420,19 +420,6 @@
  },
  "filings_cache": [
   {
-   "adsh": "0001628280-26-081268",
-   "cik": 1512673,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/0001628280-26-081268-index.htm"
-  },
-  {
    "adsh": "0001564708-26-000289",
    "cik": 1564708,
    "form": "8-K",
@@ -444,18 +431,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-510730",
-   "cik": 1090012,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "5.02"
-   ],
-   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
   },
   {
    "adsh": "0001193125-26-509243",
@@ -873,24 +848,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 115,
+    "ok": 117,
     "fail": 1,
-    "last_ok": "28 Dec 22:46"
+    "last_ok": "28 Dec 23:02"
    },
    "Yahoo prices": {
-    "ok": 41,
+    "ok": 42,
     "fail": 0,
-    "last_ok": "28 Dec 22:46"
+    "last_ok": "28 Dec 23:02"
    },
    "Google News": {
-    "ok": 741,
-    "fail": 80,
-    "last_ok": "28 Dec 22:47"
+    "ok": 759,
+    "fail": 82,
+    "last_ok": "28 Dec 23:02"
    },
    "Fed feed": {
-    "ok": 41,
+    "ok": 42,
     "fail": 0,
-    "last_ok": "28 Dec 22:47"
+    "last_ok": "28 Dec 23:02"
    },
    "Telegram": {
     "ok": 8,
