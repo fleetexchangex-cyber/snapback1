@@ -196,3 +196,18 @@ Rules: known outlets only, no opinion/explainer/speculation headlines, at least 
 (the Fed's own feed counts alone), one alert per story (same place or company in the same category is muted for
 12 hours unless it escalates), at most 6 a day. Each alert lists the exposed stocks with their move since the
 last close (pre-market and after-hours included); military alerts add the strike backtest base rates.
+
+
+## Noise rules (28 Dec 2026)
+
+- **Size vs normal:** every price alert shows the move as a multiple of the stock's normal daily swing (60-day
+  standard deviation). With no company news, a move under 2.5x normal arrives silently (FYI). `QUIET_X`.
+- **Calm stocks:** in regular hours a 5-7% move that is 3x+ normal also alerts, marked "BIG FOR THIS STOCK"
+  (silent unless there is company news). `CALM_PCT`, `CALM_X`.
+- **Repeats:** a stock with a price alert in the last 14 days gets a line with the alert count, the last alert
+  date and price, and the move since. `REPEAT_DAYS`.
+- **Item 5.02 filings on their own:** only CEO/CFO exits alert. Sudden exits (effective immediately,
+  investigation, interim replacement, no plan) are PRIORITY; planned retirements and successions are FYI;
+  directors, unit heads, appointments and pay changes are skipped.
+- **Government and regulation headlines** (DOE, EPA, FERC, FCC, executive orders, proposed rules, tax credits,
+  Medicare/CMS, bills passing) count as company news.

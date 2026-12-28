@@ -54,6 +54,13 @@ DROP_PCT = float(os.getenv("DROP_PCT", "7"))
 UP_PCT = float(os.getenv("UP_PCT", "7"))
 PEER_PCT = float(os.getenv("PEER_PCT", "4"))
 REALERT_STEP = float(os.getenv("REALERT_STEP", "5"))
+# Size of a move vs the stock's normal day (std of daily returns, last 60 trading days).
+# No company news and under QUIET_X times normal: the alert arrives silently (SNDK/COHR-type stocks
+# routinely swing 6-7% a day). Calm stocks moving CALM_PCT%+ and CALM_X+ times normal also alert (regular hours).
+QUIET_X = float(os.getenv("QUIET_X", "2.5"))
+CALM_PCT = float(os.getenv("CALM_PCT", "5"))
+CALM_X = float(os.getenv("CALM_X", "3"))
+REPEAT_DAYS = int(os.getenv("REPEAT_DAYS", "14"))   # calendar days (about 10 trading days)
 DIGEST_OVER = int(os.getenv("DIGEST_OVER", "10"))
 DRY_RUN = os.getenv("DRY_RUN") == "1"
 TOKEN = os.getenv("TELEGRAM_TOKEN", "").strip()
@@ -232,6 +239,38 @@ class SendError(Exception):
     """A message could not be delivered after retries. Callers don't mark it as alerted, so the next run retries."""
 
 
+def recent_alerts(t, days):
+    """Earlier price alerts for this stock (before today) within `days`: list of (date text, price)."""
+    import csv
+    if not ALERT_LOG.exists():
+        return []
+    today = datetime.now(STHLM).strftime("%Y-%m-%d")
+    cutoff = (datetime.now(STHLM) - timedelta(days=days)).strftime("%Y-%m-%d")
+    out = []
+    try:
+        with ALERT_LOG.open() as fh:
+            for row in csv.DictReader(fh):
+                kind = row.get("alert", "")
+                if row.get("ticker") != t or not kind.startswith(("Price move", "Pre-market", "After-hours", "Summary")):
+                    continue
+                d = row.get("time_stockholm", "")[:10]
+                if cutoff <= d < today:
+                    try:
+                        price = float(row.get("price") or "nan")
+                    except ValueError:
+                        price = float("nan")
+                    out.append((datetime.strptime(d, "%Y-%m-%d").strftime("%d %b"), price if price == price else None))
+    except Exception:
+        return []
+    # one entry per day
+    seen, uniq = set(), []
+    for d, px in out:
+        if d not in seen:
+            seen.add(d)
+            uniq.append((d, px))
+    return uniq
+
+
 def pct(x):
     return f"{x * 100:+.1f}%"
 
@@ -306,26 +345,36 @@ def headlines(name, ticker, n=4):
     return out
 
 
-DEPART = ("resign", "retire", "step down", "stepping down", "will depart", "departure of", "no longer serve", "terminated as", "has been terminated")
-SENIOR = ("chief executive officer", "chief financial officer", "chief operating officer",
-          "principal executive officer", "principal financial officer")
+DEPART = ("resign", "retire", "step down", "stepping down", "will depart", "departure of", "no longer serve",
+          "terminated as", "has been terminated", "will leave", "leaving the company", "separation")
+# Only the top two jobs count. COO/President/unit heads leaving never moved stocks in the tracker.
+SENIOR = ("chief executive officer", "chief financial officer", "principal executive officer",
+          "principal financial officer")
+# Signs that an exit was not planned (these are the ones that move stocks)
+ABRUPT = ("effective immediately", "investigation", "misconduct", "violation", "code of conduct", "health reasons",
+          "interim chief", "interim ceo", "interim cfo", "on an interim basis", "search for a permanent",
+          "search for a successor", "leave of absence", "termination of employment", "was terminated")
+# weaker signs: also appear in employment-contract boilerplate ("may be terminated ... for cause")
+ABRUPT_WEAK = ("terminated", "for cause", "without cause", "personal reasons")
+# Signs of an orderly, planned handover
+PLANNED = ("retire", "retirement", "succession", "successor", "transition", "will continue to serve",
+           "to accept another", "advisor", "adviser", "through the end of", "will remain")
 
 
-def is_senior_departure(url):
-    """For an 8-K item 5.02, check the filing text for a CEO/CFO/COO/President leaving."""
+def departure_kind(url):
+    """For an 8-K item 5.02: 'abrupt' (CEO/CFO leaving suddenly), 'planned' (orderly CEO/CFO handover) or
+    None (directors, unit heads, appointments, pay changes - no alert)."""
     try:
         text = sec_get(url).text.lower()
     except Exception:
-        return True  # cannot check: alert rather than miss it
-    # Look only at the 5.02 section, and require a departure word and a senior title close together,
-    # so pay changes and director appointments do not trigger.
+        return "planned"  # cannot check: send it quietly rather than miss it
     text = re.sub(r"<[^>]+>", " ", text)
     text = re.sub(r"&#?\w+;", " ", text)
     text = re.sub(r"\s+", " ", text)
     # drop boilerplate that names departures without any happening
     for junk in ("departure of directors or certain officers", "departure of directors or principal officers",
                  "earlier resignation", "earlier death, resignation", "resignation or removal",
-                 "death, resignation or removal"):
+                 "death, resignation or removal", "terminated without cause", "termination without cause"):
         text = text.replace(junk, " ")
     # deputy and accounting titles contain "chief financial officer" etc. but are not the top job
     for junk in ("deputy chief", "chief accounting officer", "principal accounting officer"):
@@ -334,10 +383,19 @@ def is_senior_departure(url):
     section = text[start:start + 6000] if start >= 0 else text
     # The departure and the senior title must be in the same sentence, so "X retires; his team now
     # reports to the chief executive officer" does not count as a CEO leaving.
-    for sentence in re.split(r"\.\s+", section):
-        if any(d in sentence for d in DEPART) and any(s in sentence for s in SENIOR):
-            return True
-    return False
+    hit = [sn for sn in re.split(r"\.\s+", section)
+           if any(d in sn for d in DEPART) and any(t in sn for t in SENIOR)]
+    if not hit:
+        return None
+    if any(a in section for a in ABRUPT):
+        return "abrupt"
+    if any(pl in section for pl in PLANNED):
+        return "planned"
+    return "abrupt"     # a CEO/CFO exit with no successor or plan described (ABRUPT_WEAK words or none)
+
+
+def is_senior_departure(url):
+    return departure_kind(url) is not None
 
 
 # ---------------------------------------------------------------- SEC filings
@@ -430,7 +488,12 @@ EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", 
                "stake", "buyback", "layoff", "layoffs", "job cuts", "bankruptcy", "delay", "delays", "halt",
                "breach", "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
                "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw",
-               "reported", "report", "bloomberg", "reuters", "wsj")
+               "reported", "report", "bloomberg", "reuters", "wsj",
+               # government and regulation (GNRC was labelled 'no fresh news' on a DOE headline)
+               "doe", "department of energy", "epa", "ferc", "fcc", "executive order", "proposes", "proposed rule",
+               "rule", "regulation", "regulators", "exemption", "tax credit", "tax credits", "subsidy", "subsidies",
+               "grant", "government contract", "congress", "senate passes", "house passes", "bill", "medicare",
+               "cms", "white house", "pentagon", "federal")
 PRICE_VERBS = ("gain", "gains", "jumps", "jump", "rises", "rise", "rallies", "rally", "soars", "surges", "climbs",
                "pops", "rockets", "falls", "fall", "drops", "drop", "slides", "slumps", "plunges", "sinks", "tumbles",
                "shares up", "shares down", "stock up", "stock down")
@@ -439,7 +502,10 @@ STRONG_EVENTS = ("acquire", "acquisition", "to buy", "buyout", "merger", "takeov
                  "investigation", "subpoena", "sec", "doj", "ftc", "fda", "approval", "recall", "downgrade",
                  "downgrades", "upgrade", "upgrades", "resigns", "steps down", "guidance", "cuts", "raises",
                  "bankruptcy", "breach", "hack", "outage", "tariff", "ban", "short seller", "gigawatt", "gw",
-                 "layoffs", "halt", "delay", "misses", "beats")
+                 "layoffs", "halt", "delay", "misses", "beats",
+                 "doe", "department of energy", "epa", "ferc", "fcc", "executive order", "proposed rule",
+                 "exemption", "tax credit", "subsidy", "grant", "government contract", "senate passes",
+                 "house passes", "medicare", "cms")
 COMMENTARY = ("?", "market forecast", "market report", "profiling", "key players", "market size", "is it", "should you", "buy now", "a buy", "prediction", "stocks that", "here's why",
               "here’s why", "how hard", "what is driving", "explain")
 
@@ -544,10 +610,24 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             return None
     label = SESSION_LABEL[session]
     when = {"regular": "today", "pre": "pre-market", "post": "after-hours"}[session]
+    try:   # each stock's normal daily move, last 60 trading days before today
+        rets = close.pct_change()
+        last_is_today = close.index[-1].date() >= datetime.now(NY).date()
+        normal = (rets.iloc[-61:-1] if last_is_today else rets.iloc[-60:]).std()
+    except Exception:
+        normal = pd.Series(dtype=float)
+
+    def times_normal(t, r):
+        sd = normal.get(t)
+        return abs(r) / sd if sd and sd == sd and sd > 0 else float("nan")
     hits = []
     for t in uni.ticker:
         r = ret_now.get(t)
-        if r is None or pd.isna(r) or r * 100 > -DROP_PCT and r * 100 < UP_PCT:
+        if r is None or pd.isna(r):
+            continue
+        big = r * 100 <= -DROP_PCT or r * 100 >= UP_PCT
+        calm_big = (session == "regular" and abs(r) * 100 >= CALM_PCT and times_normal(t, r) >= CALM_X)
+        if not (big or calm_big):
             continue
         prev = alerted.get(t)
         if prev is None and prior:
@@ -637,8 +717,20 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         again = ""
         if prev is not None:
             again = " (moving further)" if t in alerted else f" (flagged earlier at {prev:+.1f}%)"
-        lines = [f"SNAPBACK ALERT - PRICE MOVE{label}{again}",
+        xn = times_normal(t, r)
+        calm_only = abs(r) * 100 < (DROP_PCT if r < 0 else UP_PCT)
+        lines = [f"SNAPBACK ALERT - PRICE MOVE{label}{again}" + (" - BIG FOR THIS STOCK" if calm_only else ""),
                  f"{t} {name[t]} {direction} {pct(r)} {when}"]
+        if xn == xn:
+            lines.append(f"Size: {xn:.1f}x this stock's normal day (normal +/-{normal[t] * 100:.1f}%)"
+                         + (" - an ordinary day for this stock" if xn < QUIET_X else ""))
+        rep = recent_alerts(t, REPEAT_DAYS)
+        if rep:
+            last_t, last_px = rep[-1]
+            since = (f", {pct(px_now(t) / last_px - 1)} since" if last_px and px_now(t) else "")
+            lines.append(f"Repeat: alert number {len(rep) + 1} in {REPEAT_DAYS} days; last on {last_t} at "
+                         f"${last_px:.2f}{since}" if last_px else
+                         f"Repeat: alert number {len(rep) + 1} in {REPEAT_DAYS} days; last on {last_t}")
         if ext:
             ext_px, ext_ref, ext_vol = ext
             lines.append(f"Price {ext_px[t]:.2f} vs last close {ext_ref[t]:.2f}; traded in {int(ext_vol[t])} of the "
@@ -691,6 +783,9 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         lines.append("Paste this into Claude for the full picture. Facts only, not advice.")
         loud = alert_tier(t, r, real_news, new_filings, len(same_way) >= need, filed_earnings(t),
                           any_headlines=bool(news))
+        if loud and not has_news and (calm_only or not (xn == xn and xn >= QUIET_X)):
+            loud = False     # no company news and an ordinary-sized move for this stock (or a 5-7% calm-stock
+                             # move without news): deliver silently
         kind = {"regular": "Price move", "pre": "Pre-market", "post": "After-hours"}[session]
         try:
             send("\n".join(lines), loud=loud, track=[(t, f"{kind} {'up' if r > 0 else 'down'}", r, px_now(t))])
@@ -916,9 +1011,14 @@ def run(state, force=False):
         important = [i for i in f["items"] if i in IMPORTANT_ITEMS]
         if not important:
             continue
-        # Item 5.02 on its own is mostly board and pay changes: keep it only for a senior executive leaving.
-        if important == ["5.02"] and (f["form"].endswith("/A") or not is_senior_departure(f["url"])):
-            continue
+        # Item 5.02 on its own: only a CEO or CFO leaving. Sudden exits buzz, planned handovers are quiet,
+        # directors / unit heads / appointments / pay changes are skipped.
+        loud_filing = True
+        if important == ["5.02"]:
+            kind = None if f["form"].endswith("/A") else departure_kind(f["url"])
+            if kind is None:
+                continue
+            loud_filing = kind == "abrupt"
         # Item 1.01 together with 2.03 (new debt) or 3.03 (changes to securityholder rights, e.g. a bond
         # indenture) is almost always a routine loan or bond deal.
         if important == ["1.01"] and ("2.03" in f["items"] or "3.03" in f["items"]):
@@ -930,6 +1030,9 @@ def run(state, force=False):
         lines = [
             "SNAPBACK ALERT - SEC FILING",
             f"{t} {name.get(t, f['name'])} filed a {f['form']} on {f['date']}",
+            *([] if important != ["5.02"] else
+              ["CEO/CFO exit: " + ("looks SUDDEN (no orderly handover described)" if loud_filing
+                                  else "looks PLANNED (retirement or orderly succession)")]),
             "Items: " + "; ".join(f"{i} {ITEM_NAMES.get(i, '')}".strip() for i in f["items"]),
             f"Filing: {f['url']}",
             f"All documents: {f['index']}",
@@ -949,7 +1052,7 @@ def run(state, force=False):
             except Exception:
                 pass
         try:
-            send("\n".join(lines), track=[(t, "SEC filing", None, price)])
+            send("\n".join(lines), loud=loud_filing, track=[(t, "SEC filing", None, price)])
         except SendError as e:
             log(f"{t} filing alert not sent, will retry next run: {e}")
             state["filings_seen"].remove(f["adsh"])
