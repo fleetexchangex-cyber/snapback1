@@ -109,6 +109,26 @@ def build(state, now):
     ipo_running = sum(1 for v in state.get("ipo", {}).values() if v.get("status") == "signal")
     lines.append(line("IPO day-2 breakdown, as a short", ipo, ipo_running,
                       "backtest 2019-26 +11.7%, 73%; failed on 2010-18; check after 15 results", 20))
+    # silent price alerts with no news found: did they keep moving 5%+? (a check for real news the bot missed)
+    sil = [x for x in state.get("silent_no_news", []) if x.get("price")]
+    fin, big = 0, []
+    days_idx = [d.date() for d in daily.index]
+    for x in sil:
+        t, d0 = x["t"], pd.Timestamp(x["day"]).date()
+        if t not in daily:
+            continue
+        i = next((k for k, d in enumerate(days_idx) if d >= d0), None)
+        if i is None or i + 5 >= len(days_idx) or pd.isna(daily[t].iloc[i + 5]):
+            continue
+        fin += 1
+        move = float(daily[t].iloc[i + 5]) / float(x["price"]) - 1
+        if abs(move) >= 0.05:
+            big.append((abs(move), f"{t} {x['day'][5:]} {move:+.0%}"))
+    if fin:
+        big.sort(reverse=True)
+        lines.append(f"- Silent 'no news' price alerts: {fin} finished, {len(big)} moved another 5%+ within 5 days"
+                     + (": " + ", ".join(b for _, b in big[:6]) if big else "")
+                     + ". Jumpy stocks do this about 6 times in 10 by chance; paste to Claude to check for missed news.")
     new = log[log.time >= week_ago]
     counts = new.alert.value_counts()
     keys = {"Collateral setup": "collateral setups", "Collateral watch": "collateral watches",

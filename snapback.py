@@ -157,7 +157,7 @@ def load_state():
             state["options_seen"] = old.get("options_seen", {})
             state["options_last_scan"] = old.get("options_last_scan", "")
             for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned",
-                      "scorecard_week", "news"):
+                      "scorecard_week", "news", "silent_no_news"):
                 if k in old:
                     state[k] = old[k]
             if old.get("date") == today:
@@ -510,6 +510,58 @@ COMMENTARY = ("?", "market forecast", "market report", "profiling", "key players
               "here’s why", "how hard", "what is driving", "explain")
 
 
+CAUSE = re.compile(r"\b(after|following|amid|as|on|over|thanks to|due to|on news|on report)\s+(.+)")
+# causes that say nothing about the company (the move itself, the market, the calendar)
+VAGUE = ("investor", "trader", "momentum", "rally", "market", "wall street", "broader", "sector", "stocks ",
+         "shares ", "buying", "selling", "profit-taking", "profit taking", "volume", "trading", "session",
+         "monday", "tuesday", "wednesday", "thursday", "friday", "today", "week", "year", "record high",
+         "all-time high", "52-week", "rebound", "short squeeze", "short covering", "gains", "losses", "rotation",
+         "tech stocks", "ai trade", "risk appetite", "dip", "the day", "early trading", "premarket", "pre-market")
+
+
+def names_cause(low):
+    """A price headline that says WHY ("X jumps after Y", "X falls on Z") with a real cause."""
+    for m in CAUSE.finditer(low):
+        clause = m.group(2).strip()
+        if len(clause.split()) >= 2 and not any(v in clause[:60] for v in VAGUE):
+            return True
+    return False
+
+
+WIRE_SKIP = ("to announce", "to report", "to present", "to participate", "conference", "webcast", "conference call",
+             "declares quarterly", "declares dividend", "regular dividend", "schedules", "to host", "fireside",
+             "investor day date", "annual meeting", "to ring", "sustainability report", "named to", "recognized",
+             "award", "best places", "honored")
+
+
+def press_releases(name, ticker, hours=24):
+    """The company's own press releases (Business Wire, PR Newswire, GlobeNewswire) from the last `hours`,
+    excluding routine ones (event dates, conferences, regular dividends, awards)."""
+    short = re.sub(r"\b(inc|corp|corporation|co|company|plc|ltd|holdings|group|class [a-c])\b\.?", "", name,
+                   flags=re.I).strip(" ,.&")
+    q = (f'"{short}" (site:businesswire.com OR site:prnewswire.com OR site:globenewswire.com) when:{max(1, round(hours / 24))}d')
+    items = _rss("https://news.google.com/rss/search?q=" + urllib.parse.quote(q) + "&hl=en-US&gl=US&ceid=US:en",
+                 max_age_h=hours)
+    out = []
+    for title, link, pub, ts in items:
+        low = title.lower()
+        if not low.endswith(("business wire", "pr newswire", "globenewswire", "globe newswire")):
+            continue
+        if any(w in low for w in WIRE_SKIP):
+            continue
+        nm = short.lower()
+        base = low.rsplit(" - ", 1)[0]
+        if " " in nm:      # multi-word name: anywhere, as whole words
+            if not re.search(r"\b" + re.escape(nm) + r"\b", base):
+                continue
+        else:              # one-word name (Strategy, Moderna): must start the title or follow "and"
+            first = base.split()[:6]
+            if not (first and first[0].strip(",:'") == nm or re.search(r"\b(and|&)\s+" + re.escape(nm) + r"\b", " ".join(first))):
+                continue
+        out.append(("PRESS RELEASE: " + title, link, pub, ts))
+    return out[:2]
+
+
 def fresh_company_news(news, hours=24):
     """Headlines from the last `hours` that look like an actual event (deal, results, lawsuit, guidance...),
     not commentary about the price move."""
@@ -523,6 +575,8 @@ def fresh_company_news(news, hours=24):
         # a title that is mainly about the price move ("X jumps after strong quarter") only counts
         # if it names a concrete event (deal, order, lawsuit...), not just results or outlook in general
         if has(PRICE_VERBS) and not has(STRONG_EVENTS):
+            if names_cause(low):          # "X jumps after DOE eases rules": the headline names a real cause
+                out.append((title, link, pub, ts))
             continue
         if has(EVENT_WORDS):
             out.append((title, link, pub, ts))
@@ -698,6 +752,14 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
         new_filings = [f for f in fl if f["date"] >= yesterday]
         news = headlines(name[t], t)
         real_news = fresh_company_news(news)
+        try:
+            releases = press_releases(name[t], t)
+        except Exception as e:
+            log(f"press release check failed for {t}: {e}")
+            releases = []
+        if releases:
+            real_news = releases + real_news
+            news = releases + [n for n in news if n[1] not in {r[1] for r in releases}]
         has_news = bool(new_filings or real_news)
 
         # Sector move with nothing company-specific: bundle into one message per sector and direction,
@@ -794,6 +856,11 @@ def price_scan(state, uni, name, group, by_ticker, filed_earnings, close, vol, r
             continue
         sent += 1
         alerted[t] = round(r * 100, 2)
+        if not loud and not has_news:
+            sl = state.setdefault("silent_no_news", [])
+            sl.append({"day": datetime.now(NY).date().isoformat(), "t": t, "move": round(r * 100, 2),
+                       "price": px_now(t), "x": None if xn != xn else round(xn, 1)})
+            del sl[:-200]
         if not has_news:
             state["no_news"][t] = {"move": round(r * 100, 2), "at": datetime.now(NY).isoformat(timespec="minutes"),
                                    "when": when}
