@@ -1,10 +1,11 @@
 name: Snapback news (nights and weekends)
 
 # The main workflow runs weekdays 09:00-23:30 UTC. Big news often breaks outside that (the Venezuela and Iran
-# strikes were on Saturdays), so this checks only the breaking-news scan every hour at other times.
+# strikes were on Saturdays), so this checks only the breaking-news scan at other times: every 20 minutes on weekday nights (when 24/5 CFDs
+# trade), hourly on weekends.
 on:
   schedule:
-    - cron: "7 0-8 * * 1-5"     # weekday nights, 00:07-08:07 UTC
+    - cron: "7,27,47 0-8 * * 1-5"   # weekday nights every 20 min, 00:07-08:47 UTC (24/5 CFDs trade then)
     - cron: "7 * * * 0,6"       # weekends, every hour
   workflow_dispatch:
 

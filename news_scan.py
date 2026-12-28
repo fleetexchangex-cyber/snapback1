@@ -301,6 +301,23 @@ def moves(tickers):
     return ", ".join(parts)
 
 
+def session_note():
+    """Which US session it is now, and what that means for the prices shown."""
+    ny = datetime.now(sb.NY)
+    hm = ny.hour * 60 + ny.minute
+    if ny.weekday() >= 5 or (ny.weekday() == 4 and hm >= 20 * 60):
+        return ("Weekend: US exchanges and 24/5 CFDs are closed until the overnight session reopens Sunday "
+                "evening New York time. Prices above are Friday's last trades.")
+    if 9 * 60 + 30 <= hm < 16 * 60:
+        return ""
+    if 4 * 60 <= hm < 9 * 60 + 30:
+        return "Pre-market session: thin trading, prices above include pre-market trades."
+    if 16 * 60 <= hm < 20 * 60:
+        return "After-hours session: thin trading, prices above include after-hours trades."
+    return ("Overnight: US exchanges closed. Prices above are the last after-hours trades, not your broker's "
+            "overnight CFD price - check the live quote. Spreads are wider and stops can gap.")
+
+
 def main():
     hours = LOOKBACK_H
     if "--hours" in sys.argv:
@@ -386,6 +403,9 @@ def main():
             lines.append("Exposed stocks, move since last close (pre-market/after-hours included): " + mv)
         if note:
             lines.append(note)
+        sess = session_note()
+        if sess:
+            lines.append(sess)
         lines.append("Sources:")
         for x in sorted(g, key=lambda x: x["ts"])[:2]:
             lines.append(f"- {x['outlet']}: {x['link']}")
