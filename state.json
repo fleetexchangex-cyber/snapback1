@@ -647,37 +647,75 @@
      "warns"
     ],
     "ents": []
+   },
+   {
+    "ts": "2026-12-28T14:16:55.299556+00:00",
+    "cat": "Sanctions / tariffs / export controls",
+    "words": [
+     "analysts",
+     "ban",
+     "bill",
+     "china",
+     "chip",
+     "crush",
+     "cuba",
+     "end",
+     "even",
+     "export",
+     "hit",
+     "investors",
+     "lower",
+     "open",
+     "poised",
+     "rally",
+     "rattle",
+     "set",
+     "signature",
+     "stocks",
+     "strikes",
+     "test",
+     "threatening",
+     "ties",
+     "trump",
+     "wall",
+     "without",
+     "year"
+    ],
+    "ents": [
+     "china",
+     "cuba"
+    ]
    }
   ],
   "day": "2026-12-28",
-  "count": 2
+  "count": 3
  },
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 19,
+    "ok": 21,
     "fail": 0,
-    "last_ok": "28 Dec 15:02"
+    "last_ok": "28 Dec 15:16"
    },
    "Yahoo prices": {
-    "ok": 9,
+    "ok": 10,
     "fail": 0,
-    "last_ok": "28 Dec 15:02"
+    "last_ok": "28 Dec 15:16"
    },
    "Google News": {
-    "ok": 159,
-    "fail": 21,
-    "last_ok": "28 Dec 15:02"
+    "ok": 178,
+    "fail": 22,
+    "last_ok": "28 Dec 15:17"
    },
    "Fed feed": {
-    "ok": 9,
+    "ok": 10,
     "fail": 0,
-    "last_ok": "28 Dec 15:02"
+    "last_ok": "28 Dec 15:17"
    },
    "Telegram": {
-    "ok": 1,
+    "ok": 2,
     "fail": 0,
-    "last_ok": "28 Dec 14:47"
+    "last_ok": "28 Dec 15:17"
    }
   }
  }
