@@ -725,24 +725,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 35,
+    "ok": 38,
     "fail": 0,
-    "last_ok": "28 Dec 16:35"
+    "last_ok": "28 Dec 16:47"
    },
    "Yahoo prices": {
-    "ok": 15,
+    "ok": 16,
     "fail": 0,
-    "last_ok": "28 Dec 16:31"
+    "last_ok": "28 Dec 16:46"
    },
    "Google News": {
-    "ok": 270,
-    "fail": 31,
-    "last_ok": "28 Dec 16:32"
+    "ok": 289,
+    "fail": 32,
+    "last_ok": "28 Dec 16:46"
    },
    "Fed feed": {
-    "ok": 15,
+    "ok": 16,
     "fail": 0,
-    "last_ok": "28 Dec 16:32"
+    "last_ok": "28 Dec 16:46"
    },
    "Telegram": {
     "ok": 4,
@@ -750,9 +750,9 @@
     "last_ok": "28 Dec 16:16"
    },
    "Yahoo news": {
-    "ok": 4,
+    "ok": 5,
     "fail": 0,
-    "last_ok": "28 Dec 16:31"
+    "last_ok": "28 Dec 16:46"
    }
   }
  }
