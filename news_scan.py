@@ -108,6 +108,11 @@ CATS = {
         ["XOM", "VLO", "MPC", "PSX", "ALL", "TRV", "PGR", "EIX", "PCG", "HD", "LOW"],
         "Wildfires hit utilities fast (Edison International -10% in a day, Jan 2025); hurricanes are forecast days ahead."),
 }
+# market-wrap headlines: they summarise stories already out ("X and Y threaten the year-end rally")
+WRAP = ("rally", "year-end", "stocks ", "stock market", "wall street", "futures", "dow ", "s&p 500", "s&p",
+        "nasdaq composite", "markets ", "market wrap", "investors ", "traders ", "sell-off", "selloff", "rout",
+        "threatening to", "threaten to", "weigh on", "weighs on", "what's moving", "movers", "morning brief",
+        "stock market today", "markets today", "trading day", "biggest movers")
 STOP = set("a an the of to in on for and or as at by with from after over says say said us u.s. new is are was be "
            "has have its it this that will amid against into up down more than he she they his her who what".split())
 
@@ -307,6 +312,8 @@ def main():
                 seen.add(key)
                 low = " " + it["title"].lower() + " "
                 if not it["outlet"] or any(s in low for s in SKIP) or not re.search(pattern, low):
+                    continue
+                if cat != "Market halt / major outage" and any(wd in low for wd in WRAP):
                     continue
                 if cat == "Military / conflict" and not military_ok(it["title"]):
                     continue
