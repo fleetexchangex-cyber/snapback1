@@ -551,7 +551,7 @@
   }
  },
  "ipo_pending": {},
- "ipo_list_day": "2026-12-25",
+ "ipo_list_day": "2026-12-28",
  "scorecard_week": "2026-W52",
  "news": {
   "sent": [
@@ -623,24 +623,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 8,
+    "ok": 11,
     "fail": 0,
-    "last_ok": "28 Dec 13:46"
+    "last_ok": "28 Dec 14:02"
    },
    "Yahoo prices": {
-    "ok": 4,
+    "ok": 5,
     "fail": 0,
-    "last_ok": "28 Dec 13:46"
+    "last_ok": "28 Dec 14:02"
    },
    "Google News": {
-    "ok": 60,
+    "ok": 80,
     "fail": 20,
-    "last_ok": "28 Dec 13:47"
+    "last_ok": "28 Dec 14:02"
    },
    "Fed feed": {
-    "ok": 4,
+    "ok": 5,
     "fail": 0,
-    "last_ok": "28 Dec 13:47"
+    "last_ok": "28 Dec 14:02"
    }
   }
  }
