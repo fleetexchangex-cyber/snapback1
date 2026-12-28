@@ -87,6 +87,31 @@ def line(name, res, running, note, n_days):
             f"{(r > 0).mean():.0%} beat it; {running} still running. {note}")
 
 
+def health_line(state, now):
+    """Did each data source work this week? Flags a source that failed often or never worked."""
+    wk = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+    w = state.get("feed_health", {}).get(wk, {})
+    expected = ["Yahoo prices", "Yahoo news", "Google News", "SEC"]   # Telegram shown when used
+    parts, warn = [], []
+    for feed in expected + sorted(k for k in w if k not in expected):
+        e = w.get(feed)
+        if not e:
+            if feed in expected:
+                warn.append(f"{feed}: no calls recorded")
+            continue
+        total = e["ok"] + e["fail"]
+        rate = e["fail"] / total if total else 0
+        parts.append(f"{feed} {e['ok']}/{total} ok")
+        if e["ok"] == 0 or rate > 0.2:
+            warn.append(f"{feed}: {e['fail']} of {total} failed (last worked {e['last_ok'] or 'never'})")
+    text = "Data feeds this week: " + ("; ".join(parts) if parts else "no data recorded")
+    if warn:
+        text += ". WARNING - " + "; ".join(warn) + ". Alerts that depend on these may have been missed."
+    else:
+        text += ". All working."
+    return "- " + text
+
+
 def build(state, now):
     log = pd.read_csv(sb.ALERT_LOG)
     if log.empty:
@@ -136,6 +161,7 @@ def build(state, now):
     week = ", ".join(f"{counts[k]} {v}" for k, v in keys.items() if k in counts)
     opt = int(new.alert.str.contains("Options", na=False).sum())
     lines.append(f"This week: {week or 'no alerts'}" + (f", {opt} options flags" if opt else "") + ".")
+    lines.append(health_line(state, now))
     lines.append("Small samples: read these as a trend, not proof. Paste this into Claude to review.")
     lines.append(f"Time: {datetime.now(sb.STHLM):%d %b %Y %H:%M} Stockholm")
     return "\n".join(lines)

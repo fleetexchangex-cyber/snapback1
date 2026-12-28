@@ -137,7 +137,9 @@ def gnews(query, hours):
         root = sb.ET.fromstring(sb.requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"}).content)
     except Exception as e:
         sb.log(f"news feed failed ({query}): {e}")
+        sb.health("Google News", False)
         return []
+    sb.health("Google News", True)
     out = []
     for item in root.iter("item"):
         title = (item.findtext("title") or "").strip()

@@ -139,6 +139,15 @@ def log(msg):
     print(f"[{datetime.now(STHLM):%H:%M:%S}] {msg}", flush=True)
 
 
+# ---- feed health: counts of working / failed calls per data source, saved weekly in state.json
+HEALTH = {}
+
+
+def health(feed, ok):
+    h = HEALTH.setdefault(feed, [0, 0])
+    h[0 if ok else 1] += 1
+
+
 def load_state():
     today = datetime.now(NY).date().isoformat()
     state = {"date": today, "price_alerted": {}, "filings_seen": [], "ext_alerted": {}, "no_news": {}, "groups_alerted": {}}
@@ -157,7 +166,7 @@ def load_state():
             state["options_seen"] = old.get("options_seen", {})
             state["options_last_scan"] = old.get("options_last_scan", "")
             for k in ("ipo", "ipo_pending", "ipo_list_day", "ipo_done", "ipo_results_archive", "ipo_check_warned",
-                      "scorecard_week", "news", "silent_no_news"):
+                      "scorecard_week", "news", "silent_no_news", "feed_health"):
                 if k in old:
                     state[k] = old[k]
             if old.get("date") == today:
@@ -169,6 +178,20 @@ def load_state():
 
 def save_state(state):
     state["filings_seen"] = state["filings_seen"][-2000:]
+    if HEALTH:
+        now = datetime.now(NY)
+        wk = f"{now.isocalendar().year}-W{now.isocalendar().week:02d}"
+        fh = state.setdefault("feed_health", {})
+        for k in sorted(fh)[:-3]:      # keep the last 4 weeks
+            del fh[k]
+        w = fh.setdefault(wk, {})
+        for feed, (ok, bad) in HEALTH.items():
+            e = w.setdefault(feed, {"ok": 0, "fail": 0, "last_ok": ""})
+            e["ok"] += ok
+            e["fail"] += bad
+            if ok:
+                e["last_ok"] = now.astimezone(STHLM).strftime("%d %b %H:%M")
+        HEALTH.clear()
     STATE_FILE.write_text(json.dumps(state, indent=1))
 
 
@@ -225,6 +248,7 @@ def send(text, loud=True, track=None):
             time.sleep(3 * (attempt + 1))
             continue
         r.raise_for_status()
+        health("Telegram", True)
         time.sleep(0.5)
         if track:
             try:
@@ -232,6 +256,7 @@ def send(text, loud=True, track=None):
             except Exception as e:   # logging must never stop alerts
                 log(f"could not write alert log: {e}")
         return True
+    health("Telegram", False)
     raise SendError(f"gave up sending a message ({last_err})")
 
 
@@ -284,8 +309,13 @@ def market_open_now():
 
 
 def sec_get(url, **params):
-    r = requests.get(url, params=params, headers={"User-Agent": SEC_UA}, timeout=30)
-    r.raise_for_status()
+    try:
+        r = requests.get(url, params=params, headers={"User-Agent": SEC_UA}, timeout=30)
+        r.raise_for_status()
+    except Exception:
+        health("SEC", False)
+        raise
+    health("SEC", True)
     time.sleep(0.15)  # SEC asks for at most 10 requests per second
     return r
 
@@ -296,11 +326,15 @@ JUNK = ("stock price, news, quote", "stock forecast", "should you buy", "price f
 
 def _rss(url, max_age_h=48):
     """Return (title, link, published) from an RSS feed, newest first, skipping junk and old items."""
+    feed = ("Yahoo news" if "yahoo" in url else "Google News" if "news.google" in url
+            else "Fed feed" if "federalreserve" in url else "other feeds")
     try:
         root = ET.fromstring(requests.get(url, timeout=15, headers={"User-Agent": "Mozilla/5.0"}).content)
     except Exception as e:
         log(f"feed failed: {url[:60]}... {e}")
+        health(feed, False)
         return []
+    health(feed, True)
     out, cutoff = [], pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=max_age_h)
     for item in root.iter("item"):
         title = (item.findtext("title") or "").strip()
@@ -456,6 +490,8 @@ def load_prices(tickers):
                      progress=False, threads=True)
     close = px["Close"].dropna(how="all")
     vol = px["Volume"]
+    # working = most stocks came back with a price
+    health("Yahoo prices", len(close) > 0 and close.iloc[-1].notna().mean() > 0.8)
     return close, vol
 
 
