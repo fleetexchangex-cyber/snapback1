@@ -469,6 +469,20 @@
    "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
    "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140715",
+   "cik": 1041061,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
  "options_done": "2026-12-28",
@@ -859,24 +873,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 110,
+    "ok": 113,
     "fail": 0,
-    "last_ok": "28 Dec 22:16"
+    "last_ok": "28 Dec 22:32"
    },
    "Yahoo prices": {
-    "ok": 39,
+    "ok": 40,
     "fail": 0,
-    "last_ok": "28 Dec 22:16"
+    "last_ok": "28 Dec 22:32"
    },
    "Google News": {
-    "ok": 701,
+    "ok": 721,
     "fail": 80,
-    "last_ok": "28 Dec 22:17"
+    "last_ok": "28 Dec 22:32"
    },
    "Fed feed": {
-    "ok": 39,
+    "ok": 40,
     "fail": 0,
-    "last_ok": "28 Dec 22:17"
+    "last_ok": "28 Dec 22:32"
    },
    "Telegram": {
     "ok": 8,
