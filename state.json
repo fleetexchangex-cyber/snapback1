@@ -396,7 +396,8 @@
   "0001193125-26-508751",
   "0001174922-26-000083",
   "0001564708-26-000289",
-  "0001104659-26-140715"
+  "0001104659-26-140715",
+  "0001193125-26-509243"
  ],
  "ext_alerted": {
   "post:2026-12-23": {},
@@ -426,6 +427,19 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
   },
   {
    "adsh": "0001104659-26-140715",
@@ -623,24 +637,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 11,
+    "ok": 13,
     "fail": 0,
-    "last_ok": "28 Dec 14:02"
+    "last_ok": "28 Dec 14:16"
    },
    "Yahoo prices": {
-    "ok": 5,
+    "ok": 6,
     "fail": 0,
-    "last_ok": "28 Dec 14:02"
+    "last_ok": "28 Dec 14:16"
    },
    "Google News": {
-    "ok": 80,
+    "ok": 100,
     "fail": 20,
-    "last_ok": "28 Dec 14:02"
+    "last_ok": "28 Dec 14:17"
    },
    "Fed feed": {
-    "ok": 5,
+    "ok": 6,
     "fail": 0,
-    "last_ok": "28 Dec 14:02"
+    "last_ok": "28 Dec 14:17"
    }
   }
  }
