@@ -1,6 +1,8 @@
 {
  "date": "2026-12-29",
- "price_alerted": {},
+ "price_alerted": {
+  "MRNA": 7.2
+ },
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -411,7 +413,13 @@
   "post:2026-12-28": {},
   "pre:2026-12-29": {}
  },
- "no_news": {},
+ "no_news": {
+  "MRNA": {
+   "move": 7.2,
+   "at": "2026-12-29T12:02-05:00",
+   "when": "today"
+  }
+ },
  "groups_alerted": {
   "post:2026-12-24": [],
   "pre:2026-12-28": [],
@@ -974,39 +982,46 @@
    "move": -7.9,
    "price": 231.0399932861328,
    "x": 1.5
+  },
+  {
+   "day": "2026-12-29",
+   "t": "MRNA",
+   "move": 7.2,
+   "price": 251.7261962890625,
+   "x": 1.3
   }
  ],
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 261,
+    "ok": 266,
     "fail": 1,
-    "last_ok": "29 Dec 17:55"
+    "last_ok": "29 Dec 18:02"
    },
    "Yahoo prices": {
-    "ok": 79,
+    "ok": 80,
     "fail": 0,
-    "last_ok": "29 Dec 17:55"
+    "last_ok": "29 Dec 18:02"
    },
    "Google News": {
-    "ok": 1503,
-    "fail": 138,
-    "last_ok": "29 Dec 17:55"
+    "ok": 1520,
+    "fail": 142,
+    "last_ok": "29 Dec 18:02"
    },
    "Fed feed": {
-    "ok": 82,
+    "ok": 83,
     "fail": 0,
-    "last_ok": "29 Dec 17:55"
+    "last_ok": "29 Dec 18:02"
    },
    "Telegram": {
-    "ok": 10,
+    "ok": 11,
     "fail": 0,
-    "last_ok": "29 Dec 15:32"
+    "last_ok": "29 Dec 18:02"
    },
    "Yahoo news": {
-    "ok": 8,
+    "ok": 10,
     "fail": 0,
-    "last_ok": "29 Dec 15:32"
+    "last_ok": "29 Dec 18:02"
    }
   }
  }
