@@ -513,19 +513,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
   },
   {
-   "adsh": "0001193125-26-509243",
-   "cik": 1050446,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "7.01",
-    "8.01"
-   ],
-   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
-  },
-  {
    "adsh": "0001104659-26-140715",
    "cik": 1041061,
    "form": "8-K",
@@ -988,24 +975,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 307,
+    "ok": 312,
     "fail": 1,
-    "last_ok": "29 Dec 20:03"
+    "last_ok": "29 Dec 20:17"
    },
    "Yahoo prices": {
-    "ok": 88,
+    "ok": 89,
     "fail": 0,
-    "last_ok": "29 Dec 20:02"
+    "last_ok": "29 Dec 20:16"
    },
    "Google News": {
-    "ok": 1660,
-    "fail": 162,
-    "last_ok": "29 Dec 20:02"
+    "ok": 1679,
+    "fail": 163,
+    "last_ok": "29 Dec 20:16"
    },
    "Fed feed": {
-    "ok": 91,
+    "ok": 92,
     "fail": 0,
-    "last_ok": "29 Dec 20:02"
+    "last_ok": "29 Dec 20:16"
    },
    "Telegram": {
     "ok": 12,
