@@ -402,7 +402,8 @@
   "0001193125-26-510730",
   "0001999371-26-028632",
   "0001564708-26-000290",
-  "0001104659-26-141180"
+  "0001104659-26-141180",
+  "0001652044-26-000091"
  ],
  "ext_alerted": {
   "post:2026-12-24": {},
@@ -420,6 +421,18 @@
   "pre:2026-12-29": []
  },
  "filings_cache": [
+  {
+   "adsh": "0001652044-26-000091",
+   "cik": 1652044,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.05"
+   ],
+   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
+  },
   {
    "adsh": "0001564708-26-000290",
    "cik": 1564708,
@@ -970,34 +983,34 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 209,
+    "ok": 213,
     "fail": 1,
-    "last_ok": "29 Dec 15:16"
+    "last_ok": "29 Dec 15:32"
    },
    "Yahoo prices": {
-    "ok": 68,
+    "ok": 69,
     "fail": 0,
-    "last_ok": "29 Dec 15:16"
+    "last_ok": "29 Dec 15:32"
    },
    "Google News": {
-    "ok": 1275,
-    "fail": 126,
-    "last_ok": "29 Dec 15:17"
+    "ok": 1294,
+    "fail": 127,
+    "last_ok": "29 Dec 15:32"
    },
    "Fed feed": {
-    "ok": 70,
+    "ok": 71,
     "fail": 0,
-    "last_ok": "29 Dec 15:17"
+    "last_ok": "29 Dec 15:32"
    },
    "Telegram": {
-    "ok": 9,
+    "ok": 10,
     "fail": 0,
-    "last_ok": "29 Dec 07:56"
+    "last_ok": "29 Dec 15:32"
    },
    "Yahoo news": {
-    "ok": 7,
+    "ok": 8,
     "fail": 0,
-    "last_ok": "28 Dec 17:16"
+    "last_ok": "29 Dec 15:32"
    }
   }
  }
