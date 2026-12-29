@@ -66,6 +66,15 @@ CATS = {
         "Strike backtest (12 shocks 2017-2026, vs S&P 500): defence +2.0% on day 1 then flat; airlines -1.8% "
         "and kept falling (-1.5% more in 5 days); cruise -1.8% then flat; oil stocks +0.7% then faded. "
         "S&P 500 itself moved little (worst day -1.1%) unless oil supply was at risk."),
+    "De-escalation / airspace reopened": (False,
+        ["FAA lifts OR eases OR narrows airspace restrictions", "airspace reopened OR flight ban lifted",
+         "ceasefire OR truce agreed"],
+        r"((airspace|flight (ban|restrictions?)|notam).*\b(lift(s|ed|ing)?|eas(es|ed|ing)|narrow(s|ed|ing)?|reopen(s|ed|ing)?)\b|"
+        r"\b(lift(s|ed)?|eas(es|ed)|narrow(s|ed)?|reopen(s|ed)?)\b.*(airspace|flight (ban|restrictions?))|"
+        r"\b(ceasefire|truce)\b)",
+        ["DAL", "UAL", "AAL", "CCL", "RCL", "NCLH", "LMT", "NOC", "XOM", "USO"],
+        "De-escalation signal: watch whether the strike-day moves (airlines and cruise down, defence and oil up) "
+        "reverse. No backtest for reopenings yet."),
     "Sanctions / tariffs / export controls": (True,
         ["tariff OR tariffs announced", "sanctions OR export controls OR chip ban", "China Taiwan"],
         r"(tariffs?|sanction(s|ed)?|export (control|ban|curbs|restriction|bill|rules?)|entity list|chip (ban|bill|export)|chips act|"
@@ -182,9 +191,17 @@ ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "s
               "closes strait", "blockade", "invades", "invasion")
 
 
+HEDGED = ("risk of", "avoid", "threat of", "threaten", "fear", "warn", "could", "might", "if ", "vow", "pulling punches",
+          "would", "possible", "potential", "prepares for", "brace")
+REACTION = ("uneven support", "support for", "pulling punches", "lawmakers", "democrats", "republicans", " poll",
+            "voters", "split over", "divided over", " backs ", "approval", "protest", "reaction", "responds to criticism")
+
+
 def escalation(g):
-    """A real escalation: at least 2 different outlets use escalation words in their headlines."""
-    hits = [x for x in g if any(k in x["title"].lower() for k in ESCALATION)]
+    """A real escalation: at least 2 different outlets use escalation words in their headlines, not hedged
+    ("avoids risk of retaliation" is not an escalation)."""
+    hits = [x for x in g if any(k in x["title"].lower() for k in ESCALATION)
+            and not any(h in x["title"].lower() for h in HEDGED)]
     return len({x["outlet"] for x in hits}) >= 2, hits
 
 
@@ -196,12 +213,18 @@ DEMONYM = {"cuban": "cuba", "cubans": "cuba", "venezuelan": "venezuela", "venezu
            "taipei": "taiwan", "north korean": "north korea", "pyongyang": "north korea"}
 
 
+PLACES = set(DEMONYM.values()) | {"israel", "gaza", "lebanon", "iraq", "qatar", "panama", "greenland", "colombia",
+                                   "japan", "india", "pakistan", "korea", "philippines", "hormuz", "red sea"}
+
+
 def entities(title):
     """Proper nouns (places, companies, people) that tell which story a headline is about.
-    Headlines Written In Title Case are skipped, since every word is capitalised there."""
+    Headlines Written In Title Case only give known places (Cuba, Iran...), since every word is capitalised there."""
     ws = re.findall(r"[A-Za-z][A-Za-z\.&'-]*", title)
     if not ws or sum(w[0].isupper() for w in ws) / len(ws) > 0.6:
-        return set()
+        # Title Case: only known places count, so follow-ups still match the story ("... Cuba Strike")
+        low = " " + re.sub(r"[^a-z ]", " ", title.lower()) + " "
+        return {v for k, v in DEMONYM.items() if f" {k} " in low} | {p for p in PLACES if f" {p} " in low}
     out = set()
     for i, w in enumerate(ws):
         t = w.strip(".'")
@@ -356,8 +379,10 @@ def main():
                     continue
                 if cat != "Market halt / major outage" and any(wd in low for wd in WRAP):
                     continue
-                if cat == "Military / conflict" and not military_ok(it["title"]):
+                if cat in ("Military / conflict", "De-escalation / airspace reopened") and not military_ok(it["title"]):
                     continue
+                if cat == "Military / conflict" and any(r in low for r in REACTION):
+                    continue   # political reaction to a strike, not new military action
                 items.append(it)
             time.sleep(0.5)
         if cat == "Fed emergency / banking stress":
