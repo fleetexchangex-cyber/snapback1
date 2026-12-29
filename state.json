@@ -403,19 +403,19 @@
   "0001999371-26-028632"
  ],
  "ext_alerted": {
-  "pre:2026-12-24": {},
   "post:2026-12-24": {},
   "pre:2026-12-28": {},
-  "post:2026-12-28": {}
+  "post:2026-12-28": {},
+  "pre:2026-12-29": {}
  },
  "no_news": {},
  "groups_alerted": {
-  "pre:2026-12-24": [],
   "regular:2026-12-24": [],
   "post:2026-12-24": [],
   "pre:2026-12-28": [],
   "regular:2026-12-28": [],
-  "post:2026-12-28": []
+  "post:2026-12-28": [],
+  "pre:2026-12-29": []
  },
  "filings_cache": [
   {
@@ -941,24 +941,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 133,
+    "ok": 136,
     "fail": 1,
-    "last_ok": "29 Dec 04:34"
+    "last_ok": "29 Dec 10:02"
    },
    "Yahoo prices": {
-    "ok": 46,
+    "ok": 47,
     "fail": 0,
-    "last_ok": "29 Dec 00:17"
+    "last_ok": "29 Dec 10:02"
    },
    "Google News": {
-    "ok": 859,
-    "fail": 102,
-    "last_ok": "29 Dec 07:56"
+    "ok": 877,
+    "fail": 104,
+    "last_ok": "29 Dec 10:02"
    },
    "Fed feed": {
-    "ok": 48,
+    "ok": 49,
     "fail": 0,
-    "last_ok": "29 Dec 07:56"
+    "last_ok": "29 Dec 10:02"
    },
    "Telegram": {
     "ok": 9,
