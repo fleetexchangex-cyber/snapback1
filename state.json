@@ -405,22 +405,23 @@
   "0001999371-26-028632",
   "0001564708-26-000290",
   "0001104659-26-141180",
-  "0001652044-26-000091"
+  "0001652044-26-000091",
+  "0001145197-26-000231"
  ],
  "ext_alerted": {
-  "post:2026-12-24": {},
   "pre:2026-12-28": {},
   "post:2026-12-28": {},
-  "pre:2026-12-29": {}
+  "pre:2026-12-29": {},
+  "post:2026-12-29": {}
  },
  "no_news": {},
  "groups_alerted": {
-  "post:2026-12-24": [],
   "pre:2026-12-28": [],
   "regular:2026-12-28": [],
   "post:2026-12-28": [],
   "pre:2026-12-29": [],
-  "regular:2026-12-29": []
+  "regular:2026-12-29": [],
+  "post:2026-12-29": []
  },
  "filings_cache": [
   {
@@ -447,6 +448,19 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
+  },
+  {
+   "adsh": "0001145197-26-000231",
+   "cik": 1145197,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "name": "INSULET CORP  (PODD)  (CIK 0001145197)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/0001145197-26-000231-index.htm"
   },
   {
    "adsh": "0001104659-26-141180",
@@ -499,6 +513,31 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-510730",
+   "cik": 1090012,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "5.02"
+   ],
+   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
   },
   {
    "adsh": "0001104659-26-140715",
@@ -965,34 +1004,34 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 348,
+    "ok": 352,
     "fail": 1,
-    "last_ok": "29 Dec 22:02"
+    "last_ok": "29 Dec 22:16"
    },
    "Yahoo prices": {
-    "ok": 97,
+    "ok": 98,
     "fail": 0,
-    "last_ok": "29 Dec 22:02"
+    "last_ok": "29 Dec 22:16"
    },
    "Google News": {
-    "ok": 1834,
+    "ok": 1855,
     "fail": 168,
-    "last_ok": "29 Dec 22:02"
+    "last_ok": "29 Dec 22:17"
    },
    "Fed feed": {
-    "ok": 100,
+    "ok": 101,
     "fail": 0,
-    "last_ok": "29 Dec 22:02"
+    "last_ok": "29 Dec 22:17"
    },
    "Telegram": {
-    "ok": 14,
+    "ok": 15,
     "fail": 0,
-    "last_ok": "29 Dec 21:18"
+    "last_ok": "29 Dec 22:16"
    },
    "Yahoo news": {
-    "ok": 11,
+    "ok": 12,
     "fail": 0,
-    "last_ok": "29 Dec 18:16"
+    "last_ok": "29 Dec 22:16"
    }
   }
  }
