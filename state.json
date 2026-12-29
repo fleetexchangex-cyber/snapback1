@@ -989,14 +989,14 @@
     "last_ok": "29 Dec 16:32"
    },
    "Google News": {
-    "ok": 1367,
+    "ok": 1387,
     "fail": 134,
-    "last_ok": "29 Dec 16:32"
+    "last_ok": "29 Dec 16:44"
    },
    "Fed feed": {
-    "ok": 75,
+    "ok": 76,
     "fail": 0,
-    "last_ok": "29 Dec 16:32"
+    "last_ok": "29 Dec 16:44"
    },
    "Telegram": {
     "ok": 10,
