@@ -422,18 +422,6 @@
  },
  "filings_cache": [
   {
-   "adsh": "0001652044-26-000091",
-   "cik": 1652044,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.05"
-   ],
-   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
-  },
-  {
    "adsh": "0001564708-26-000290",
    "cik": 1564708,
    "form": "8-K",
@@ -445,20 +433,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-141180",
-   "cik": 866374,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
-   "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm"
   },
   {
    "adsh": "0001999371-26-028632",
@@ -983,24 +957,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 222,
+    "ok": 227,
     "fail": 1,
-    "last_ok": "29 Dec 16:03"
+    "last_ok": "29 Dec 16:17"
    },
    "Yahoo prices": {
-    "ok": 71,
+    "ok": 72,
     "fail": 0,
-    "last_ok": "29 Dec 16:02"
+    "last_ok": "29 Dec 16:16"
    },
    "Google News": {
-    "ok": 1329,
-    "fail": 132,
-    "last_ok": "29 Dec 16:02"
+    "ok": 1348,
+    "fail": 133,
+    "last_ok": "29 Dec 16:17"
    },
    "Fed feed": {
-    "ok": 73,
+    "ok": 74,
     "fail": 0,
-    "last_ok": "29 Dec 16:02"
+    "last_ok": "29 Dec 16:17"
    },
    "Telegram": {
     "ok": 10,
