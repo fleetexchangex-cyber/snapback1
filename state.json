@@ -486,6 +486,58 @@
    "name": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
    "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/0001628280-26-081268-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000289",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-510730",
+   "cik": 1090012,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "5.02"
+   ],
+   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140715",
+   "cik": 1041061,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
  "options_done": "2026-12-29",
@@ -938,24 +990,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 332,
+    "ok": 336,
     "fail": 1,
-    "last_ok": "29 Dec 21:18"
+    "last_ok": "29 Dec 21:31"
    },
    "Yahoo prices": {
-    "ok": 93,
+    "ok": 94,
     "fail": 0,
-    "last_ok": "29 Dec 21:16"
+    "last_ok": "29 Dec 21:31"
    },
    "Google News": {
-    "ok": 1754,
+    "ok": 1774,
     "fail": 168,
-    "last_ok": "29 Dec 21:16"
+    "last_ok": "29 Dec 21:32"
    },
    "Fed feed": {
-    "ok": 96,
+    "ok": 97,
     "fail": 0,
-    "last_ok": "29 Dec 21:16"
+    "last_ok": "29 Dec 21:32"
    },
    "Telegram": {
     "ok": 14,
