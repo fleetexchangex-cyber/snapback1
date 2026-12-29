@@ -422,6 +422,18 @@
  },
  "filings_cache": [
   {
+   "adsh": "0001652044-26-000091",
+   "cik": 1652044,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.05"
+   ],
+   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
+  },
+  {
    "adsh": "0001564708-26-000290",
    "cik": 1564708,
    "form": "8-K",
@@ -433,6 +445,20 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-141180",
+   "cik": 866374,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm"
   },
   {
    "adsh": "0001999371-26-028632",
@@ -521,13 +547,9 @@
   "2026-12-29": []
  },
  "options_seen": {
-  "2026-12-28": [
-   "GE|calls",
-   "LITE|calls",
-   "MRNA|puts"
-  ]
+  "2026-12-29": []
  },
- "options_last_scan": "2026-12-28T14:32-05:00",
+ "options_last_scan": "2026-12-29T10:32-05:00",
  "ipo": {
   "FFM": {
    "name": "Fairmount Biotech Opportunities Corp.",
@@ -957,24 +979,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 227,
+    "ok": 233,
     "fail": 1,
-    "last_ok": "29 Dec 16:17"
+    "last_ok": "29 Dec 16:36"
    },
    "Yahoo prices": {
-    "ok": 72,
+    "ok": 73,
     "fail": 0,
-    "last_ok": "29 Dec 16:16"
+    "last_ok": "29 Dec 16:32"
    },
    "Google News": {
-    "ok": 1348,
-    "fail": 133,
-    "last_ok": "29 Dec 16:17"
+    "ok": 1367,
+    "fail": 134,
+    "last_ok": "29 Dec 16:32"
    },
    "Fed feed": {
-    "ok": 74,
+    "ok": 75,
     "fail": 0,
-    "last_ok": "29 Dec 16:17"
+    "last_ok": "29 Dec 16:32"
    },
    "Telegram": {
     "ok": 10,
