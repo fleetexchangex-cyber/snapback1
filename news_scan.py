@@ -34,7 +34,8 @@ import snapback as sb
 LOOKBACK_H = 2.0          # headlines older than this are ignored
 MIN_SOURCES = 2
 MAX_PER_DAY = 6
-SAME_STORY = 0.34         # word overlap (Jaccard) at which two headlines are the same story
+SAME_STORY = 0.34
+STORY_MUTE_H = 72         # a story already sent stays muted this long, unless it escalates         # word overlap (Jaccard) at which two headlines are the same story
 
 OUTLETS = {
     "reuters": "Reuters", "associated press": "AP", "ap news": "AP", "bloomberg": "Bloomberg", "cnbc": "CNBC",
@@ -51,7 +52,9 @@ OUTLETS = {
 SKIP = ("opinion", "analysis:", "explainer", "what to know", "what we know", "here's what", "how to ",
         "why ", "what is", "what are", "?", "podcast", "live updates", "live:", "watch:", "video:",
         "could ", "might ", "may ", "would ", "considering", "weighs ", "mulls", "if ", "preview",
-        "week ahead", "years ago", "anniversary", "recap", "lessons", "history of", "timeline")
+        "week ahead", "years ago", "anniversary", "recap", "lessons", "history of", "timeline",
+        " | ", "test for", "what it means", "means for", "reactions", "react to", "hail ", "celebrate",
+        "condemn", "criticis", "criticiz", "defends", "praises", "slams", "warns of", "editorial", "column")
 
 # category: (priority, google news queries, headline must match one of these, exposed tickers, note)
 CATS = {
@@ -334,7 +337,7 @@ def main():
     today = datetime.now(sb.NY).date().isoformat()
     if ns.get("day") != today:
         ns["day"], ns["count"] = today, 0
-    cutoff_keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=48)
+    cutoff_keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=96)
     ns["sent"] = [s for s in ns["sent"] if pd.Timestamp(s["ts"]) > cutoff_keep]
     sent_words = [set(s["words"]) for s in ns["sent"]]
     now = pd.Timestamp.now(tz="UTC")
@@ -370,7 +373,7 @@ def main():
             if any(similar(w, c[4]) and c[1] == cat for c in candidates):
                 continue
             escal, _ = escalation(g)
-            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
             same = [s for s in recent if ents & set(s.get("ents", []))]
             if same and (not escal or any(s.get("update") for s in same)):
                 continue   # same story; only one escalation update per 12 hours gets through
@@ -395,7 +398,7 @@ def main():
                 continue
             cat = other[0]
             loud, _, _, exposed, note = CATS[cat]
-            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
             escal, _ = escalation(g)
             same = [s for s in recent if ents & set(s.get("ents", []))]
             if same and (not escal or any(s.get("update") for s in same)):
@@ -403,7 +406,7 @@ def main():
         tick = list(dict.fromkeys(named + exposed))[:10]
         is_update, esc_hits = escalation(g)
         prior = [s for s in ns["sent"] if s["cat"] == cat and set(s.get("ents", [])) & ents
-                 and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=12)]
+                 and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
         is_update = is_update and bool(prior)
         if is_update:
             best = max(esc_hits, key=lambda x: x["outlet"] in ("Reuters", "AP", "Bloomberg"))
