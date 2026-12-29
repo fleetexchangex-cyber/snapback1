@@ -1,8 +1,6 @@
 {
- "date": "2026-12-28",
- "price_alerted": {
-  "MRNA": -7.9
- },
+ "date": "2026-12-29",
+ "price_alerted": {},
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -869,10 +867,67 @@
      "south",
      "united"
     ]
+   },
+   {
+    "ts": "2026-12-29T06:55:58.496077+00:00",
+    "cat": "Military / conflict",
+    "words": [
+     "allies",
+     "ally",
+     "americans",
+     "angeles",
+     "another",
+     "apparently",
+     "area",
+     "attack",
+     "australia",
+     "but",
+     "china",
+     "condemn",
+     "cuba",
+     "cuban",
+     "demonstrators",
+     "denounce",
+     "divides",
+     "donald",
+     "hails",
+     "havana",
+     "historic",
+     "indispensable",
+     "los",
+     "march",
+     "military",
+     "react",
+     "reacts",
+     "relations",
+     "rothwell",
+     "slams",
+     "strikes",
+     "test",
+     "thousands",
+     "ties",
+     "video",
+     "wang",
+     "washington's",
+     "world",
+     "year",
+     "yet"
+    ],
+    "ents": [
+     "angeles-area",
+     "australia",
+     "china",
+     "cuba",
+     "donald",
+     "rothwell",
+     "wang",
+     "washington's"
+    ],
+    "update": false
    }
   ],
-  "day": "2026-12-28",
-  "count": 5
+  "day": "2026-12-29",
+  "count": 1
  },
  "silent_no_news": [
   {
@@ -896,19 +951,19 @@
     "last_ok": "29 Dec 00:17"
    },
    "Google News": {
-    "ok": 839,
+    "ok": 859,
     "fail": 102,
-    "last_ok": "29 Dec 04:34"
+    "last_ok": "29 Dec 07:56"
    },
    "Fed feed": {
-    "ok": 47,
+    "ok": 48,
     "fail": 0,
-    "last_ok": "29 Dec 04:34"
+    "last_ok": "29 Dec 07:56"
    },
    "Telegram": {
-    "ok": 8,
+    "ok": 9,
     "fail": 0,
-    "last_ok": "28 Dec 21:17"
+    "last_ok": "29 Dec 07:56"
    },
    "Yahoo news": {
     "ok": 7,
