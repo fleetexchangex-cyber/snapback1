@@ -542,9 +542,9 @@
  "collateral_done": "2026-12-28",
  "collateral": {},
  "collateral_watch": {
-  "2026-12-23": [],
   "2026-12-24": [],
-  "2026-12-28": []
+  "2026-12-28": [],
+  "2026-12-29": []
  },
  "options_seen": {
   "2026-12-28": [
@@ -983,24 +983,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 217,
+    "ok": 222,
     "fail": 1,
-    "last_ok": "29 Dec 15:46"
+    "last_ok": "29 Dec 16:03"
    },
    "Yahoo prices": {
-    "ok": 70,
+    "ok": 71,
     "fail": 0,
-    "last_ok": "29 Dec 15:46"
+    "last_ok": "29 Dec 16:02"
    },
    "Google News": {
-    "ok": 1311,
-    "fail": 130,
-    "last_ok": "29 Dec 15:47"
+    "ok": 1329,
+    "fail": 132,
+    "last_ok": "29 Dec 16:02"
    },
    "Fed feed": {
-    "ok": 72,
+    "ok": 73,
     "fail": 0,
-    "last_ok": "29 Dec 15:47"
+    "last_ok": "29 Dec 16:02"
    },
    "Telegram": {
     "ok": 10,
