@@ -354,10 +354,13 @@ def _rss(url, max_age_h=48):
 def headlines(name, ticker, n=4):
     """Recent headlines: Yahoo Finance's ticker feed (direct links) first, Google News to fill up."""
     items = _rss(f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={ticker}&region=US&lang=en-US")
-    if len(items) < n:
-        q = f'"{name}" when:2d'
-        items += _rss("https://news.google.com/rss/search?q=" + urllib.parse.quote(q)
-                      + "&hl=en-US&gl=US&ceid=US:en")
+    # Always check Google News too: Yahoo's feed can lag the wires by hours (Moderna's court win, 29 Dec:
+    # Reuters 15:58 Stockholm, first in Yahoo's feed 17:54). Newest first.
+    short_q = re.sub(r"\b(inc|corp|corporation|co|company|plc|ltd|holdings|group|class [a-c])\b\.?", "", name,
+                     flags=re.I).strip(" ,.&")
+    q = f'"{short_q}" when:1d'
+    items += _rss("https://news.google.com/rss/search?q=" + urllib.parse.quote(q) + "&hl=en-US&gl=US&ceid=US:en")
+    items.sort(key=lambda x: x[3], reverse=True)
     # keep only headlines that name the company or ticker (Yahoo's feed also carries general market stories)
     short = name.lower()
     for suffix in (" inc.", " inc", " corporation", " corp.", " corp", " co.", " plc", " ltd", " holdings",
@@ -525,6 +528,9 @@ EVENT_WORDS = ("acquire", "acquisition", "to buy", "buyout", "merger", "merge", 
                "breach", "hack", "outage", "tariff", "ban", "strike", "trial", "short seller", "short report",
                "restate", "spin-off", "spinoff", "split", "dividend", "plant", "gigawatt", "gw",
                "reported", "report", "bloomberg", "reuters", "wsj",
+               # courts and legal outcomes (Moderna's appeal win, 29 Dec)
+               "appeal", "appeals court", "court", "ruling", "rules", "ruled", "judge", "verdict", "jury",
+               "settlement", "patent", "injunction", "supreme court",
                # government and regulation (GNRC was labelled 'no fresh news' on a DOE headline)
                "doe", "department of energy", "epa", "ferc", "fcc", "executive order", "proposes", "proposed rule",
                "rule", "regulation", "regulators", "exemption", "tax credit", "tax credits", "subsidy", "subsidies",
@@ -539,6 +545,8 @@ STRONG_EVENTS = ("acquire", "acquisition", "to buy", "buyout", "merger", "takeov
                  "downgrades", "upgrade", "upgrades", "resigns", "steps down", "guidance", "cuts", "raises",
                  "bankruptcy", "breach", "hack", "outage", "tariff", "ban", "short seller", "gigawatt", "gw",
                  "layoffs", "halt", "delay", "misses", "beats",
+                 "appeals court", "court", "ruling", "ruled", "judge", "verdict", "jury", "settlement", "patent",
+                 "injunction",
                  "doe", "department of energy", "epa", "ferc", "fcc", "executive order", "proposed rule",
                  "exemption", "tax credit", "subsidy", "grant", "government contract", "senate passes",
                  "house passes", "medicare", "cms")
