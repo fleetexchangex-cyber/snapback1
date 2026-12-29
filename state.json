@@ -511,6 +511,33 @@
    "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
    "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140715",
+   "cik": 1041061,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
  "options_done": "2026-12-29",
@@ -963,24 +990,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 340,
+    "ok": 344,
     "fail": 1,
-    "last_ok": "29 Dec 21:41"
+    "last_ok": "29 Dec 21:46"
    },
    "Yahoo prices": {
-    "ok": 95,
+    "ok": 96,
     "fail": 0,
-    "last_ok": "29 Dec 21:41"
+    "last_ok": "29 Dec 21:46"
    },
    "Google News": {
-    "ok": 1794,
+    "ok": 1814,
     "fail": 168,
-    "last_ok": "29 Dec 21:42"
+    "last_ok": "29 Dec 21:46"
    },
    "Fed feed": {
-    "ok": 98,
+    "ok": 99,
     "fail": 0,
-    "last_ok": "29 Dec 21:42"
+    "last_ok": "29 Dec 21:46"
    },
    "Telegram": {
     "ok": 14,
