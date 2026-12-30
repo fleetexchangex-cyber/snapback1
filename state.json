@@ -611,8 +611,8 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
- "options_done": "2026-12-29",
- "collateral_done": "2026-12-29",
+ "options_done": "2026-12-30",
+ "collateral_done": "2026-12-30",
  "collateral": {},
  "collateral_watch": {
   "2026-12-28": [],
@@ -1146,24 +1146,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 639,
+    "ok": 646,
     "fail": 2,
-    "last_ok": "30 Dec 21:09"
+    "last_ok": "30 Dec 21:20"
    },
    "Yahoo prices": {
-    "ok": 151,
+    "ok": 152,
     "fail": 0,
-    "last_ok": "30 Dec 21:08"
+    "last_ok": "30 Dec 21:16"
    },
    "Google News": {
-    "ok": 3081,
-    "fail": 251,
-    "last_ok": "30 Dec 21:09"
+    "ok": 3102,
+    "fail": 253,
+    "last_ok": "30 Dec 21:16"
    },
    "Fed feed": {
-    "ok": 157,
+    "ok": 158,
     "fail": 1,
-    "last_ok": "30 Dec 21:09"
+    "last_ok": "30 Dec 21:16"
    },
    "Telegram": {
     "ok": 20,
