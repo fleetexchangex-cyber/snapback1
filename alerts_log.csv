@@ -121,3 +121,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-29T20:18:13+00:00,2026-12-29 21:18,GE,Options calls,regular,,353.9639,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
 2026-12-29T21:16:49+00:00,2026-12-29 22:16,PODD,SEC filing,post,,139.4,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
 2026-12-30T14:46:59+00:00,2026-12-30 15:46,OKTA,Price move up,regular,7.51,260.7,FYI,FYI | SNAPBACK ALERT - PRICE MOVE
+2026-12-30T16:36:03+00:00,2026-12-30 17:36,HOOD,Options (hourly) puts,regular,,70.745,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
