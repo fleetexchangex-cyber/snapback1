@@ -493,122 +493,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
-  },
-  {
-   "adsh": "0001145197-26-000231",
-   "cik": 1145197,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.01",
-    "9.01"
-   ],
-   "name": "INSULET CORP  (PODD)  (CIK 0001145197)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/0001145197-26-000231-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-141180",
-   "cik": 866374,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
-   "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm"
-  },
-  {
-   "adsh": "0000320335-26-000244",
-   "cik": 320335,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "5.02"
-   ],
-   "name": "GLOBE LIFE INC.  (GL, GL-PD)  (CIK 0000320335)",
-   "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/gl-20261229.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/0000320335-26-000244-index.htm"
-  },
-  {
-   "adsh": "0001999371-26-028632",
-   "cik": 63754,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "5.02"
-   ],
-   "name": "MCCORMICK & CO INC  (MKC, MKC-V)  (CIK 0000063754)",
-   "url": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/mkcv_8k-122226.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/0001999371-26-028632-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-081268",
-   "cik": 1512673,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/0001628280-26-081268-index.htm"
-  },
-  {
-   "adsh": "0001564708-26-000289",
-   "cik": 1564708,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-510730",
-   "cik": 1090012,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "5.02"
-   ],
-   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-509243",
-   "cik": 1050446,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "7.01",
-    "8.01"
-   ],
-   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-140715",
-   "cik": 1041061,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
  "options_done": "2026-12-29",
@@ -624,7 +508,7 @@
    "HOOD|puts"
   ]
  },
- "options_last_scan": "2026-12-30T13:32-05:00",
+ "options_last_scan": "2026-12-30T14:32-05:00",
  "ipo": {
   "FFM": {
    "name": "Fairmount Biotech Opportunities Corp.",
@@ -1146,24 +1030,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 616,
+    "ok": 621,
     "fail": 2,
-    "last_ok": "30 Dec 20:17"
+    "last_ok": "30 Dec 20:35"
    },
    "Yahoo prices": {
-    "ok": 147,
+    "ok": 148,
     "fail": 0,
-    "last_ok": "30 Dec 20:16"
+    "last_ok": "30 Dec 20:31"
    },
    "Google News": {
-    "ok": 2991,
-    "fail": 249,
-    "last_ok": "30 Dec 20:17"
+    "ok": 3013,
+    "fail": 250,
+    "last_ok": "30 Dec 20:32"
    },
    "Fed feed": {
-    "ok": 153,
+    "ok": 154,
     "fail": 1,
-    "last_ok": "30 Dec 20:17"
+    "last_ok": "30 Dec 20:32"
    },
    "Telegram": {
     "ok": 20,
