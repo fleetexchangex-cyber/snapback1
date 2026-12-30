@@ -468,58 +468,6 @@
    "name": "FISERV INC  (FISV)  (CIK 0000798354)",
    "url": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/d203178d8k.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/0001193125-26-515218-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-141492",
-   "cik": 1013871,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "7.01",
-    "8.01",
-    "9.01"
-   ],
-   "name": "NRG ENERGY, INC.  (NRG)  (CIK 0001013871)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/0001104659-26-141492-index.htm"
-  },
-  {
-   "adsh": "0001652044-26-000091",
-   "cik": 1652044,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.05"
-   ],
-   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-081411",
-   "cik": 1069183,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "2.01",
-    "9.01"
-   ],
-   "name": "AXON ENTERPRISE, INC.  (AXON)  (CIK 0001069183)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/axon-20261222.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/0001628280-26-081411-index.htm"
-  },
-  {
-   "adsh": "0001564708-26-000290",
-   "cik": 1564708,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
   }
  ],
  "options_done": "2026-12-30",
@@ -1057,24 +1005,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 665,
+    "ok": 668,
     "fail": 2,
-    "last_ok": "30 Dec 22:16"
+    "last_ok": "30 Dec 22:32"
    },
    "Yahoo prices": {
-    "ok": 156,
+    "ok": 157,
     "fail": 0,
-    "last_ok": "30 Dec 22:16"
+    "last_ok": "30 Dec 22:32"
    },
    "Google News": {
-    "ok": 3188,
+    "ok": 3211,
     "fail": 260,
-    "last_ok": "30 Dec 22:17"
+    "last_ok": "30 Dec 22:32"
    },
    "Fed feed": {
-    "ok": 162,
+    "ok": 163,
     "fail": 1,
-    "last_ok": "30 Dec 22:17"
+    "last_ok": "30 Dec 22:32"
    },
    "Telegram": {
     "ok": 21,
