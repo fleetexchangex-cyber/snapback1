@@ -569,15 +569,54 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-510730",
+   "cik": 1090012,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "5.02"
+   ],
+   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-140715",
+   "cik": 1041061,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "YUM BRANDS INC  (YUM)  (CIK 0001041061)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/tm2632125d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1041061/000110465926140715/0001104659-26-140715-index.htm"
   }
  ],
  "options_done": "2026-12-29",
  "collateral_done": "2026-12-29",
  "collateral": {},
  "collateral_watch": {
-  "2026-12-24": [],
   "2026-12-28": [],
-  "2026-12-29": []
+  "2026-12-29": [],
+  "2026-12-30": []
  },
  "options_seen": {
   "2026-12-29": [
@@ -1106,24 +1145,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 500,
+    "ok": 506,
     "fail": 2,
-    "last_ok": "30 Dec 15:46"
+    "last_ok": "30 Dec 16:02"
    },
    "Yahoo prices": {
-    "ok": 128,
+    "ok": 129,
     "fail": 0,
-    "last_ok": "30 Dec 15:46"
+    "last_ok": "30 Dec 16:02"
    },
    "Google News": {
-    "ok": 2575,
-    "fail": 226,
-    "last_ok": "30 Dec 15:32"
+    "ok": 2595,
+    "fail": 229,
+    "last_ok": "30 Dec 16:02"
    },
    "Fed feed": {
-    "ok": 134,
+    "ok": 135,
     "fail": 1,
-    "last_ok": "30 Dec 15:50"
+    "last_ok": "30 Dec 16:02"
    },
    "Telegram": {
     "ok": 18,
