@@ -407,7 +407,8 @@
   "0001145197-26-000231",
   "0001628280-26-081411",
   "0000320335-26-000244",
-  "0001564708-26-000291"
+  "0001564708-26-000291",
+  "0001104659-26-141492"
  ],
  "ext_alerted": {
   "post:2026-12-28": {},
@@ -437,6 +438,20 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/nws-20261229.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/0001564708-26-000291-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-141492",
+   "cik": 1013871,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "name": "NRG ENERGY, INC.  (NRG)  (CIK 0001013871)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/0001104659-26-141492-index.htm"
   },
   {
    "adsh": "0001652044-26-000091",
@@ -1128,24 +1143,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 458,
+    "ok": 463,
     "fail": 2,
-    "last_ok": "30 Dec 13:32"
+    "last_ok": "30 Dec 13:46"
    },
    "Yahoo prices": {
-    "ok": 119,
+    "ok": 120,
     "fail": 0,
-    "last_ok": "30 Dec 13:32"
+    "last_ok": "30 Dec 13:46"
    },
    "Google News": {
-    "ok": 2376,
+    "ok": 2399,
     "fail": 193,
-    "last_ok": "30 Dec 13:32"
+    "last_ok": "30 Dec 13:47"
    },
    "Fed feed": {
-    "ok": 124,
+    "ok": 125,
     "fail": 1,
-    "last_ok": "30 Dec 13:32"
+    "last_ok": "30 Dec 13:47"
    },
    "Telegram": {
     "ok": 17,
