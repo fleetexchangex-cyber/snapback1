@@ -191,9 +191,9 @@ press feed for big news that moves whole groups of stocks:
 | Market halts, major outages, cyberattacks | FYI |
 | FDA and drug pricing (insurers, pharma) | FYI |
 | Natural disasters (hurricanes, wildfires) | FYI |
-| De-escalation: airspace bans lifted or narrowed, ceasefires (US/oil-region conflicts) | FYI |
+| De-escalation: airspace bans lifted, eased, loosened or narrowed, ceasefires (US/oil-region conflicts) | FYI |
 
-Rules: known outlets only, no opinion/explainer/speculation headlines, at least 2 outlets on the same story
+Rules: known outlets only, no opinion/explainer/speculation headlines, at least 2 outlets on the same story within 12 hours
 (the Fed's own feed counts alone), one alert per story (same place or company in the same category is muted for
 72 hours unless it escalates; Title Case headlines still match on known places), at most 6 a day.
 An escalation update needs 2+ outlets using escalation words in an unhedged way ("avoids risk of retaliation"

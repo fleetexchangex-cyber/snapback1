@@ -31,7 +31,8 @@ import yfinance as yf
 
 import snapback as sb
 
-LOOKBACK_H = 2.0          # headlines older than this are ignored
+LOOKBACK_H = 2.0          # a story needs a headline this recent to be new
+CONFIRM_H = 12            # outlets confirming a story count if they reported within this many hours
 MIN_SOURCES = 2
 MAX_PER_DAY = 6
 SAME_STORY = 0.34
@@ -69,8 +70,10 @@ CATS = {
     "De-escalation / airspace reopened": (False,
         ["FAA lifts OR eases OR narrows airspace restrictions", "airspace reopened OR flight ban lifted",
          "ceasefire OR truce agreed"],
-        r"((airspace|flight (ban|restrictions?)|notam).*\b(lift(s|ed|ing)?|eas(es|ed|ing)|narrow(s|ed|ing)?|reopen(s|ed|ing)?)\b|"
-        r"\b(lift(s|ed)?|eas(es|ed)|narrow(s|ed)?|reopen(s|ed)?)\b.*(airspace|flight (ban|restrictions?))|"
+        r"((airspace|flights?|flight (ban|restrictions?)|notam|no-fly).*\b(lift(s|ed|ing)?|eas(es|ed|ing)|narrow(s|ed|ing)?|"
+        r"reopen(s|ed|ing)?|loosen(s|ed|ing)?|relax(es|ed|ing)?|scal(es|ed|ing) back)\b|"
+        r"\b(lift(s|ed)?|eas(es|ed)|narrow(s|ed)?|reopen(s|ed)?|loosen(s|ed)?|relax(es|ed)?|scal(es|ed) back)\b.*"
+        r"(airspace|flight (ban|restrictions?)|restrictions on flights|flights over|no-fly)|"
         r"\b(ceasefire|truce)\b)",
         ["DAL", "UAL", "AAL", "CCL", "RCL", "NCLH", "LMT", "NOC", "XOM", "USO"],
         "De-escalation signal: watch whether the strike-day moves (airlines and cruise down, defence and oil up) "
@@ -369,9 +372,9 @@ def main():
     for cat, (loud, queries, pattern, exposed, note) in CATS.items():
         items, seen = [], set()
         for q in queries:
-            for it in gnews(q, hours):
+            for it in gnews(q, max(hours, CONFIRM_H)):
                 key = it["title"].lower()
-                if key in seen or it["ts"] < now - pd.Timedelta(hours=hours):
+                if key in seen or it["ts"] < now - pd.Timedelta(hours=max(hours, CONFIRM_H)):
                     continue
                 seen.add(key)
                 low = " " + it["title"].lower() + " "
@@ -388,6 +391,8 @@ def main():
         if cat == "Fed emergency / banking stress":
             items += [it for it in fed_feed(hours) if re.search(pattern, it["title"].lower())]
         for g in clusters(items):
+            if max(x["ts"] for x in g) < now - pd.Timedelta(hours=hours):
+                continue   # nothing new on this story in the last run window
             outlets = sorted({x["outlet"] for x in g})
             if len(outlets) < MIN_SOURCES and not any(x.get("official") for x in g):
                 continue
