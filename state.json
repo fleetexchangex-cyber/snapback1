@@ -545,6 +545,32 @@
    "index": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/0001999371-26-028632-index.htm"
   },
   {
+   "adsh": "0001628280-26-081268",
+   "cik": 1512673,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/0001628280-26-081268-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000289",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
+  },
+  {
    "adsh": "0001193125-26-510730",
    "cik": 1090012,
    "form": "8-K",
@@ -1119,24 +1145,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 573,
+    "ok": 579,
     "fail": 2,
-    "last_ok": "30 Dec 18:33"
+    "last_ok": "30 Dec 18:47"
    },
    "Yahoo prices": {
-    "ok": 140,
+    "ok": 141,
     "fail": 0,
-    "last_ok": "30 Dec 18:32"
+    "last_ok": "30 Dec 18:46"
    },
    "Google News": {
-    "ok": 2837,
+    "ok": 2860,
     "fail": 240,
-    "last_ok": "30 Dec 18:32"
+    "last_ok": "30 Dec 18:47"
    },
    "Fed feed": {
-    "ok": 146,
+    "ok": 147,
     "fail": 1,
-    "last_ok": "30 Dec 18:32"
+    "last_ok": "30 Dec 18:47"
    },
    "Telegram": {
     "ok": 19,
