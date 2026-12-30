@@ -545,19 +545,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/0001999371-26-028632-index.htm"
   },
   {
-   "adsh": "0001628280-26-081268",
-   "cik": 1512673,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "8.01",
-    "9.01"
-   ],
-   "name": "Block, Inc.  (XYZ, BSQKZ)  (CIK 0001512673)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/xyz-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1512673/000162828026081268/0001628280-26-081268-index.htm"
-  },
-  {
    "adsh": "0001564708-26-000289",
    "cik": 1564708,
    "form": "8-K",
@@ -1145,24 +1132,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 556,
+    "ok": 562,
     "fail": 2,
-    "last_ok": "30 Dec 17:47"
+    "last_ok": "30 Dec 18:02"
    },
    "Yahoo prices": {
-    "ok": 137,
+    "ok": 138,
     "fail": 0,
-    "last_ok": "30 Dec 17:47"
+    "last_ok": "30 Dec 18:02"
    },
    "Google News": {
-    "ok": 2772,
-    "fail": 236,
-    "last_ok": "30 Dec 17:47"
+    "ok": 2794,
+    "fail": 237,
+    "last_ok": "30 Dec 18:02"
    },
    "Fed feed": {
-    "ok": 143,
+    "ok": 144,
     "fail": 1,
-    "last_ok": "30 Dec 17:47"
+    "last_ok": "30 Dec 18:02"
    },
    "Telegram": {
     "ok": 19,
