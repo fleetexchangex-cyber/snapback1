@@ -494,55 +494,29 @@
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
   },
   {
-   "adsh": "0001145197-26-000231",
-   "cik": 1145197,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.01",
-    "9.01"
-   ],
-   "name": "INSULET CORP  (PODD)  (CIK 0001145197)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/0001145197-26-000231-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-141180",
-   "cik": 866374,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.01",
-    "2.03",
-    "9.01"
-   ],
-   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
-   "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm"
-  },
-  {
-   "adsh": "0000320335-26-000244",
-   "cik": 320335,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "5.02"
-   ],
-   "name": "GLOBE LIFE INC.  (GL, GL-PD)  (CIK 0000320335)",
-   "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/gl-20261229.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/0000320335-26-000244-index.htm"
-  },
-  {
-   "adsh": "0001999371-26-028632",
-   "cik": 63754,
+   "adsh": "0001193125-26-510730",
+   "cik": 1090012,
    "form": "8-K",
    "date": "2026-12-28",
    "items": [
     "5.02"
    ],
-   "name": "MCCORMICK & CO INC  (MKC, MKC-V)  (CIK 0000063754)",
-   "url": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/mkcv_8k-122226.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/63754/000199937126028632/0001999371-26-028632-index.htm"
+   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-509243",
+   "cik": 1050446,
+   "form": "8-K",
+   "date": "2026-12-28",
+   "items": [
+    "7.01",
+    "8.01"
+   ],
+   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
   },
   {
    "adsh": "0001628280-26-081268",
@@ -569,31 +543,6 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/nws-20261223.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000289/0001564708-26-000289-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-510730",
-   "cik": 1090012,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "5.02"
-   ],
-   "name": "DEVON ENERGY CORP/DE  (DVN)  (CIK 0001090012)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/d210109d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1090012/000119312526510730/0001193125-26-510730-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-509243",
-   "cik": 1050446,
-   "form": "8-K",
-   "date": "2026-12-28",
-   "items": [
-    "7.01",
-    "8.01"
-   ],
-   "name": "Strategy Inc  (MSTR, STRC, STRD, STRF, STRK)  (CIK 0001050446)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/0001193125-26-509243-index.htm"
   },
   {
    "adsh": "0001104659-26-140715",
@@ -1145,24 +1094,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 579,
+    "ok": 585,
     "fail": 2,
-    "last_ok": "30 Dec 18:47"
+    "last_ok": "30 Dec 19:02"
    },
    "Yahoo prices": {
-    "ok": 141,
+    "ok": 142,
     "fail": 0,
-    "last_ok": "30 Dec 18:46"
+    "last_ok": "30 Dec 19:02"
    },
    "Google News": {
-    "ok": 2860,
-    "fail": 240,
-    "last_ok": "30 Dec 18:47"
+    "ok": 2880,
+    "fail": 243,
+    "last_ok": "30 Dec 19:02"
    },
    "Fed feed": {
-    "ok": 147,
+    "ok": 148,
     "fail": 1,
-    "last_ok": "30 Dec 18:47"
+    "last_ok": "30 Dec 19:02"
    },
    "Telegram": {
     "ok": 19,
