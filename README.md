@@ -214,3 +214,19 @@ last close (pre-market and after-hours included); military alerts add the strike
   directors, unit heads, appointments and pay changes are skipped.
 - **Government and regulation headlines** (DOE, EPA, FERC, FCC, executive orders, proposed rules, tax credits,
   Medicare/CMS, bills passing) count as company news.
+
+## Polymarket war-market watch (forward test, FYI only)
+
+`polymarket_watch.py` runs with the news scan (at most every ~30 minutes, day and night). It checks open
+Polymarket markets on US military action (strikes, invasions, and "ceasefire continues" markets, where betting
+"No" means fighting resumes) and sends a silent FYI when 2+ of these fire in the last 24 hours:
+
+- **Surge:** 8+ new or dormant wallets betting that way ($200+), and 3x their daily average of the prior 6 days
+- **Big cheap bet:** a new or dormant wallet bets $2,000+ at an average price of 20c or less
+- **New-wallet cluster:** 3+ brand-new wallets created within 6 hours of each other, each betting $500+
+
+New = first Polymarket activity under 7 days before the bet and 80%+ of its bets on that country.
+Dormant = 14+ days old, 30 or fewer past actions, none in the 14 days before the bet.
+Based on the tracker's Research log (rows 16-20): fired before the Iran (Feb 2026) and Cuba (Dec 2026) strikes,
+sometimes early (Venezuela, Iran Jan 2026), about 1 false alarm per 20 markets. Not a trade signal.
+State is kept in `pm_state.json`.

@@ -57,6 +57,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
         run: python news_scan.py
+      - name: Polymarket war-market watch (every ~30 min, FYI)
+        if: ${{ !cancelled() && inputs.mode != 'test' }}
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.mode == 'dry' && '1' || '' }}
+        run: python polymarket_watch.py
       - name: Collateral-drop scan (watch 10:00-15:14, confirm 15:15-16:30 New York)
         if: ${{ !cancelled() && inputs.mode != 'test' }}
         continue-on-error: true
@@ -103,5 +112,5 @@ jobs:
         run: |
           git config user.name "snapback-bot"
           git config user.email "snapback-bot@users.noreply.github.com"
-          git add state.json alerts_log.csv 2>/dev/null || true
+          git add state.json alerts_log.csv pm_state.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "state" && (git push || (git pull --rebase -X theirs && git push)))
