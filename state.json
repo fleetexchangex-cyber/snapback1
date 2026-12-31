@@ -1,9 +1,6 @@
 {
- "date": "2026-12-30",
- "price_alerted": {
-  "OKTA": 7.51,
-  "SKYD": -7.03
- },
+ "date": "2026-12-31",
+ "price_alerted": {},
  "filings_seen": [
   "0001964738-26-000061",
   "0001628280-26-075724",
@@ -1201,8 +1198,8 @@
     "update": false
    }
   ],
-  "day": "2026-12-30",
-  "count": 1
+  "day": "2026-12-31",
+  "count": 0
  },
  "silent_no_news": [
   {
@@ -1233,14 +1230,14 @@
     "last_ok": "30 Dec 23:46"
    },
    "Google News": {
-    "ok": 3349,
+    "ok": 3372,
     "fail": 284,
-    "last_ok": "31 Dec 02:05"
+    "last_ok": "31 Dec 07:00"
    },
    "Fed feed": {
-    "ok": 169,
+    "ok": 170,
     "fail": 2,
-    "last_ok": "31 Dec 02:39"
+    "last_ok": "31 Dec 07:00"
    },
    "Telegram": {
     "ok": 23,
