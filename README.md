@@ -227,6 +227,8 @@ Polymarket markets on US military action (strikes, invasions, and "ceasefire con
 
 New = first Polymarket activity under 7 days before the bet and 80%+ of its bets on that country.
 Dormant = 14+ days old, 30 or fewer past actions, none in the 14 days before the bet.
+Markets where escalation is already priced above 60% (up to 90%, e.g. the US-Iran ceasefire markets) are watched too,
+but only alert on a 5x surge plus a new-wallet cluster, labelled "already expected by the market".
 Based on the tracker's Research log (rows 16-20): fired before the Iran (Feb 2026) and Cuba (Dec 2026) strikes,
 sometimes early (Venezuela, Iran Jan 2026), about 1 false alarm per 20 markets. Not a trade signal.
 State is kept in `pm_state.json`.

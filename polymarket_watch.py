@@ -12,6 +12,7 @@ when 2+ of these fire in the last 24 hours:
   S3 cluster: 3+ brand-new wallets created within 6 hours of each other, each betting $500+ on "yes"
 fresh   = first Polymarket activity under 7 days before its bet, and 80%+ of its bets on this country
 sleeper = 14+ days old, 30 or fewer past actions, none in the 14 days before its bet
+Markets already pricing escalation above 60% (up to 90%) need a 5x surge AND a new-wallet cluster, and are labelled.
 """
 import json
 import os
@@ -71,7 +72,7 @@ def find_markets():
                     yes = float(json.loads(m["outcomePrices"])[oc.index("No" if inverse else "Yes")])
                 except Exception:
                     continue
-                if float(m.get("volume") or 0) < 100_000 or not 0.01 <= yes <= 0.6:
+                if float(m.get("volume") or 0) < 100_000 or not 0.01 <= yes <= 0.9:
                     continue
                 seen[m["conditionId"]] = {"q": ques, "yes": yes, "slug": e.get("slug", ""), "side": "No" if inverse else "Yes"}
     return seen
@@ -162,7 +163,8 @@ def check(cond, m, cache, now):
             if kind == "fresh" and b["usd"] >= 500 and info and info["first"]:
                 newborn.append(info["first"])
     base = sum(daily[1:]) / 6
-    s1 = daily[0] >= 8 and daily[0] >= 3 * max(1, base)
+    hot = m["yes"] > 0.6   # escalation already expected: hot news brings new wallets anyway, so ask for more
+    s1 = daily[0] >= 8 and daily[0] >= (5 if hot else 3) * max(1, base)
     newborn.sort()
     s3 = any(sum(1 for t in newborn[i:] if t < newborn[i] + 6 * 3600) >= 3 for i in range(len(newborn)))
     fired = [n for n, f in (("surge", s1), ("big cheap bet", bool(s2)), ("new-wallet cluster", s3)) if f]
@@ -190,6 +192,8 @@ def main():
               f"(avg {base:.1f}/day) | fired {fired}")
         if len(fired) < 2:
             continue
+        if m["yes"] > 0.6 and not ("surge" in fired and "new-wallet cluster" in fired):
+            continue   # already-expected market: only a 5x surge plus a new-wallet cluster counts
         prev = alerted.get(cond)
         if prev and now - prev["t"] < D and daily[0] < 1.5 * prev["n"]:
             continue
@@ -200,6 +204,7 @@ def main():
             f"Betting on: '{m['side']}'" + (" (= the ceasefire breaks)" if m["side"] == "No" else "") +
             f", price now {m['yes'] * 100:.0f}c (market's odds)",
             f"Signals: {', '.join(fired)}",
+            *(["ALREADY EXPECTED BY THE MARKET (odds above 60%): the move may be partly priced in"] if m["yes"] > 0.6 else []),
             f"New or dormant wallets betting that way in the last 24h: {daily[0]} (normal {base:.1f} a day)",
         ]
         if big:
