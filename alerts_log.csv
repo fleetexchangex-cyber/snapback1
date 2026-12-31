@@ -151,3 +151,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-31T20:17:30+00:00,2026-12-31 21:17,LRCX,Options calls,regular,,172.58,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
 2026-12-31T20:17:30+00:00,2026-12-31 21:17,SMCI,Options calls,regular,,25.745,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
 2026-12-31T20:17:30+00:00,2026-12-31 21:17,KLAC,Options calls,regular,,134.225,FYI,FYI | SNAPBACK OPTIONS - unusual short-dated options today (end-of-day list)
+2026-12-31T21:32:13+00:00,2026-12-31 22:32,AON,SEC filing,post,,324.77,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
