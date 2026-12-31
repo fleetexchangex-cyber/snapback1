@@ -80,7 +80,7 @@ CATS = {
         "reverse. No backtest for reopenings yet."),
     "Sanctions / tariffs / export controls": (True,
         ["tariff OR tariffs announced", "sanctions OR export controls OR chip ban", "China Taiwan"],
-        r"(tariffs?|sanction(s|ed)?|export (control|ban|curbs|restriction|bill|rules?)|entity list|chip (ban|bill|export)|chips act|"
+        r"(tariffs?|import dut(y|ies)|sanction(s|ed)?|export (control|ban|curbs|restriction|bill|rules?)|entity list|chip (ban|bill|export)|chips act|"
         r"rare earths?|trade war|blockade|taiwan strait|import ban|retaliat)",
         ["NVDA", "AMD", "AVGO", "QCOM", "AMAT", "LRCX", "KLAC", "TSM", "AAPL", "TSLA", "CAT", "DE", "WMT"],
         "Example: the 21-22 Dec chip export bill sent semis and AI hardware down 5-14% in a day."),
@@ -138,8 +138,16 @@ def similar(a, b):
     return j >= SAME_STORY or (len(a & b) >= 3 and j >= 0.2)
 
 
+def _stem(w):
+    for suf in ("ing", "ies", "es", "ed", "s"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)] + ("y" if suf == "ies" else "")
+    return w
+
+
 def words(title):
-    return {w for w in re.findall(r"[a-z0-9']+", title.lower()) if w not in STOP and len(w) > 2}
+    """Key words of a headline, lightly stemmed so 'imposes'/'impose' and 'tariffs'/'tariff' match."""
+    return {_stem(w) for w in re.findall(r"[a-z0-9']+", title.lower()) if w not in STOP and len(w) > 2}
 
 
 def outlet_of(source_text, title):
@@ -194,7 +202,7 @@ ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "s
               "closes strait", "blockade", "invades", "invasion")
 
 
-HEDGED = ("risk of", "avoid", "threat of", "threaten", "fear", "warn", "could", "might", "if ", "vow", "pulling punches",
+HEDGED = ("weigh", "consider", "mull", "options", "plans for", "review", "risk of", "avoid", "threat of", "threaten", "fear", "warn", "could", "might", "if ", "vow", "pulling punches",
           "would", "possible", "potential", "prepares for", "brace")
 REACTION = ("uneven support", "support for", "pulling punches", "lawmakers", "democrats", "republicans", " poll",
             "voters", "split over", "divided over", " backs ", "approval", "protest", "reaction", "responds to criticism")
@@ -284,6 +292,19 @@ def clusters(items):
     return [m[0] for m in merged]
 
 
+# company short names that are also everyday words ("national security team" is not Atlassian)
+COMMON_NAMES = {"team", "target", "visa", "block", "match", "best", "global", "general", "united", "public",
+                "american", "national", "first", "energy", "power", "solar", "health", "southern", "dollar",
+                "williams", "baker", "ross", "ralph", "realty", "booking", "progressive", "public storage"}
+# commodities in a tariff headline: the stocks most exposed
+COMMODITY = {"copper": ["FCX", "SCCO"], "steel": ["NUE", "STLD", "CLF"], "aluminum": ["AA", "CENX"],
+             "aluminium": ["AA", "CENX"], "lumber": ["WY", "LPX"], "solar": ["FSLR", "ENPH"],
+             "pharmaceutical": ["LLY", "PFE", "MRK", "JNJ"], "drug": ["LLY", "PFE", "MRK", "JNJ"],
+             "semiconductor": ["NVDA", "AMD", "AVGO", "TSM", "INTC"], "chip": ["NVDA", "AMD", "AVGO", "TSM", "INTC"],
+             "auto": ["GM", "F", "TSLA", "STLA"], "car": ["GM", "F", "TSLA", "STLA"], "vehicle": ["GM", "F", "TSLA", "STLA"],
+             "oil": ["XOM", "CVX", "USO"], "rare earth": ["MP"], "uranium": ["CCJ"], "lithium": ["ALB"]}
+
+
 def name_map():
     m = {}
     try:
@@ -293,7 +314,7 @@ def name_map():
     for t, n in zip(uni.ticker, uni.name):
         short = re.sub(r"\b(inc|corp|corporation|co|company|plc|ltd|holdings|group|the|class [a-c]|n\.v\.|s\.a\.)\b\.?",
                        "", str(n), flags=re.I).strip(" ,.&")
-        if len(short) >= 4:
+        if len(short) >= 4 and short.lower() not in COMMON_NAMES:
             m[short.lower()] = t
     m.update({"google": "GOOGL", "alphabet": "GOOGL", "facebook": "META", "meta": "META", "tesla": "TSLA",
               "apple": "AAPL", "amazon": "AMZN", "nvidia": "NVDA", "intel": "INTC", "boeing": "BA",
@@ -397,17 +418,21 @@ def main():
             if len(outlets) < MIN_SOURCES and not any(x.get("official") for x in g):
                 continue
             w = set().union(*(words(x["title"]) for x in g))
-            ents = set().union(*(entities(x["title"]) for x in g))
+            per = [entities(x["title"]) for x in g]
+            ents = set().union(*per)
+            # entities that run through the story (in half or more of its headlines); a country named in one side
+            # headline ("...and bans Chinese cars") must not tie the story to an older one about that country
+            core = {e for e in ents if sum(e in p for p in per) >= max(1, len(per) / 2)}
             if any(similar(w, s) for s in sent_words):
                 continue
             if any(similar(w, c[4]) and c[1] == cat for c in candidates):
                 continue
             escal, _ = escalation(g)
             recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
-            same = [s for s in recent if ents & set(s.get("ents", []))]
+            same = [s for s in recent if core & set(s.get("ents", []))]
             if same and (not escal or any(s.get("update") for s in same)):
                 continue   # same story; only one escalation update per 12 hours gets through
-            candidates.append((loud, cat, g, outlets, w, exposed, note, ents))
+            candidates.append((loud, cat, g, outlets, w, exposed, note, core))
     candidates.sort(key=lambda c: (not c[0], -len(c[3])))
     for loud, cat, g, outlets, w, exposed, note, ents in candidates:
         if ns["count"] >= MAX_PER_DAY:
@@ -433,6 +458,13 @@ def main():
             same = [s for s in recent if ents & set(s.get("ents", []))]
             if same and (not escal or any(s.get("update") for s in same)):
                 continue
+        if cat == "Sanctions / tariffs / export controls":
+            text = " ".join(titles).lower()
+            hit = [t for k, v in COMMODITY.items() if re.search(r"\b" + k + r"s?\b", text) for t in v]
+            if hit:
+                exposed = list(dict.fromkeys(hit))   # a copper tariff moves miners, not the default chip list
+                if not any(k in text for k in ("chip", "semiconductor")):
+                    note = ""
         tick = list(dict.fromkeys(named + exposed))[:10]
         is_update, esc_hits = escalation(g)
         prior = [s for s in ns["sent"] if s["cat"] == cat and set(s.get("ents", [])) & ents
