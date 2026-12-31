@@ -127,3 +127,10 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-30T21:46:53+00:00,2026-12-30 22:46,APO,SEC filing,post,,114.14,PRIORITY,PRIORITY | SNAPBACK ALERT - SEC FILING
 2026-12-31T09:32:27+00:00,2026-12-31 10:32,FCX,Pre-market up,pre,13.69,56.88,PRIORITY,PRIORITY | SNAPBACK ALERT - PRICE MOVE PRE-MARKET
 2026-12-31T10:02:21+00:00,2026-12-31 11:02,MSTR,Pre-market up,pre,7.19,66.91,FYI,FYI | SNAPBACK ALERT - PRICE MOVE PRE-MARKET
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,MSTR,Options (hourly) calls,regular,,66.04,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,FCX,Options (hourly) calls,regular,,56.81,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,INTC,Options (hourly) calls,regular,,55.91,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,MSTR,Options (hourly) puts,regular,,66.04,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,COIN,Options (hourly) puts,regular,,96.2309,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,LRCX,Options (hourly) calls,regular,,173.613,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T15:34:56+00:00,2026-12-31 16:34,LRCX,Options (hourly) puts,regular,,173.613,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
