@@ -418,7 +418,9 @@
   "post:2026-12-29": {},
   "pre:2026-12-30": {},
   "post:2026-12-30": {},
-  "pre:2026-12-31": {}
+  "pre:2026-12-31": {
+   "FCX": 13.69
+  }
  },
  "no_news": {},
  "groups_alerted": {
@@ -1220,34 +1222,34 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 716,
+    "ok": 722,
     "fail": 2,
-    "last_ok": "31 Dec 10:16"
+    "last_ok": "31 Dec 10:32"
    },
    "Yahoo prices": {
-    "ok": 164,
+    "ok": 165,
     "fail": 0,
-    "last_ok": "31 Dec 10:16"
+    "last_ok": "31 Dec 10:32"
    },
    "Google News": {
-    "ok": 3417,
+    "ok": 3442,
     "fail": 285,
-    "last_ok": "31 Dec 10:17"
+    "last_ok": "31 Dec 10:32"
    },
    "Fed feed": {
-    "ok": 172,
+    "ok": 173,
     "fail": 2,
-    "last_ok": "31 Dec 10:17"
+    "last_ok": "31 Dec 10:32"
    },
    "Telegram": {
-    "ok": 23,
+    "ok": 24,
     "fail": 0,
-    "last_ok": "31 Dec 02:05"
+    "last_ok": "31 Dec 10:32"
    },
    "Yahoo news": {
-    "ok": 16,
+    "ok": 17,
     "fail": 0,
-    "last_ok": "30 Dec 22:46"
+    "last_ok": "31 Dec 10:32"
    }
   }
  }
