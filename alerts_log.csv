@@ -142,3 +142,4 @@ time_utc,time_stockholm,ticker,alert,session,move_pct,price,tier,headline
 2026-12-31T17:34:49+00:00,2026-12-31 18:34,KLAC,Options (hourly) calls,regular,,133.395,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
 2026-12-31T18:33:30+00:00,2026-12-31 19:33,LITE,Options (hourly) puts,regular,,606.43,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
 2026-12-31T18:33:30+00:00,2026-12-31 19:33,SMCI,Options (hourly) calls,regular,,25.41,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
+2026-12-31T19:32:46+00:00,2026-12-31 20:32,COIN,Options (hourly) calls,regular,,93.63,FYI,FYI | SNAPBACK OPTIONS - NEW unusual short-dated options (during the day)
