@@ -472,74 +472,10 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/nws-20261229.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/0001564708-26-000291-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-515311",
-   "cik": 40987,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "1.01",
-    "9.01"
-   ],
-   "name": "GENUINE PARTS CO  (GPC)  (CIK 0000040987)",
-   "url": "https://www.sec.gov/Archives/edgar/data/40987/000119312526515311/d183714d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/40987/000119312526515311/0001193125-26-515311-index.htm"
-  },
-  {
-   "adsh": "0001193125-26-515218",
-   "cik": 798354,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "5.02"
-   ],
-   "name": "FISERV INC  (FISV)  (CIK 0000798354)",
-   "url": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/d203178d8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/0001193125-26-515218-index.htm"
-  },
-  {
-   "adsh": "0001104659-26-141492",
-   "cik": 1013871,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "7.01",
-    "8.01",
-    "9.01"
-   ],
-   "name": "NRG ENERGY, INC.  (NRG)  (CIK 0001013871)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/0001104659-26-141492-index.htm"
-  },
-  {
-   "adsh": "0000950142-26-003393",
-   "cik": 1858681,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "1.01",
-    "9.01"
-   ],
-   "name": "Apollo Global Management, Inc.  (APO, APOS)  (CIK 0001858681)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/0000950142-26-003393-index.htm"
-  },
-  {
-   "adsh": "0000922224-26-000056",
-   "cik": 922224,
-   "form": "8-K",
-   "date": "2026-12-30",
-   "items": [
-    "8.01"
-   ],
-   "name": "PPL Corp  (PPL, PPLC)  (CIK 0000922224)",
-   "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/ppl-20261230.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/0000922224-26-000056-index.htm"
   }
  ],
- "options_done": "2026-12-30",
- "collateral_done": "2026-12-30",
+ "options_done": "2026-12-31",
+ "collateral_done": "2026-12-31",
  "collateral": {},
  "collateral_watch": {
   "2026-12-28": [],
@@ -1141,29 +1077,29 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1013,
+    "ok": 1018,
     "fail": 2,
-    "last_ok": "31 Dec 21:03"
+    "last_ok": "31 Dec 21:17"
    },
    "Yahoo prices": {
-    "ok": 208,
+    "ok": 209,
     "fail": 0,
-    "last_ok": "31 Dec 21:02"
+    "last_ok": "31 Dec 21:16"
    },
    "Google News": {
-    "ok": 4409,
-    "fail": 332,
-    "last_ok": "31 Dec 21:02"
+    "ok": 4431,
+    "fail": 333,
+    "last_ok": "31 Dec 21:16"
    },
    "Fed feed": {
-    "ok": 217,
+    "ok": 218,
     "fail": 2,
-    "last_ok": "31 Dec 21:02"
+    "last_ok": "31 Dec 21:16"
    },
    "Telegram": {
-    "ok": 31,
+    "ok": 32,
     "fail": 0,
-    "last_ok": "31 Dec 20:32"
+    "last_ok": "31 Dec 21:17"
    },
    "Yahoo news": {
     "ok": 18,
