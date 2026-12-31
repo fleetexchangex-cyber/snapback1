@@ -414,25 +414,26 @@
   "0000950142-26-003393",
   "0000922224-26-000056",
   "0001564708-26-000292",
-  "0000072903-26-000195"
+  "0000072903-26-000195",
+  "0000050863-26-000199"
  ],
  "ext_alerted": {
-  "post:2026-12-29": {},
   "pre:2026-12-30": {},
   "post:2026-12-30": {},
   "pre:2026-12-31": {
    "FCX": 13.69,
    "MSTR": 7.19
-  }
+  },
+  "post:2026-12-31": {}
  },
  "no_news": {},
  "groups_alerted": {
-  "post:2026-12-29": [],
   "pre:2026-12-30": [],
   "regular:2026-12-30": [],
   "post:2026-12-30": [],
   "pre:2026-12-31": [],
-  "regular:2026-12-31": []
+  "regular:2026-12-31": [],
+  "post:2026-12-31": []
  },
  "filings_cache": [
   {
@@ -472,6 +473,18 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/nws-20261229.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/0001564708-26-000291-index.htm"
+  },
+  {
+   "adsh": "0000050863-26-000199",
+   "cik": 50863,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "5.02"
+   ],
+   "name": "INTEL CORP  (INTC)  (CIK 0000050863)",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/0000050863-26-000199-index.htm"
   },
   {
    "adsh": "0001193125-26-515311",
@@ -1295,24 +1308,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1046,
+    "ok": 1054,
     "fail": 2,
-    "last_ok": "31 Dec 22:01"
+    "last_ok": "31 Dec 22:16"
    },
    "Yahoo prices": {
-    "ok": 213,
+    "ok": 214,
     "fail": 0,
-    "last_ok": "31 Dec 22:01"
+    "last_ok": "31 Dec 22:16"
    },
    "Google News": {
-    "ok": 4520,
+    "ok": 4543,
     "fail": 336,
-    "last_ok": "31 Dec 22:02"
+    "last_ok": "31 Dec 22:17"
    },
    "Fed feed": {
-    "ok": 222,
+    "ok": 223,
     "fail": 2,
-    "last_ok": "31 Dec 22:02"
+    "last_ok": "31 Dec 22:17"
    },
    "Telegram": {
     "ok": 32,
