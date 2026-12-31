@@ -1176,10 +1176,33 @@
     ],
     "ents": [],
     "update": false
+   },
+   {
+    "ts": "2026-12-31T01:05:02.036040+00:00",
+    "cat": "Military / conflict",
+    "words": [
+     "considers",
+     "convenes",
+     "deceptive",
+     "fresh",
+     "inside",
+     "iran",
+     "major",
+     "meeting",
+     "round",
+     "strikes",
+     "trump",
+     "war",
+     "weighing"
+    ],
+    "ents": [
+     "iran"
+    ],
+    "update": false
    }
   ],
   "day": "2026-12-30",
-  "count": 0
+  "count": 1
  },
  "silent_no_news": [
   {
@@ -1200,9 +1223,9 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 695,
+    "ok": 701,
     "fail": 2,
-    "last_ok": "30 Dec 23:46"
+    "last_ok": "31 Dec 02:05"
    },
    "Yahoo prices": {
     "ok": 162,
@@ -1210,19 +1233,19 @@
     "last_ok": "30 Dec 23:46"
    },
    "Google News": {
-    "ok": 3326,
+    "ok": 3349,
     "fail": 261,
-    "last_ok": "30 Dec 23:47"
+    "last_ok": "31 Dec 02:05"
    },
    "Fed feed": {
-    "ok": 167,
+    "ok": 168,
     "fail": 2,
-    "last_ok": "30 Dec 23:32"
+    "last_ok": "31 Dec 02:05"
    },
    "Telegram": {
-    "ok": 22,
+    "ok": 23,
     "fail": 0,
-    "last_ok": "30 Dec 22:46"
+    "last_ok": "31 Dec 02:05"
    },
    "Yahoo news": {
     "ok": 16,
