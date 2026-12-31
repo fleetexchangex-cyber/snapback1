@@ -806,7 +806,8 @@
    "name": "ContextLogic Holdings Inc.",
    "cik": 2064307,
    "filed": "2026-12-30",
-   "status": "new"
+   "status": "not_ipo",
+   "first": "2026-09-30"
   }
  },
  "ipo_pending": {},
@@ -1289,24 +1290,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 913,
+    "ok": 921,
     "fail": 2,
-    "last_ok": "31 Dec 17:56"
+    "last_ok": "31 Dec 18:02"
    },
    "Yahoo prices": {
-    "ok": 195,
+    "ok": 196,
     "fail": 0,
-    "last_ok": "31 Dec 17:56"
+    "last_ok": "31 Dec 18:02"
    },
    "Google News": {
-    "ok": 4120,
+    "ok": 4143,
     "fail": 322,
-    "last_ok": "31 Dec 17:56"
+    "last_ok": "31 Dec 18:02"
    },
    "Fed feed": {
-    "ok": 204,
+    "ok": 205,
     "fail": 2,
-    "last_ok": "31 Dec 17:56"
+    "last_ok": "31 Dec 18:02"
    },
    "Telegram": {
     "ok": 28,
