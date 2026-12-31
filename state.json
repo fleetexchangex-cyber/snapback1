@@ -538,31 +538,6 @@
    "index": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/0000922224-26-000056-index.htm"
   },
   {
-   "adsh": "0001652044-26-000091",
-   "cik": 1652044,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "1.05"
-   ],
-   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
-  },
-  {
-   "adsh": "0001628280-26-081411",
-   "cik": 1069183,
-   "form": "8-K",
-   "date": "2026-12-29",
-   "items": [
-    "2.01",
-    "9.01"
-   ],
-   "name": "AXON ENTERPRISE, INC.  (AXON)  (CIK 0001069183)",
-   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/axon-20261222.htm",
-   "index": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/0001628280-26-081411-index.htm"
-  },
-  {
    "adsh": "0001564708-26-000290",
    "cik": 1564708,
    "form": "8-K",
@@ -1285,24 +1260,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 876,
+    "ok": 884,
     "fail": 2,
-    "last_ok": "31 Dec 16:47"
+    "last_ok": "31 Dec 17:02"
    },
    "Yahoo prices": {
-    "ok": 190,
+    "ok": 191,
     "fail": 0,
-    "last_ok": "31 Dec 16:46"
+    "last_ok": "31 Dec 17:01"
    },
    "Google News": {
-    "ok": 4013,
-    "fail": 314,
-    "last_ok": "31 Dec 16:46"
+    "ok": 4034,
+    "fail": 316,
+    "last_ok": "31 Dec 17:02"
    },
    "Fed feed": {
-    "ok": 199,
+    "ok": 200,
     "fail": 2,
-    "last_ok": "31 Dec 16:46"
+    "last_ok": "31 Dec 17:02"
    },
    "Telegram": {
     "ok": 27,
