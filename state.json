@@ -412,7 +412,9 @@
   "0001193125-26-515311",
   "0001193125-26-515218",
   "0000950142-26-003393",
-  "0000922224-26-000056"
+  "0000922224-26-000056",
+  "0001564708-26-000292",
+  "0000072903-26-000195"
  ],
  "ext_alerted": {
   "post:2026-12-29": {},
@@ -433,6 +435,31 @@
   "pre:2026-12-31": []
  },
  "filings_cache": [
+  {
+   "adsh": "0001564708-26-000292",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000292/nws-20261230.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000292/0001564708-26-000292-index.htm"
+  },
+  {
+   "adsh": "0000072903-26-000195",
+   "cik": 72903,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "7.01"
+   ],
+   "name": "XCEL ENERGY INC  (XEL, XELLL)  (CIK 0000072903)",
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/0000072903-26-000195-index.htm"
+  },
   {
    "adsh": "0001564708-26-000291",
    "cik": 1564708,
@@ -1245,24 +1272,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 758,
+    "ok": 764,
     "fail": 2,
-    "last_ok": "31 Dec 12:02"
+    "last_ok": "31 Dec 12:16"
    },
    "Yahoo prices": {
-    "ok": 171,
+    "ok": 172,
     "fail": 0,
-    "last_ok": "31 Dec 12:02"
+    "last_ok": "31 Dec 12:16"
    },
    "Google News": {
-    "ok": 3577,
-    "fail": 290,
-    "last_ok": "31 Dec 12:02"
+    "ok": 3599,
+    "fail": 291,
+    "last_ok": "31 Dec 12:17"
    },
    "Fed feed": {
-    "ok": 179,
+    "ok": 180,
     "fail": 2,
-    "last_ok": "31 Dec 12:02"
+    "last_ok": "31 Dec 12:17"
    },
    "Telegram": {
     "ok": 26,
