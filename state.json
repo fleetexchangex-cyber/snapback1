@@ -1275,14 +1275,14 @@
     "last_ok": "31 Dec 15:16"
    },
    "Google News": {
-    "ok": 3862,
+    "ok": 3885,
     "fail": 304,
-    "last_ok": "31 Dec 15:17"
+    "last_ok": "31 Dec 15:18"
    },
    "Fed feed": {
-    "ok": 192,
+    "ok": 193,
     "fail": 2,
-    "last_ok": "31 Dec 15:17"
+    "last_ok": "31 Dec 15:18"
    },
    "Telegram": {
     "ok": 26,
