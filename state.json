@@ -776,31 +776,6 @@
  "news": {
   "sent": [
    {
-    "ts": "2026-12-28T15:16:32.213539+00:00",
-    "cat": "Military / conflict",
-    "words": [
-     "americans",
-     "attack",
-     "celebrate",
-     "cuban",
-     "hail",
-     "island",
-     "launches",
-     "long",
-     "miami",
-     "military",
-     "strikes",
-     "targets",
-     "threatened",
-     "trump"
-    ],
-    "ents": [
-     "americans",
-     "cuban",
-     "miami"
-    ]
-   },
-   {
     "ts": "2026-12-28T18:16:43.092247+00:00",
     "cat": "Military / conflict",
     "words": [
@@ -1168,14 +1143,14 @@
     "last_ok": "01 Jan 16:16"
    },
    "Google News": {
-    "ok": 5320,
+    "ok": 5343,
     "fail": 365,
-    "last_ok": "01 Jan 16:16"
+    "last_ok": "01 Jan 16:25"
    },
    "Fed feed": {
-    "ok": 258,
+    "ok": 259,
     "fail": 2,
-    "last_ok": "01 Jan 16:16"
+    "last_ok": "01 Jan 16:25"
    },
    "Telegram": {
     "ok": 34,
