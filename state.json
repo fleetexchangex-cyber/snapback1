@@ -755,7 +755,7 @@
   }
  },
  "ipo_list_day": "2027-01-01",
- "scorecard_week": "2026-W52",
+ "scorecard_week": "2026-W53",
  "news": {
   "sent": [
    {
@@ -993,29 +993,29 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1407,
+    "ok": 1413,
     "fail": 2,
-    "last_ok": "01 Jan 21:46"
+    "last_ok": "01 Jan 22:01"
    },
    "Yahoo prices": {
-    "ok": 270,
+    "ok": 271,
     "fail": 0,
-    "last_ok": "01 Jan 21:46"
+    "last_ok": "01 Jan 22:01"
    },
    "Google News": {
-    "ok": 5875,
+    "ok": 5898,
     "fail": 385,
-    "last_ok": "01 Jan 21:47"
+    "last_ok": "01 Jan 22:02"
    },
    "Fed feed": {
-    "ok": 283,
+    "ok": 284,
     "fail": 2,
-    "last_ok": "01 Jan 21:47"
+    "last_ok": "01 Jan 22:02"
    },
    "Telegram": {
-    "ok": 34,
+    "ok": 35,
     "fail": 0,
-    "last_ok": "31 Dec 23:47"
+    "last_ok": "01 Jan 22:02"
    },
    "Yahoo news": {
     "ok": 19,
