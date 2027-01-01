@@ -654,7 +654,7 @@
  "options_seen": {
   "2027-01-01": []
  },
- "options_last_scan": "2027-01-01T13:32-05:00",
+ "options_last_scan": "2027-01-01T14:32-05:00",
  "ipo": {
   "FFM": {
    "name": "Fairmount Biotech Opportunities Corp.",
@@ -993,24 +993,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1363,
+    "ok": 1370,
     "fail": 2,
-    "last_ok": "01 Jan 20:16"
+    "last_ok": "01 Jan 20:35"
    },
    "Yahoo prices": {
-    "ok": 263,
+    "ok": 264,
     "fail": 0,
-    "last_ok": "01 Jan 20:16"
+    "last_ok": "01 Jan 20:31"
    },
    "Google News": {
-    "ok": 5721,
-    "fail": 378,
-    "last_ok": "01 Jan 20:16"
+    "ok": 5742,
+    "fail": 380,
+    "last_ok": "01 Jan 20:32"
    },
    "Fed feed": {
-    "ok": 276,
+    "ok": 277,
     "fail": 2,
-    "last_ok": "01 Jan 20:16"
+    "last_ok": "01 Jan 20:32"
    },
    "Telegram": {
     "ok": 34,
