@@ -1,5 +1,5 @@
 {
- "date": "2026-12-31",
+ "date": "2027-01-01",
  "price_alerted": {},
  "filings_seen": [
   "0001964738-26-000061",
@@ -1275,8 +1275,8 @@
     "update": false
    }
   ],
-  "day": "2026-12-31",
-  "count": 2
+  "day": "2027-01-01",
+  "count": 0
  },
  "silent_no_news": [
   {
@@ -1307,14 +1307,14 @@
     "last_ok": "31 Dec 23:46"
    },
    "Google News": {
-    "ok": 4722,
+    "ok": 4745,
     "fail": 342,
-    "last_ok": "01 Jan 02:51"
+    "last_ok": "01 Jan 07:33"
    },
    "Fed feed": {
-    "ok": 231,
+    "ok": 232,
     "fail": 2,
-    "last_ok": "01 Jan 02:51"
+    "last_ok": "01 Jan 07:33"
    },
    "Telegram": {
     "ok": 34,
