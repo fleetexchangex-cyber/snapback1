@@ -205,7 +205,13 @@ ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "s
 HEDGED = ("weigh", "consider", "mull", "options", "plans for", "review", "risk of", "avoid", "threat of", "threaten", "fear", "warn", "could", "might", "if ", "vow", "pulling punches",
           "would", "possible", "potential", "prepares for", "brace")
 REACTION = ("uneven support", "support for", "pulling punches", "lawmakers", "democrats", "republicans", " poll",
-            "voters", "split over", "divided over", " backs ", "approval", "protest", "reaction", "responds to criticism")
+            "voters", "split over", "divided over", " backs ", "approval", "protest", "reaction", "responds to criticism",
+            # a side defending or denying, not a new military action (kept narrow on purpose: "strikes in
+            # self-defense" or "denies ceasefire request" must still count, so no bare "defense"/"denies")
+            "strictly for defense", "strictly for defence", "only for defense", "only for defence",
+            "for defensive purposes", "purely defensive", "rejects claims", "rejects accusations", "rejects us claims",
+            "rejects u.s. claims", "dismisses claims", "claims ridiculous", "completely ridiculous", "baseless claims",
+            "denies that", "denies it ")
 
 
 def escalation(g):
@@ -322,11 +328,30 @@ def name_map():
     return m
 
 
+INTEL_SPY = re.compile(r"\b(us|u\.s\.|american|israeli|military|pentagon|western|ukrainian|russian|british|uk|"
+                       r"defen[cs]e|classified|secret|new|leaked|allied|iranian|chinese)\s+intel\b"
+                       r"|\bintel\s+(officials?|reports?|agenc(y|ies)|community|chiefs?|assessments?|sources?|"
+                       r"suggests?|shows?|says|indicates?|briefing|failure|sharing)\b", re.I)
+INTEL_CO = re.compile(r"\bIntel(\s+(corp|shares?|stock|chips?|ceo|foundry|earnings|inc)\b|'s\s+(chip|ceo|foundry|shares|stock|earnings))", re.I)
+
+
+def intel_company(titles):
+    """'Intel' the company, not 'intel' as in intelligence ("US intel says Iran...")."""
+    for t in titles:
+        if INTEL_CO.search(t):
+            return True
+        if re.search(r"\bIntel\b", t) and not INTEL_SPY.search(t):
+            return True
+    return False
+
+
 def named_tickers(titles, names):
     found = []
     text = " ".join(titles).lower()
     for n, t in names.items():
         if re.search(r"\b" + re.escape(n) + r"\b", text) and t not in found:
+            if n == "intel" and not intel_company(titles):
+                continue
             found.append(t)
     return found[:8]
 
