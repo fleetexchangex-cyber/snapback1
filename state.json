@@ -652,26 +652,9 @@
   "2026-12-31": []
  },
  "options_seen": {
-  "2026-12-31": [
-   "MSTR|calls",
-   "FCX|calls",
-   "INTC|calls",
-   "MSTR|puts",
-   "COIN|puts",
-   "LRCX|calls",
-   "LRCX|puts",
-   "MRNA|calls",
-   "UBER|calls",
-   "QCOM|calls",
-   "NXPI|calls",
-   "LITE|calls",
-   "KLAC|calls",
-   "LITE|puts",
-   "SMCI|calls",
-   "COIN|calls"
-  ]
+  "2027-01-01": []
  },
- "options_last_scan": "2026-12-31T14:32-05:00",
+ "options_last_scan": "2027-01-01T10:32-05:00",
  "ipo": {
   "FFM": {
    "name": "Fairmount Biotech Opportunities Corp.",
@@ -1133,24 +1116,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1257,
+    "ok": 1264,
     "fail": 2,
-    "last_ok": "01 Jan 16:16"
+    "last_ok": "01 Jan 16:34"
    },
    "Yahoo prices": {
-    "ok": 246,
+    "ok": 247,
     "fail": 0,
-    "last_ok": "01 Jan 16:16"
+    "last_ok": "01 Jan 16:31"
    },
    "Google News": {
-    "ok": 5343,
-    "fail": 365,
-    "last_ok": "01 Jan 16:25"
+    "ok": 5365,
+    "fail": 366,
+    "last_ok": "01 Jan 16:32"
    },
    "Fed feed": {
-    "ok": 259,
+    "ok": 260,
     "fail": 2,
-    "last_ok": "01 Jan 16:25"
+    "last_ok": "01 Jan 16:32"
    },
    "Telegram": {
     "ok": 34,
