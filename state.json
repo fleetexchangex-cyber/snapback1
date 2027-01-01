@@ -969,10 +969,68 @@
      "jan"
     ],
     "update": false
+   },
+   {
+    "ts": "2027-01-01T22:02:04.742313+00:00",
+    "cat": "Military / conflict",
+    "words": [
+     "'defensive'",
+     "abc",
+     "addres",
+     "agency",
+     "attack",
+     "base",
+     "bomb",
+     "brief",
+     "built",
+     "but",
+     "castro",
+     "chief",
+     "congres",
+     "cuba",
+     "cuban",
+     "defense",
+     "defensive",
+     "dron",
+     "drone",
+     "evidence",
+     "fear",
+     "first",
+     "had",
+     "imminent",
+     "intel",
+     "justify",
+     "little",
+     "made",
+     "make",
+     "military",
+     "news",
+     "outline",
+     "plann",
+     "press",
+     "programme",
+     "provide",
+     "purely",
+     "since",
+     "site",
+     "spy",
+     "strictly",
+     "strik",
+     "suggest",
+     "target",
+     "tour",
+     "trump",
+     "use",
+     "were"
+    ],
+    "ents": [
+     "cuba"
+    ],
+    "update": false
    }
   ],
   "day": "2027-01-01",
-  "count": 0
+  "count": 1
  },
  "silent_no_news": [
   {
@@ -993,29 +1051,29 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1431,
+    "ok": 1437,
     "fail": 2,
-    "last_ok": "01 Jan 22:46"
+    "last_ok": "01 Jan 23:02"
    },
    "Yahoo prices": {
-    "ok": 274,
+    "ok": 275,
     "fail": 0,
-    "last_ok": "01 Jan 22:46"
+    "last_ok": "01 Jan 23:02"
    },
    "Google News": {
-    "ok": 5966,
+    "ok": 5989,
     "fail": 386,
-    "last_ok": "01 Jan 22:47"
+    "last_ok": "01 Jan 23:02"
    },
    "Fed feed": {
-    "ok": 287,
+    "ok": 288,
     "fail": 2,
-    "last_ok": "01 Jan 22:47"
+    "last_ok": "01 Jan 23:02"
    },
    "Telegram": {
-    "ok": 35,
+    "ok": 36,
     "fail": 0,
-    "last_ok": "01 Jan 22:02"
+    "last_ok": "01 Jan 23:02"
    },
    "Yahoo news": {
     "ok": 19,
