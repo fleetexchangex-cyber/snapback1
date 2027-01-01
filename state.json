@@ -449,6 +449,197 @@
    "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
    "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000292/nws-20261230.htm",
    "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000292/0001564708-26-000292-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-516370",
+   "cik": 315293,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "5.02",
+    "9.01"
+   ],
+   "name": "Aon plc  (AON)  (CIK 0000315293)",
+   "url": "https://www.sec.gov/Archives/edgar/data/315293/000119312526516370/d213151d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/315293/000119312526516370/0001193125-26-516370-index.htm"
+  },
+  {
+   "adsh": "0000072903-26-000195",
+   "cik": 72903,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "7.01"
+   ],
+   "name": "XCEL ENERGY INC  (XEL, XELLL)  (CIK 0000072903)",
+   "url": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/xel-20261230.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/72903/000007290326000195/0000072903-26-000195-index.htm"
+  },
+  {
+   "adsh": "0000050863-26-000199",
+   "cik": 50863,
+   "form": "8-K",
+   "date": "2026-12-31",
+   "items": [
+    "5.02"
+   ],
+   "name": "INTEL CORP  (INTC)  (CIK 0000050863)",
+   "url": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/intc-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/50863/000005086326000199/0000050863-26-000199-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000291",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/nws-20261229.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000291/0001564708-26-000291-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-515311",
+   "cik": 40987,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "name": "GENUINE PARTS CO  (GPC)  (CIK 0000040987)",
+   "url": "https://www.sec.gov/Archives/edgar/data/40987/000119312526515311/d183714d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/40987/000119312526515311/0001193125-26-515311-index.htm"
+  },
+  {
+   "adsh": "0001193125-26-515218",
+   "cik": 798354,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "5.02"
+   ],
+   "name": "FISERV INC  (FISV)  (CIK 0000798354)",
+   "url": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/d203178d8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/798354/000119312526515218/0001193125-26-515218-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-141492",
+   "cik": 1013871,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "7.01",
+    "8.01",
+    "9.01"
+   ],
+   "name": "NRG ENERGY, INC.  (NRG)  (CIK 0001013871)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/tm2632852d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1013871/000110465926141492/0001104659-26-141492-index.htm"
+  },
+  {
+   "adsh": "0000950142-26-003393",
+   "cik": 1858681,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "name": "Apollo Global Management, Inc.  (APO, APOS)  (CIK 0001858681)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/eh260871525_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1858681/000095014226003393/0000950142-26-003393-index.htm"
+  },
+  {
+   "adsh": "0000922224-26-000056",
+   "cik": 922224,
+   "form": "8-K",
+   "date": "2026-12-30",
+   "items": [
+    "8.01"
+   ],
+   "name": "PPL Corp  (PPL, PPLC)  (CIK 0000922224)",
+   "url": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/ppl-20261230.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/922224/000092222426000056/0000922224-26-000056-index.htm"
+  },
+  {
+   "adsh": "0001652044-26-000091",
+   "cik": 1652044,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.05"
+   ],
+   "name": "Alphabet Inc.  (GOOG, GOOGL, GOOGM, GOOGN)  (CIK 0001652044)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/0001652044-26-000091-index.htm"
+  },
+  {
+   "adsh": "0001628280-26-081411",
+   "cik": 1069183,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "2.01",
+    "9.01"
+   ],
+   "name": "AXON ENTERPRISE, INC.  (AXON)  (CIK 0001069183)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/axon-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026081411/0001628280-26-081411-index.htm"
+  },
+  {
+   "adsh": "0001564708-26-000290",
+   "cik": 1564708,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "8.01",
+    "9.01"
+   ],
+   "name": "NEWS CORP  (NWS, NWSA, NWSLL)  (CIK 0001564708)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/nws-20261224.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000290/0001564708-26-000290-index.htm"
+  },
+  {
+   "adsh": "0001145197-26-000231",
+   "cik": 1145197,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.01",
+    "9.01"
+   ],
+   "name": "INSULET CORP  (PODD)  (CIK 0001145197)",
+   "url": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/podd-20261222.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/1145197/000114519726000231/0001145197-26-000231-index.htm"
+  },
+  {
+   "adsh": "0001104659-26-141180",
+   "cik": 866374,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "1.01",
+    "2.03",
+    "9.01"
+   ],
+   "name": "FLEX LTD.  (FLEX)  (CIK 0000866374)",
+   "url": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/tm2632564d1_8k.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/866374/000110465926141180/0001104659-26-141180-index.htm"
+  },
+  {
+   "adsh": "0000320335-26-000244",
+   "cik": 320335,
+   "form": "8-K",
+   "date": "2026-12-29",
+   "items": [
+    "5.02"
+   ],
+   "name": "GLOBE LIFE INC.  (GL, GL-PD)  (CIK 0000320335)",
+   "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/gl-20261229.htm",
+   "index": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/0000320335-26-000244-index.htm"
   }
  ],
  "options_done": "2026-12-31",
@@ -1018,24 +1209,24 @@
  "feed_health": {
   "2026-W53": {
    "SEC": {
-    "ok": 1169,
+    "ok": 1175,
     "fail": 2,
-    "last_ok": "01 Jan 12:16"
+    "last_ok": "01 Jan 12:32"
    },
    "Yahoo prices": {
-    "ok": 230,
+    "ok": 231,
     "fail": 0,
-    "last_ok": "01 Jan 12:16"
+    "last_ok": "01 Jan 12:32"
    },
    "Google News": {
-    "ok": 4972,
+    "ok": 4995,
     "fail": 345,
-    "last_ok": "01 Jan 12:16"
+    "last_ok": "01 Jan 12:32"
    },
    "Fed feed": {
-    "ok": 242,
+    "ok": 243,
     "fail": 2,
-    "last_ok": "01 Jan 12:16"
+    "last_ok": "01 Jan 12:32"
    },
    "Telegram": {
     "ok": 34,
