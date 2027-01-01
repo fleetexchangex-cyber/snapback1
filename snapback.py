@@ -383,7 +383,10 @@ def headlines(name, ticker, n=4):
 
 
 DEPART = ("resign", "retire", "step down", "stepping down", "will depart", "departure of", "no longer serve",
-          "terminated as", "has been terminated", "will leave", "leaving the company", "separation")
+          "terminated as", "has been terminated", "will leave", "leaving the company", "separation",
+          # companies often word an exit as a "transition" (Aon's CFO left effective immediately this way)
+          "transition from his role", "transition from her role", "transition from the role",
+          "will transition from", "cease to serve", "ceased to serve", "relinquish")
 # Only the top two jobs count. COO/President/unit heads leaving never moved stocks in the tracker.
 SENIOR = ("chief executive officer", "chief financial officer", "principal executive officer",
           "principal financial officer")
@@ -393,6 +396,10 @@ ABRUPT = ("effective immediately", "investigation", "misconduct", "violation", "
           "search for a successor", "leave of absence", "termination of employment", "was terminated")
 # weaker signs: also appear in employment-contract boilerplate ("may be terminated ... for cause")
 ABRUPT_WEAK = ("terminated", "for cause", "without cause", "personal reasons")
+# Pay and contract clauses that name a resignation without one happening ("the bonus will not be payable if ...
+# his resignation"): Aon's interim-CFO pay 8-K was sent as a sudden CFO exit
+CONTRACT_TERMS = (" if ", "in the event", "will not be payable", "payable", "entitled to", "eligible for",
+                  "severance", "offer letter", "agreement provides", "would be", "unless")
 # Signs of an orderly, planned handover
 PLANNED = ("retire", "retirement", "succession", "successor", "transition", "will continue to serve",
            "to accept another", "advisor", "adviser", "through the end of", "will remain")
@@ -421,7 +428,8 @@ def departure_kind(url):
     # The departure and the senior title must be in the same sentence, so "X retires; his team now
     # reports to the chief executive officer" does not count as a CEO leaving.
     hit = [sn for sn in re.split(r"\.\s+", section)
-           if any(d in sn for d in DEPART) and any(t in sn for t in SENIOR)]
+           if any(d in sn for d in DEPART) and any(t in sn for t in SENIOR)
+           and not any(c in sn for c in CONTRACT_TERMS)]
     if not hit:
         return None
     if any(a in section for a in ABRUPT):

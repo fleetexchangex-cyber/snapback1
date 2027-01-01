@@ -35,6 +35,7 @@ LOOKBACK_H = 2.0          # a story needs a headline this recent to be new
 CONFIRM_H = 12            # outlets confirming a story count if they reported within this many hours
 MIN_SOURCES = 2
 MAX_PER_DAY = 6
+ESC_GAP_H = 6             # at most one escalation update per story in this many hours
 SAME_STORY = 0.34
 STORY_MUTE_H = 72         # a story already sent stays muted this long, unless it escalates         # word overlap (Jaccard) at which two headlines are the same story
 
@@ -471,15 +472,22 @@ def main():
             # entities that run through the story (in half or more of its headlines); a country named in one side
             # headline ("...and bans Chinese cars") must not tie the story to an older one about that country
             core = {e for e in ents if sum(e in p for p in per) >= max(1, len(per) / 2)}
-            if any(similar(w, s) for s in sent_words):
+            escal, esc_hits = escalation(g)
+            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
+            same = [s for s in recent if core & set(s.get("ents", []))]
+            if escal and same:
+                # an escalation only counts if its headlines are newer than what was already sent on the story
+                last = max(pd.Timestamp(s["ts"]) for s in same)
+                escal = max(x["ts"] for x in esc_hits) > last
+            # a story worded like one already sent is a repeat, unless it escalated (the Iran strikes share most
+            # words with the earlier "Trump weighs Iran strikes" alert)
+            if not escal and any(similar(w, s) for s in sent_words):
                 continue
             if any(similar(w, c[4]) and c[1] == cat for c in candidates):
                 continue
-            escal, _ = escalation(g)
-            recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
-            same = [s for s in recent if core & set(s.get("ents", []))]
-            if same and (not escal or any(s.get("update") for s in same)):
-                continue   # same story; only one escalation update per 12 hours gets through
+            if same and (not escal or any(s.get("update") and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=ESC_GAP_H)
+                                          for s in same)):
+                continue   # same story; only one escalation update per ESC_GAP_H hours gets through
             candidates.append((loud, cat, g, outlets, w, exposed, note, core))
     candidates.sort(key=lambda c: (not c[0], -len(c[3])))
     for loud, cat, g, outlets, w, exposed, note, ents in candidates:
@@ -504,7 +512,8 @@ def main():
             recent = [s for s in ns["sent"] if s["cat"] == cat and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
             escal, _ = escalation(g)
             same = [s for s in recent if ents & set(s.get("ents", []))]
-            if same and (not escal or any(s.get("update") for s in same)):
+            if same and (not escal or any(s.get("update") and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=ESC_GAP_H)
+                                          for s in same)):
                 continue
         if cat == "Sanctions / tariffs / export controls":
             text = " ".join(titles).lower()
