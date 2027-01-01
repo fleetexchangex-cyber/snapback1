@@ -60,9 +60,12 @@ SKIP = ("opinion", "analysis:", "explainer", "what to know", "what we know", "he
 # category: (priority, google news queries, headline must match one of these, exposed tickers, note)
 CATS = {
     "Military / conflict": (True,
-        ["US strike OR strikes OR attack military", "war missile attack troops invasion"],
+        ["US strike OR strikes OR attack military", "war missile attack troops invasion",
+         # named hot spots get their own queries: a busy story (e.g. Cuba) can fill the generic ones
+         "Iran strikes OR explosions OR attack", "Israel strikes OR attack", "China Taiwan military",
+         "Venezuela OR Cuba OR Mexico US strike", "North Korea missile"],
         r"\b(strikes?|struck|attack(s|ed)?|missiles?|bomb(s|ed|ing)?|invad(es|ed|ing)|invasion|airstrikes?|"
-        r"war\b|troops|military operation|drone attack|shoots? down|declares? war)",
+        r"war\b|troops|military operation|drone attack|shoots? down|declares? war|explosions?|blasts?)",
         ["LMT", "NOC", "RTX", "GD", "XOM", "CVX", "USO", "DAL", "UAL", "CCL", "RCL", "GLD"],
         "Strike backtest (12 shocks 2017-2026, vs S&P 500): defence +2.0% on day 1 then flat; airlines -1.8% "
         "and kept falling (-1.5% more in 5 days); cruise -1.8% then flat; oil stocks +0.7% then faded. "
@@ -199,11 +202,15 @@ COMMON_CAPS = set("Missile Missiles Attack Attacks Strike Strikes War Drone Dron
                   "August September October November December New Breaking Update Live Report Reports Says Officials".split())
 ESCALATION = ("retaliat", "declares war", "ground troops", "ground invasion", "second wave", "new strikes",
               "fresh strikes", "more strikes", "launches attack on", "fires missiles", "shoots down", "nuclear",
-              "closes strait", "blockade", "invades", "invasion")
+              "closes strait", "blockade", "invades", "invasion", "launch strikes", "launches strikes",
+              "launched strikes", "launch major", "launches major", "launch fresh", "launches fresh", "resumes strikes",
+              "resumed strikes", "explosions hit", "explosions rock", "blasts hit", "blasts rock",
+              "air defenses activated", "air defences activated")
 
 
 HEDGED = ("weigh", "consider", "mull", "options", "plans for", "review", "risk of", "avoid", "threat of", "threaten", "fear", "warn", "could", "might", "if ", "vow", "pulling punches",
-          "would", "possible", "potential", "prepares for", "brace")
+          "would", "possible", "potential", "prepares for", "brace", "worries of", "worry", "nothing imminent",
+          "amid fears", "fears of", "concern")
 REACTION = ("uneven support", "support for", "pulling punches", "lawmakers", "democrats", "republicans", " poll",
             "voters", "split over", "divided over", " backs ", "approval", "protest", "reaction", "responds to criticism",
             # a side defending or denying, not a new military action (kept narrow on purpose: "strikes in
@@ -256,7 +263,7 @@ def entities(title):
 
 
 MILITARY_MATTERS = re.compile(
-    r"(\bu\.?s\.?\b|united states|american|pentagon|trump|nato|china|chinese|taiwan|iran|israel|saudi|gulf|"
+    r"(\bu\.?s\.?\b|united states|american|pentagon|trump|nato|china|chinese|taiwan|iran|tehran|israel|saudi|gulf|"
     r"hormuz|red sea|houthi|north korea|venezuela|cuba|declares? war|invad|invasion|nuclear)")
 ONGOING_ONLY = re.compile(r"\b(ukraine|ukrainian|kyiv|gaza|sudan|myanmar)\b")
 
@@ -269,13 +276,29 @@ def military_ok(title):
     return bool(MILITARY_MATTERS.search(low))
 
 
+# actors in almost every US headline: they must not tie two stories together ("Trump ... Cuba" vs "Trump ... Iran")
+GENERIC_ENTS = {"trump", "donald", "white", "house", "pentagon", "washington", "u.s", "u.s.", "usa", "america",
+                "american", "hegseth", "rubio", "vance", "congress", "senate", "cia", "centcom"}
+
+
+def story_ents(title):
+    return entities(title) - GENERIC_ENTS
+
+
+def core_ents(g):
+    per = [story_ents(x["title"]) for x in g]
+    return {p for p in set().union(*per) if sum(p in q for q in per) >= max(1, len(per) / 2)}
+
+
 def clusters(items):
     groups = []
     for it in sorted(items, key=lambda x: x["ts"]):
         w = words(it["title"])
-        e = entities(it["title"])
+        e = story_ents(it["title"])
         for g in groups:
-            ge = set().union(*(entities(x["title"]) for x in g))
+            # the story's own places: those in at least half its headlines. Using every place ever named let
+            # one bridging headline ("Did Iran supply Cuba with drones?") merge the Iran strikes into the Cuba story
+            ge = core_ents(g)
             if e and ge:   # both name a place/company: same story only if they share one
                 if e & ge:
                     g.append(it)
@@ -288,10 +311,10 @@ def clusters(items):
             groups.append([it])
     merged = []
     for g in groups:      # same category + same place/company = same story, however it is worded
-        e = set().union(*(entities(x["title"]) for x in g))
+        e = core_ents(g)
         for m in merged:
             if e & m[1]:
-                m[0].extend(g); m[1] |= e
+                m[0].extend(g); m[1] = core_ents(m[0])
                 break
         else:
             merged.append([g, e])
@@ -496,7 +519,10 @@ def main():
                  and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
         is_update = is_update and bool(prior)
         if is_update:
-            best = max(esc_hits, key=lambda x: x["outlet"] in ("Reuters", "AP", "Bloomberg"))
+            # newest escalation headline (wires first among the last hour's): the update is about what just happened
+            newest = max(x["ts"] for x in esc_hits)
+            best = max(esc_hits, key=lambda x: (x["ts"] > newest - pd.Timedelta(hours=1),
+                                                x["outlet"] in ("Reuters", "AP", "Bloomberg"), x["ts"]))
         lines = [f"NEWS: {cat.upper()}" + (" - ESCALATION UPDATE" if is_update else ""),
                  best["title"],
                  f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} "
