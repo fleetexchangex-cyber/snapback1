@@ -50,13 +50,23 @@ OUTLETS = {
     "the economist": "Economist", "nikkei asia": "Nikkei", "south china morning post": "SCMP",
     "stat": "STAT", "fierce pharma": "Fierce Pharma", "endpoints news": "Endpoints",
     "american banker": "American Banker", "oilprice.com": "OilPrice", "argus media": "Argus",
+    # energy and shipping trade press: the Hormuz tanker ban (2 Jan 2027) ran mostly here and was missed
+    "lloyd's list": "Lloyd's List", "tradewinds": "TradeWinds", "gcaptain": "gCaptain", "splash247": "Splash247",
+    "marine insight": "Marine Insight", "energynow.com": "EnergyNow", "kpler": "Kpler",
+    "rigzone": "Rigzone", "hellenic shipping news": "Hellenic Shipping News",
+    # Gulf and Israeli newsrooms that report regional attacks first
+    "the national": "The National", "gulf news": "Gulf News", "khaleej times": "Khaleej Times",
+    "arab news": "Arab News", "times of israel": "Times of Israel", "the jerusalem post": "Jerusalem Post",
+    "jerusalem post": "Jerusalem Post", "haaretz": "Haaretz", "the economic times": "Economic Times",
 }
 SKIP = ("opinion", "analysis:", "explainer", "what to know", "what we know", "here's what", "how to ",
         "why ", "what is", "what are", "?", "podcast", "live updates", "live:", "watch:", "video:",
         "could ", "might ", "may ", "would ", "considering", "weighs ", "mulls", "if ", "preview",
         "week ahead", "years ago", "anniversary", "recap", "lessons", "history of", "timeline",
         " | ", "test for", "what it means", "means for", "reactions", "react to", "hail ", "celebrate",
-        "condemn", "criticis", "criticiz", "defends", "praises", "slams", "warns of", "editorial", "column")
+        "condemn", "criticis", "criticiz", "defends", "praises", "slams", "warns of", "editorial", "column",
+        # roundups, not news: "Latest from Israel after Iran launches..." was sent as the escalation headline
+        "latest from", "latest developments", "latest on ", "live blog", "in pictures", "in photos")
 
 # category: (priority, google news queries, headline must match one of these, exposed tickers, note)
 CATS = {
