@@ -1256,10 +1256,40 @@
      "iran"
     ],
     "update": true
+   },
+   {
+    "ts": "2027-01-02T13:46:33.437782+00:00",
+    "cat": "Military / conflict",
+    "words": [
+     "alongside",
+     "capability",
+     "chief",
+     "eisenkot",
+     "exclusive",
+     "fate",
+     "focus",
+     "iran'",
+     "khamenei'",
+     "military",
+     "nuclear",
+     "pois",
+     "security",
+     "steer",
+     "strik",
+     "unclear",
+     "war"
+    ],
+    "ents": [
+     "eisenkot",
+     "exclusive",
+     "iran's",
+     "khamenei's"
+    ],
+    "update": false
    }
   ],
   "day": "2027-01-02",
-  "count": 1
+  "count": 2
  },
  "silent_no_news": [
   {
@@ -1290,19 +1320,19 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6191,
+    "ok": 6219,
     "fail": 393,
-    "last_ok": "02 Jan 14:31"
+    "last_ok": "02 Jan 14:47"
    },
    "Fed feed": {
-    "ok": 296,
+    "ok": 297,
     "fail": 2,
-    "last_ok": "02 Jan 14:31"
+    "last_ok": "02 Jan 14:47"
    },
    "Telegram": {
-    "ok": 38,
+    "ok": 39,
     "fail": 0,
-    "last_ok": "02 Jan 14:15"
+    "last_ok": "02 Jan 14:47"
    },
    "Yahoo news": {
     "ok": 19,
