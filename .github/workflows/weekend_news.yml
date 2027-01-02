@@ -1,0 +1,64 @@
+name: Snapback weekend news loop
+
+# GitHub's own scheduler delays or skips runs when it is busy (on 2 Jan 2027 the hourly weekend check ran once
+# in 7 hours, during the Iran strikes). So on weekends one long job checks the news every 15 minutes for up to
+# ~5h40m, then starts its own next run. The hourly schedule below only restarts the loop if the chain breaks;
+# while a loop runs, extra starts wait in the queue (GitHub keeps one) and take over when it ends.
+on:
+  schedule:
+    - cron: "7 * * * 0,6"        # weekends: restart the loop if it is not running
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write               # lets the loop start its own next run
+
+concurrency:
+  group: snapback              # same group as the other workflows: never two runs editing state.json at once
+  cancel-in-progress: false
+
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: News every 15 minutes until the week starts
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "snapback-bot"
+          git config user.email "snapback-bot@users.noreply.github.com"
+          is_weekend() {
+            d=$(date -u +%u); h=$(date -u +%H)
+            [ "$d" = 6 ] || [ "$d" = 7 ]          # Saturday and Sunday UTC (Monday 00:07 the weekday night schedule takes over)
+          }
+          save() {
+            git add state.json alerts_log.csv pm_state.json options_flags.csv 2>/dev/null || true
+            git diff --cached --quiet || (git commit -q -m "state (weekend news)" && (git push -q || (git pull -q --rebase -X theirs && git push -q)))
+          }
+          start=$(date +%s)
+          # first pass covers everything since the last saved state (at most 12 h), so a broken chain misses nothing
+          last=$(git log -1 --format=%ct -- state.json || echo "$start")
+          hours=$(( (start - last) / 3600 + 1 )); [ $hours -lt 2 ] && hours=2; [ $hours -gt 12 ] && hours=12
+          while is_weekend && [ $(( $(date +%s) - start )) -lt 20400 ]; do    # 5h40m
+            git pull -q --rebase -X theirs || true
+            timeout 360 python news_scan.py --hours $hours || echo "news scan failed"
+            timeout 480 python polymarket_watch.py || echo "polymarket watch failed"
+            save
+            hours=2
+            sleep 900
+          done
+          if is_weekend; then
+            gh workflow run weekend_news.yml --ref main -R "$GITHUB_REPOSITORY" || echo "could not start next loop"
+          fi
