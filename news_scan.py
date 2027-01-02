@@ -35,7 +35,7 @@ LOOKBACK_H = 2.0          # a story needs a headline this recent to be new
 CONFIRM_H = 12            # outlets confirming a story count if they reported within this many hours
 MIN_SOURCES = 2
 MAX_PER_DAY = 6
-ESC_GAP_H = 6             # at most one escalation update per story in this many hours
+ESC_GAP_H = 2             # at most one escalation update per story in this many hours (a war night moves fast)
 SAME_STORY = 0.34
 STORY_MUTE_H = 72         # a story already sent stays muted this long, unless it escalates         # word overlap (Jaccard) at which two headlines are the same story
 
@@ -232,10 +232,20 @@ REACTION = ("uneven support", "support for", "pulling punches", "lawmakers", "de
             "denies that", "denies it ")
 
 
+# an actual hit on energy infrastructure is always an escalation (the Ras Tanura / Ruwais attacks on 2 Jan 2027
+# were merged into the earlier tanker-ban story and muted as a repeat)
+ENERGY_HIT = re.compile(
+    r"(strik|struck|attack|hit|drone|missile|fire|blaze|explosion|blast|ablaze)\w*\b.{0,60}\b("
+    r"refiner|oil (site|facilit|field|terminal|port|plant|infrastructure)|petrochemical|pipeline|gas (field|plant|facilit)"
+    r"|lng (plant|terminal|facilit)|ras tanura|ruwais|abqaiq|fujairah|jubail|ras laffan|yanbu|khurais)"
+    r"|(refiner\w*|oil (site|facilit|field|terminal|port)\w*|petrochemical\w*|ras tanura|ruwais|abqaiq|fujairah|jubail"
+    r"|ras laffan|yanbu)\b.{0,40}\b(attacked|struck|hit|ablaze|on fire|targeted)")
+
+
 def escalation(g):
     """A real escalation: at least 2 different outlets use escalation words in their headlines, not hedged
     ("avoids risk of retaliation" is not an escalation)."""
-    hits = [x for x in g if any(k in x["title"].lower() for k in ESCALATION)
+    hits = [x for x in g if (any(k in x["title"].lower() for k in ESCALATION) or ENERGY_HIT.search(x["title"].lower()))
             and not any(h in x["title"].lower() for h in HEDGED)]
     return len({x["outlet"] for x in hits}) >= 2, hits
 
