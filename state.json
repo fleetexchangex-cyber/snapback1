@@ -1575,14 +1575,14 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6577,
+    "ok": 6605,
     "fail": 399,
-    "last_ok": "02 Jan 18:08"
+    "last_ok": "02 Jan 18:23"
    },
    "Fed feed": {
-    "ok": 310,
+    "ok": 311,
     "fail": 2,
-    "last_ok": "02 Jan 18:08"
+    "last_ok": "02 Jan 18:23"
    },
    "Telegram": {
     "ok": 41,
