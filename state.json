@@ -1541,10 +1541,68 @@
      "iran"
     ],
     "update": true
+   },
+   {
+    "ts": "2027-01-02T17:39:04.328336+00:00",
+    "cat": "Oil supply shock",
+    "words": [
+     "'ban'",
+     "among",
+     "arabia",
+     "attack",
+     "believ",
+     "biggest",
+     "crude",
+     "dock",
+     "energy",
+     "facility",
+     "fresh",
+     "gulf",
+     "halt",
+     "hit",
+     "hormuz",
+     "ignite",
+     "indian",
+     "iran",
+     "largest",
+     "miss",
+     "near",
+     "oil",
+     "oman",
+     "pipeline",
+     "ras",
+     "refinery",
+     "saudi",
+     "sea",
+     "seafarer",
+     "shipp",
+     "sinokor",
+     "strait",
+     "struck",
+     "supertanker",
+     "support",
+     "suspend",
+     "tanker",
+     "tanura",
+     "target",
+     "tension",
+     "terminal",
+     "threat",
+     "threaten",
+     "transit",
+     "turmoil",
+     "vlcc",
+     "widen"
+    ],
+    "ents": [
+     "iran",
+     "saudi arabia"
+    ],
+    "update": true
    }
   ],
   "day": "2027-01-02",
-  "count": 4
+  "count": 5
  },
  "silent_no_news": [
   {
@@ -1575,19 +1633,19 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6605,
+    "ok": 6633,
     "fail": 399,
-    "last_ok": "02 Jan 18:23"
+    "last_ok": "02 Jan 18:39"
    },
    "Fed feed": {
-    "ok": 311,
+    "ok": 312,
     "fail": 2,
-    "last_ok": "02 Jan 18:23"
+    "last_ok": "02 Jan 18:39"
    },
    "Telegram": {
-    "ok": 41,
+    "ok": 42,
     "fail": 0,
-    "last_ok": "02 Jan 18:08"
+    "last_ok": "02 Jan 18:39"
    },
    "Yahoo news": {
     "ok": 19,
