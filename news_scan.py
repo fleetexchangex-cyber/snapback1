@@ -34,7 +34,8 @@ import snapback as sb
 LOOKBACK_H = 2.0          # a story needs a headline this recent to be new
 CONFIRM_H = 12            # outlets confirming a story count if they reported within this many hours
 MIN_SOURCES = 2
-MAX_PER_DAY = 6
+MAX_PER_DAY = 6           # FYI alerts per New York day
+MAX_PRIORITY_PER_DAY = 25 # PRIORITY alerts: a war day needs more than 6 (2 Jan 2027 had 6 by the afternoon)
 ESC_GAP_H = 2             # at most one escalation update per story in this many hours (a war night moves fast)
 SAME_STORY = 0.34
 STORY_MUTE_H = 72         # a story already sent stays muted this long, unless it escalates         # word overlap (Jaccard) at which two headlines are the same story
@@ -64,9 +65,18 @@ SKIP = ("opinion", "analysis:", "explainer", "what to know", "what we know", "he
         "could ", "might ", "may ", "would ", "considering", "weighs ", "mulls", "if ", "preview",
         "week ahead", "years ago", "anniversary", "recap", "lessons", "history of", "timeline",
         " | ", "test for", "what it means", "means for", "reactions", "react to", "hail ", "celebrate",
-        "condemn", "criticis", "criticiz", "defends", "praises", "slams", "warns of", "editorial", "column",
+        # ("slams"/"defends" were removed: "missile slams into Tel Aviv", "hurricane slams Florida" are news)
+        "condemn", "criticis", "criticiz", "praises", "warns of", "editorial", "column",
         # roundups, not news: "Latest from Israel after Iran launches..." was sent as the escalation headline
         "latest from", "latest developments", "latest on ", "live blog", "in pictures", "in photos")
+
+SKIP_RE = re.compile("|".join(("" if not k[:1].isalnum() else r"(?<![a-z])") + re.escape(k) for k in SKIP))
+# ^ each skip phrase must start at a word boundary: "may " was matching "dismay ", "if " matched "Sharif "
+
+
+def skipped(low):
+    return bool(SKIP_RE.search(low))
+
 
 # category: (priority, google news queries, headline must match one of these, exposed tickers, note)
 CATS = {
@@ -76,7 +86,8 @@ CATS = {
          "Iran strikes OR explosions OR attack", "Israel strikes OR attack", "China Taiwan military",
          "Venezuela OR Cuba OR Mexico US strike", "North Korea missile"],
         r"\b(strikes?|struck|attack(s|ed)?|missiles?|bomb(s|ed|ing)?|invad(es|ed|ing)|invasion|airstrikes?|"
-        r"war\b|troops|military operation|drone attack|shoots? down|declares? war|explosions?|blasts?)",
+        r"war\b|troops|military operation|drones?|rockets?|shoots? down|declares? war|explosions?|blasts?|"
+        r"\bhits?\b|shell(s|ed|ing)|killed|casualties|intercept(s|ed|ion)?)",
         ["LMT", "NOC", "RTX", "GD", "XOM", "CVX", "USO", "DAL", "UAL", "CCL", "RCL", "GLD"],
         "Strike backtest (12 shocks 2017-2026, vs S&P 500): defence +2.0% on day 1 then flat; airlines -1.8% "
         "and kept falling (-1.5% more in 5 days); cruise -1.8% then flat; oil stocks +0.7% then faded. "
@@ -242,11 +253,29 @@ ENERGY_HIT = re.compile(
     r"|ras laffan|yanbu)\b.{0,40}\b(attacked|struck|hit|ablaze|on fire|targeted)")
 
 
+def esc_pos(low):
+    """Position of the first escalation word/phrase in a lower-case headline, or None."""
+    pos = [low.find(k) for k in ESCALATION if k in low]
+    m = ENERGY_HIT.search(low)
+    if m:
+        pos.append(m.start())
+    return min(pos) if pos else None
+
+
+def is_escalation(title):
+    """Escalation wording that is not hedged. A hedge only counts if it comes before the escalation word:
+    "Trump weighs fresh strikes" is hedged, "Iran strikes Ras Tanura, vows more if attacked" is not."""
+    low = title.lower()
+    p = esc_pos(low)
+    if p is None:
+        return False
+    return not any(0 <= low.find(h) < p for h in HEDGED)
+
+
 def escalation(g):
     """A real escalation: at least 2 different outlets use escalation words in their headlines, not hedged
     ("avoids risk of retaliation" is not an escalation)."""
-    hits = [x for x in g if (any(k in x["title"].lower() for k in ESCALATION) or ENERGY_HIT.search(x["title"].lower()))
-            and not any(h in x["title"].lower() for h in HEDGED)]
+    hits = [x for x in g if is_escalation(x["title"])]
     return len({x["outlet"] for x in hits}) >= 2, hits
 
 
@@ -254,18 +283,32 @@ DEMONYM = {"cuban": "cuba", "cubans": "cuba", "venezuelan": "venezuela", "venezu
            "iranian": "iran", "iranians": "iran", "chinese": "china", "israeli": "israel", "israelis": "israel",
            "russian": "russia", "russians": "russia", "ukrainian": "ukraine", "mexican": "mexico",
            "taiwanese": "taiwan", "saudi": "saudi arabia", "yemeni": "yemen", "syrian": "syria", "havana": "cuba",
-           "caracas": "venezuela", "tehran": "iran", "beijing": "china", "moscow": "russia", "kyiv": "ukraine",
+           "caracas": "venezuela", "tehran": "iran", "emirati": "uae", "emirates": "uae", "bahraini": "bahrain",
+           "kuwaiti": "kuwait", "omani": "oman", "jordanian": "jordan", "qatari": "qatar", "iraqi": "iraq",
+           "lebanese": "lebanon", "egyptian": "egypt", "turkish": "turkey", "riyadh": "saudi arabia",
+           "baghdad": "iraq", "beirut": "lebanon", "doha": "qatar", "manama": "bahrain", "beijing": "china", "moscow": "russia", "kyiv": "ukraine",
            "taipei": "taiwan", "north korean": "north korea", "pyongyang": "north korea"}
 
 
 PLACES = set(DEMONYM.values()) | {"israel", "gaza", "lebanon", "iraq", "qatar", "panama", "greenland", "colombia",
-                                   "japan", "india", "pakistan", "korea", "philippines", "hormuz", "red sea"}
+                                   "japan", "india", "pakistan", "korea", "philippines", "hormuz", "red sea",
+                                   "uae", "bahrain", "kuwait", "oman", "jordan", "egypt", "turkey", "abu dhabi",
+                                   "dubai", "erbil", "sharjah"}
+# named energy sites: a headline naming one is about that site, whatever else it says
+SITES = {"ras tanura", "ruwais", "abqaiq", "fujairah", "jubail", "ras laffan", "yanbu", "khurais", "kharg",
+         "bandar abbas", "asaluyeh", "south pars", "shazand", "abadan", "sohar", "jebel ali"}
 
 
 def entities(title):
     """Proper nouns (places, companies, people) that tell which story a headline is about.
     Headlines Written In Title Case only give known places (Cuba, Iran...), since every word is capitalised there."""
     ws = re.findall(r"[A-Za-z][A-Za-z\.&'-]*", title)
+    lowp = " " + re.sub(r"[^a-z ]", " ", title.lower()) + " "
+    sites = {x for x in SITES if f" {x} " in lowp}
+    return _entities(title, ws) | sites
+
+
+def _entities(title, ws):
     if not ws or sum(w[0].isupper() for w in ws) / len(ws) > 0.6:
         # Title Case: only known places count, so follow-ups still match the story ("... Cuba Strike")
         low = " " + re.sub(r"[^a-z ]", " ", title.lower()) + " "
@@ -285,7 +328,8 @@ def entities(title):
 
 MILITARY_MATTERS = re.compile(
     r"(\bu\.?s\.?\b|united states|american|pentagon|trump|nato|china|chinese|taiwan|iran|tehran|israel|saudi|gulf|"
-    r"hormuz|red sea|houthi|north korea|venezuela|cuba|declares? war|invad|invasion|nuclear)")
+    r"hormuz|red sea|houthi|north korea|venezuela|cuba|declares? war|invad|invasion|nuclear|"
+    r"tel aviv|jerusalem|haifa|uae|emirat|abu dhabi|dubai|bahrain|qatar|kuwait|iraq|baghdad|erbil|riyadh|oman|irgc)")
 ONGOING_ONLY = re.compile(r"\b(ukraine|ukrainian|kyiv|gaza|sudan|myanmar)\b")
 
 
@@ -452,7 +496,7 @@ def main():
     ns = state.setdefault("news", {"sent": [], "day": "", "count": 0})
     today = datetime.now(sb.NY).date().isoformat()
     if ns.get("day") != today:
-        ns["day"], ns["count"] = today, 0
+        ns["day"], ns["count"], ns["fyi"] = today, 0, 0
     cutoff_keep = pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=96)
     ns["sent"] = [s for s in ns["sent"] if pd.Timestamp(s["ts"]) > cutoff_keep]
     sent_words = [set(s["words"]) for s in ns["sent"]]
@@ -468,7 +512,7 @@ def main():
                     continue
                 seen.add(key)
                 low = " " + it["title"].lower() + " "
-                if not it["outlet"] or any(s in low for s in SKIP) or not re.search(pattern, low):
+                if not it["outlet"] or skipped(low) or not re.search(pattern, low):
                     continue
                 if cat != "Market halt / major outage" and any(wd in low for wd in WRAP):
                     continue
@@ -499,6 +543,22 @@ def main():
                 # an escalation only counts if its headlines are newer than what was already sent on the story
                 last = max(pd.Timestamp(s["ts"]) for s in same)
                 escal = max(x["ts"] for x in esc_hits) > last
+            override = None
+            if same and not escal:
+                # the story spread to a new country or energy site since the last alert ("Iran hits Ras Tanura"
+                # after "Iran bans tankers"): 3+ outlets naming it in newer headlines make it an update
+                known = set().union(*(set(s.get("ents", [])) for s in same))
+                last = max(pd.Timestamp(s["ts"]) for s in same)
+                fresh = [x for x in g if x["ts"] > last]
+                byp = {}
+                for x in fresh:
+                    for pl in (entities(x["title"]) & (PLACES | SITES)) - known:
+                        byp.setdefault(pl, set()).add(x["outlet"])
+                newp = {pl for pl, o in byp.items() if len(o) >= 3}
+                if newp:
+                    escal = True
+                    override = [x for x in fresh if entities(x["title"]) & newp]
+                    core = core | newp
             # a story worded like one already sent is a repeat, unless it escalated (the Iran strikes share most
             # words with the earlier "Trump weighs Iran strikes" alert)
             if not escal and any(similar(w, s) for s in sent_words):
@@ -508,12 +568,12 @@ def main():
             if same and (not escal or any(s.get("update") and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=ESC_GAP_H)
                                           for s in same)):
                 continue   # same story; only one escalation update per ESC_GAP_H hours gets through
-            candidates.append((loud, cat, g, outlets, w, exposed, note, core))
+            candidates.append((loud, cat, g, outlets, w, exposed, note, core, override))
     candidates.sort(key=lambda c: (not c[0], -len(c[3])))
-    for loud, cat, g, outlets, w, exposed, note, ents in candidates:
-        if ns["count"] >= MAX_PER_DAY:
+    for loud, cat, g, outlets, w, exposed, note, ents, override in candidates:
+        if ns["count"] >= MAX_PRIORITY_PER_DAY or (not loud and ns.get("fyi", 0) >= MAX_PER_DAY):
             sb.log("daily news cap reached")
-            break
+            continue
         first = min(g, key=lambda x: x["ts"])
         wire = ("Reuters", "AP", "Bloomberg")
         # headline shown: the one most like the rest of the story (so a side angle isn't picked), wires first
@@ -547,6 +607,8 @@ def main():
         prior = [s for s in ns["sent"] if s["cat"] == cat and set(s.get("ents", [])) & ents
                  and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=STORY_MUTE_H)]
         is_update = is_update and bool(prior)
+        if override:
+            is_update, esc_hits = True, override
         if is_update:
             # newest escalation headline (wires first among the last hour's): the update is about what just happened
             newest = max(x["ts"] for x in esc_hits)
@@ -578,6 +640,8 @@ def main():
         ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents), update=is_update))
         sent_words.append(w)
         ns["count"] += 1
+        if not loud:
+            ns["fyi"] = ns.get("fyi", 0) + 1
     sb.save_state(state)
     sb.log(f"news scan done: {len(candidates)} new stories, {ns['count']} sent today")
 
