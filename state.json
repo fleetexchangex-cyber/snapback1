@@ -1876,14 +1876,14 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6743,
+    "ok": 6771,
     "fail": 401,
-    "last_ok": "02 Jan 19:41"
+    "last_ok": "02 Jan 19:57"
    },
    "Fed feed": {
-    "ok": 316,
+    "ok": 317,
     "fail": 2,
-    "last_ok": "02 Jan 19:41"
+    "last_ok": "02 Jan 19:57"
    },
    "Telegram": {
     "ok": 44,
