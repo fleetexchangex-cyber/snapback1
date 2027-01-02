@@ -1290,14 +1290,14 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6168,
-    "fail": 388,
-    "last_ok": "02 Jan 14:15"
+    "ok": 6191,
+    "fail": 393,
+    "last_ok": "02 Jan 14:31"
    },
    "Fed feed": {
-    "ok": 295,
+    "ok": 296,
     "fail": 2,
-    "last_ok": "02 Jan 14:15"
+    "last_ok": "02 Jan 14:31"
    },
    "Telegram": {
     "ok": 38,
