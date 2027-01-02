@@ -1633,14 +1633,14 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6633,
+    "ok": 6661,
     "fail": 399,
-    "last_ok": "02 Jan 18:39"
+    "last_ok": "02 Jan 18:54"
    },
    "Fed feed": {
-    "ok": 312,
+    "ok": 313,
     "fail": 2,
-    "last_ok": "02 Jan 18:39"
+    "last_ok": "02 Jan 18:54"
    },
    "Telegram": {
     "ok": 42,
