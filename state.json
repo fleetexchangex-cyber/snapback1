@@ -1286,10 +1286,50 @@
      "khamenei's"
     ],
     "update": false
+   },
+   {
+    "ts": "2027-01-02T15:19:31.119532+00:00",
+    "cat": "Oil supply shock",
+    "words": [
+     "'ban'",
+     "arabia",
+     "attack",
+     "crude",
+     "dock",
+     "fresh",
+     "gulf",
+     "halt",
+     "hormuz",
+     "how",
+     "ignite",
+     "iran",
+     "oil",
+     "oman",
+     "pipeline",
+     "ras",
+     "refinery",
+     "saudi",
+     "sea",
+     "shipp",
+     "support",
+     "suspend",
+     "tanker",
+     "tanura",
+     "target",
+     "tension",
+     "terminal",
+     "transit",
+     "upend"
+    ],
+    "ents": [
+     "gulf",
+     "iran"
+    ],
+    "update": false
    }
   ],
   "day": "2027-01-02",
-  "count": 2
+  "count": 3
  },
  "silent_no_news": [
   {
@@ -1320,19 +1360,19 @@
     "last_ok": "01 Jan 23:46"
    },
    "Google News": {
-    "ok": 6358,
+    "ok": 6386,
     "fail": 394,
-    "last_ok": "02 Jan 16:04"
+    "last_ok": "02 Jan 16:19"
    },
    "Fed feed": {
-    "ok": 302,
+    "ok": 303,
     "fail": 2,
-    "last_ok": "02 Jan 16:04"
+    "last_ok": "02 Jan 16:19"
    },
    "Telegram": {
-    "ok": 39,
+    "ok": 40,
     "fail": 0,
-    "last_ok": "02 Jan 14:47"
+    "last_ok": "02 Jan 16:19"
    },
    "Yahoo news": {
     "ok": 19,
