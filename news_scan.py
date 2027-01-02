@@ -616,8 +616,11 @@ def main():
                                                 x["outlet"] in ("Reuters", "AP", "Bloomberg"), x["ts"]))
         lines = [f"NEWS: {cat.upper()}" + (" - ESCALATION UPDATE" if is_update else ""),
                  best["title"],
-                 f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} "
-                 f"outlets: {', '.join(outlets[:6])}"]
+                 (f"This headline published {best['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm "
+                  f"(story began {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M}), reported by {len(outlets)} "
+                  if is_update else
+                  f"First seen {first['ts'].tz_convert(sb.STHLM):%d %b %H:%M} Stockholm, reported by {len(outlets)} ")
+                 + f"outlets: {', '.join(outlets[:6])}"]
         if named:
             lines.append("Named in the headlines: " + ", ".join(named))
         mv = moves(tick)
