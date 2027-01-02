@@ -43,7 +43,13 @@ for t, want in [("Burnham says Trump avoids risk of retaliation", False), ("Trum
                 ("IRGC says it struck Saudi, UAE oil sites in 'initial response'", True),
                 ("Saudi Arabia says Ras Tanura refinery attacked", True),
                 ("Iran Says Will Target Gulf Oil Terminals If Ships Dock After 5pm", False),
-                ("Oil prices rise on refinery outage fears", False), ("Refinery workers strike in France", False)]:
+                ("Oil prices rise on refinery outage fears", False), ("Refinery workers strike in France", False),
+                ("Trump says Iran supreme leader Mojtaba Khamenei is dead", True),
+                ("Israel says Iranian Supreme Leader Khamenei killed in airstrike", True),
+                ("Israel believes Iran's supreme leader was killed in Mashhad strike", True),
+                ("Iran says Mojtaba Khamenei is alive", False),
+                ("Israeli strike kills 8 people in Mashhad", False),
+                ("President signs defense bill", False)]:
     check(f"escalation: {t}", n.is_escalation(t), want)
 
 # 3. headlines that are news must be collected; roundups and reactions must not
@@ -55,6 +61,8 @@ for cat, t, want in [("Military / conflict", "Missile slams into Tel Aviv suburb
                      ("Military / conflict", "Latest from Israel after Iran launches overnight retaliatory strikes", False),
                      ("Military / conflict", "What we know about US and Israel's latest strikes on Iran", False),
                      ("Military / conflict", "Trump Finds Uneven Support for Cuba Strike", False),
+                     ("Military / conflict", "Trump says Iran supreme leader Mojtaba Khamenei is dead", True),
+                     ("Military / conflict", "Israel says Iranian Supreme Leader Khamenei killed in airstrike", True),
                      ("Natural disaster / weather", "Hurricane slams Florida coast", True),
                      ("Oil supply shock", "Iran to 'ban' oil tankers from docking at Gulf and Sea of Oman terminals", True),
                      ("Oil supply shock", "Investors' dismay as OPEC+ cuts output", True)]:

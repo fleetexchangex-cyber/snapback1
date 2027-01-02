@@ -87,7 +87,7 @@ CATS = {
          "Venezuela OR Cuba OR Mexico US strike", "North Korea missile"],
         r"\b(strikes?|struck|attack(s|ed)?|missiles?|bomb(s|ed|ing)?|invad(es|ed|ing)|invasion|airstrikes?|"
         r"war\b|troops|military operation|drones?|rockets?|shoots? down|declares? war|explosions?|blasts?|"
-        r"\bhits?\b|shell(s|ed|ing)|killed|casualties|intercept(s|ed|ion)?)",
+        r"\bhits?\b|shell(s|ed|ing)|killed|casualties|assassinat|supreme leader.{0,60}\b(dead|dies|died)\b|intercept(s|ed|ion)?)",
         ["LMT", "NOC", "RTX", "GD", "XOM", "CVX", "USO", "DAL", "UAL", "CCL", "RCL", "GLD"],
         "Strike backtest (12 shocks 2017-2026, vs S&P 500): defence +2.0% on day 1 then flat; airlines -1.8% "
         "and kept falling (-1.5% more in 5 days); cruise -1.8% then flat; oil stocks +0.7% then faded. "
@@ -253,6 +253,20 @@ ENERGY_HIT = re.compile(
     r"|ras laffan|yanbu)\b.{0,40}\b(attacked|struck|hit|ablaze|on fire|targeted)")
 
 
+# a head of state, supreme leader or top commander killed is always an escalation, even when reported as
+# "believed killed" (2 Jan 2027: Trump confirming Mojtaba Khamenei's death sent nothing - no escalation word)
+LEADER_HIT = re.compile(
+    r"\b(supreme leader|ayatollah|khamenei|president|prime minister|head of state|commander|army chief|military chief"
+    r"|irgc chief|defen[cs]e minister|leader)\b.{0,80}\b(killed|dead|dies|died|death|assassinat\w*|eliminated|slain)\b"
+    r"|\b(kill(s|ed)?|assassinat\w*|eliminat\w*)\b.{0,60}\b(supreme leader|ayatollah|khamenei|president|prime minister"
+    r"|irgc chief|army chief|military chief)\b")
+LEADER_DENIED = ("alive", "denies", "deny", "not dead", "rumou", "false report", "fake")
+
+
+def leader_hit(low):
+    return bool(LEADER_HIT.search(low)) and not any(d in low for d in LEADER_DENIED)
+
+
 def esc_pos(low):
     """Position of the first escalation word/phrase in a lower-case headline, or None."""
     pos = [low.find(k) for k in ESCALATION if k in low]
@@ -266,6 +280,8 @@ def is_escalation(title):
     """Escalation wording that is not hedged. A hedge only counts if it comes before the escalation word:
     "Trump weighs fresh strikes" is hedged, "Iran strikes Ras Tanura, vows more if attacked" is not."""
     low = title.lower()
+    if leader_hit(low):
+        return True
     p = esc_pos(low)
     if p is None:
         return False
@@ -544,6 +560,11 @@ def main():
                 last = max(pd.Timestamp(s["ts"]) for s in same)
                 escal = max(x["ts"] for x in esc_hits) > last
             override = None
+            # a leader killed is sent once per story straight away, whatever was sent before and however recently
+            lead = [x for x in g if leader_hit(x["title"].lower())]
+            lead_new = len({x["outlet"] for x in lead}) >= 2 and not any(s.get("leader") for s in recent)
+            if lead_new:
+                escal, override = True, lead
             if same and not escal:
                 # the story spread to a new country or energy site since the last alert ("Iran hits Ras Tanura"
                 # after "Iran bans tankers"): 3+ outlets naming it in newer headlines make it an update
@@ -565,7 +586,7 @@ def main():
                 continue
             if any(similar(w, c[4]) and c[1] == cat for c in candidates):
                 continue
-            if same and (not escal or any(s.get("update") and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=ESC_GAP_H)
+            if same and not lead_new and (not escal or any(s.get("update") and pd.Timestamp(s["ts"]) > now - pd.Timedelta(hours=ESC_GAP_H)
                                           for s in same)):
                 continue   # same story; only one escalation update per ESC_GAP_H hours gets through
             candidates.append((loud, cat, g, outlets, w, exposed, note, core, override))
@@ -640,7 +661,8 @@ def main():
         except sb.SendError as e:
             sb.log(str(e))
             continue   # not marked as sent: the next run tries again
-        ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents), update=is_update))
+        ns["sent"].append(dict(ts=now.isoformat(), cat=cat, words=sorted(w), ents=sorted(ents), update=is_update,
+                                leader=any(leader_hit(x["title"].lower()) for x in g)))
         sent_words.append(w)
         ns["count"] += 1
         if not loud:
